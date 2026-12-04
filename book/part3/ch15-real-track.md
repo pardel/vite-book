@@ -189,7 +189,7 @@ Anwen made the reference screenshots for the platform sign on her Mac and commit
 
 <Track ex="15.2" />
 
-Photograph the sign in both tests. Run the tests once and look at the two pictures Vitest saves. Then run them again. The check changes `sign.css` four ways, including the cancelled colour and the size of the platform number.
+Photograph the sign in both tests. Run the tests once and look at the two pictures Vitest saves. Then run them again. The check looks for your saved pictures, then does what a team would do on its build server: it photographs the unchanged sign on its own machine, and compares against those photographs while it changes `sign.css` four ways, including the cancelled colour and the size of the platform number.
 
 ::: details Reference solution (try first)
 <<< @/../solutions/ch15/e02-platform-sign/src/sign.test.ts

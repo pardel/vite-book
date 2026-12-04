@@ -402,6 +402,11 @@ export interface TestRunOptions {
   env?: Record<string, string>
   /** Files to read from the copy after the run, such as a coverage summary. */
   read?: string[]
+  /**
+   * Arguments for one `vitest run` in the copy before `change` is applied,
+   * such as `['--update']` to make screenshots on this machine to compare against.
+   */
+  prepare?: string[]
 }
 
 /** Vitest's command-line script, wherever node_modules is. */
@@ -420,11 +425,6 @@ export async function runTests(dir: string, options: TestRunOptions = {}): Promi
   const copy = join(runs, `${dir.split(/[\\/]/).pop()}-${process.pid}-${Math.random().toString(36).slice(2, 8)}`)
   cpSync(dir, copy, { recursive: true, filter: (src) => !/[\\/](dist|node_modules|coverage|\.vitest)([\\/]|$)/.test(src.slice(dir.length)) })
   try {
-    for (const [file, change] of Object.entries(options.change ?? {})) {
-      const path = join(copy, file)
-      const before = existsSync(path) ? readFileSync(path, 'utf8') : ''
-      writeFileSync(path, typeof change === 'function' ? change(before) : change)
-    }
     const report = join(copy, '.vitest-report.json')
     // The check itself runs inside Vitest: leave its settings behind.
     const env: Record<string, string> = {}
@@ -433,17 +433,21 @@ export async function runTests(dir: string, options: TestRunOptions = {}): Promi
     }
     env.FORCE_COLOR = '0'
     Object.assign(env, options.env)
-    const output = await new Promise<{ code: number | null; text: string }>((done) => {
-      const child = spawn(
-        process.execPath,
-        [vitestBin(), 'run', '--reporter=default', '--reporter=json', `--outputFile.json=${report}`, ...(options.args ?? [])],
-        { cwd: copy, env },
-      )
-      let text = ''
-      child.stdout.on('data', (d) => (text += d))
-      child.stderr.on('data', (d) => (text += d))
-      child.on('close', (code) => done({ code, text }))
-    })
+    const vitest = (args: string[]) =>
+      new Promise<{ code: number | null; text: string }>((done) => {
+        const child = spawn(process.execPath, [vitestBin(), 'run', ...args], { cwd: copy, env })
+        let text = ''
+        child.stdout.on('data', (d) => (text += d))
+        child.stderr.on('data', (d) => (text += d))
+        child.on('close', (code) => done({ code, text }))
+      })
+    if (options.prepare) await vitest(options.prepare)
+    for (const [file, change] of Object.entries(options.change ?? {})) {
+      const path = join(copy, file)
+      const before = existsSync(path) ? readFileSync(path, 'utf8') : ''
+      writeFileSync(path, typeof change === 'function' ? change(before) : change)
+    }
+    const output = await vitest(['--reporter=default', '--reporter=json', `--outputFile.json=${report}`, ...(options.args ?? [])])
     const tests: TestResult[] = []
     const files: string[] = []
     if (existsSync(report)) {

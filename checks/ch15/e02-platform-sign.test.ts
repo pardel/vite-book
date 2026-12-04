@@ -25,15 +25,18 @@ describe('15.2 The platform sign', () => {
     signal(saved.length >= 2, 'no reference screenshots in src/__screenshots__ yet: run npx vitest run once, look at the pictures it saves, then run it again')
   })
 
-  test('your tests pass against the saved photographs', async () => {
-    const run = await runTests(dir, { args })
+  // Screenshots differ a little between machines (fonts, antialiasing), so the
+  // rest of the check photographs the unchanged sign on this machine first,
+  // and compares against those.
+  test('your photographs are the same every time they are taken', async () => {
+    const run = await runTests(dir, { args, prepare: ['--update'] })
     expect(run.failed.map((t) => t.name), 'tests that failed').toEqual([])
     signal(run.ok, 'Vitest reported errors: run npx vitest run in the exercise folder and read them')
   })
 
   for (const { rule, change } of mutants) {
     test(`a test fails when "${rule}" is broken`, async () => {
-      const run = await runTests(dir, { args, change: { [CSS]: change } })
+      const run = await runTests(dir, { args, prepare: ['--update'], change: { [CSS]: change } })
       signal(run.tests.length > 0, 'Vitest ran no tests')
       signal(run.failed.length > 0, `sign.css was changed so that it breaks "${rule}", and every test still passed`)
     })
