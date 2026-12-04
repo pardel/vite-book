@@ -49,12 +49,28 @@ Each row is an idiom PORTER reaches for, what to write in its place, and what ha
 | A cache rule that protects `index.html` by name | A rule that caches only what has a hash in its name | App routes such as `/planner`, served with `index.html`, and files from `public/` are cached for a year. ([Chapter 10](/part2/ch10-audit-station-website)) |
 | No fallback, because `vite preview` worked | A fallback to `index.html` for paths with no extension | Bookmarks and reloads on app routes are 404s. ([Chapter 9](/part2/ch09-departures)) |
 
-## In tests and tooling
+## In tests
+
+| PORTER writes | Write instead | If nobody notices |
+|---|---|---|
+| `jest.fn()`, `jest.mock()`, `jest.spyOn()` | `vi.fn()`, `vi.mock()`, `vi.spyOn()`, imported from `vitest` | `jest is not defined`. ([Chapter 11](/part3/ch11-signals)) |
+| Tests in `src/__tests__/refunds.ts` | `src/refunds.test.ts` | Vitest never runs the file, and the suite passes without it. ([Chapter 11](/part3/ch11-signals)) |
+| A separate `vitest.config.ts` (or `jest.config.js`) with its own settings | The `test` block in `vite.config.ts`, or `mergeConfig` with `'./vite.config.ts'` | The tests lose the app's aliases and `define`s: `Cannot find package '@line/stations'`. ([Chapter 11](/part3/ch11-signals)) |
+| `promise.then((x) => expect(x)…)`, neither returned nor awaited | `expect(await promise)…` | The test passes before the assertion runs. ([Chapter 12](/part3/ch12-waiting-for-trains)) |
+| `try { await f() } catch (e) { expect(e)… }` | `await expect(f()).rejects.toThrow(CancelledError)` | Passes when nothing is thrown. ([Chapter 12](/part3/ch12-waiting-for-trains)) |
+| `vi.useFakeTimers()` with nothing to undo it | `afterEach(() => vi.useRealTimers())` | The next test inherits the fake clock, and anything it awaits waits for ever. ([Chapter 12](/part3/ch12-waiting-for-trains)) |
+| A `vi.spyOn` in the first test that later tests rely on | A stand-in in every test that needs one, and `restoreMocks: true` | The tests pass together and fail alone, or in another order. ([Chapter 13](/part3/ch13-dummy-loads)) |
+| A `vi.mock` factory that uses a variable from the file | The answer set inside each test, or `vi.hoisted(() => …)` | `Cannot access '…' before initialization`: the factory is hoisted above the variable. ([Chapter 13](/part3/ch13-dummy-loads)) |
+| `document.querySelector('td:nth-child(2)')` | `screen.getByRole('cell', { name: … })`, `getByLabelText`, `getByText` | The test breaks when a column is added, and never notices a missing label. ([Chapter 14](/part3/ch14-inspection-photographs)) |
+| `input.value = 'Fernhaven'` to fill in a form | `await user.selectOptions(…)`, `await user.type(…)` from `user-event` | The page's own event handlers never run. ([Chapter 14](/part3/ch14-inspection-photographs)) |
+| `vitest -u` when a snapshot fails | Read the diff first: fix the code if the change is a bug | The bug is written into the snapshot, and the test checks that it stays. ([Chapter 14](/part3/ch14-inspection-photographs)) |
+| `await new Promise((r) => setTimeout(r, 1000))` before an assertion | `await expect.element(locator).toBeVisible()` | Too short on a slow machine, too long on a fast one: a test that fails at random. ([Chapter 15](/part3/ch15-real-track)) |
+| `coverage.exclude: ['src/delay-repay.ts']` because it is hard to test | Tests for it, or a lower threshold with a comment saying why | The report says 100% of a codebase that no longer includes the risky file. ([Chapter 16](/part3/ch16-track-survey)) |
+
+## In tooling
 
 | PORTER writes | Write instead | See |
 |---|---|---|
-| `jest.fn()`, `jest.mock()` | `vi.fn()`, `vi.mock()` | Part 3 |
-| A separate `jest.config.js` with its own aliases and transforms | The `test` block in `vite.config.ts`, which shares everything else | Part 3 |
 | `.eslintrc.json`, `.prettierrc`, `lint-staged` | `vp check`, with `lint`, `fmt` and `staged` in `vite.config.ts` | Part 5 |
 
-The rows marked Part 3 and 5 are explained, with exercises, in those parts.
+The row marked Part 5 is explained, with exercises, in that part.

@@ -1034,7 +1034,68 @@
       "title": "Track survey",
       "page": "part3/ch16-track-survey",
       "learn": "Coverage, thresholds, projects, CI reporters and sharding",
-      "porter": "Full coverage, achieved by excluding the hard file"
+      "porter": "Full coverage, achieved by excluding the hard file",
+      "exercises": [
+        {
+          "id": "16.1",
+          "title": "Surveying the fares office",
+          "dir": "exercises/ch16/e01-fares-survey",
+          "edit": [
+            "vite.config.ts",
+            "src/quote.test.ts"
+          ],
+          "check": "checks/ch16/e01-fares-survey.test.ts",
+          "solution": [
+            "vite.config.ts",
+            "src/quote.test.ts"
+          ],
+          "hints": [
+            "Run npx vitest run --coverage. The Uncovered Line #s column lists the lines no test reaches.",
+            "In vite.config.ts, set test.coverage.include to ['src/**/*.ts'], exclude the test files, and set thresholds: { lines: 100, branches: 100 }.",
+            "Every if needs a test that takes it. Coverage only says a line ran: the check also changes quote.ts five ways, so each test needs an exact expected value. 3 miles in the peak is 174; as a return, 313.2 rounds up to 320."
+          ]
+        },
+        {
+          "id": "16.2",
+          "title": "Two kinds of track",
+          "dir": "exercises/ch16/e02-two-kinds-of-track",
+          "edit": [
+            "vite.config.ts",
+            "src/test/no-network.ts"
+          ],
+          "check": "checks/ch16/e02-two-kinds-of-track.test.ts",
+          "solution": [
+            "vite.config.ts",
+            "src/test/no-network.ts"
+          ],
+          "hints": [
+            "test.projects takes a list of projects. Each one is { extends: true, test: { name, include, … } }, and extends: true gives it the settings from the rest of the file.",
+            "The unit project: include ['src/**/*.test.ts'], exclude ['src/**/*.browser.test.ts'], setupFiles ['./src/test/no-network.ts']. The browser project: include ['src/**/*.browser.test.ts'] and the browser section from Chapter 15.",
+            "In no-network.ts: globalThis.fetch = async (input) => { throw new Error(`a unit test tried to use the real network: ${String(input)}`) }"
+          ]
+        },
+        {
+          "id": "16.3",
+          "title": "PORTER's patch: the survey that left out Delay Repay",
+          "dir": "exercises/ch16/e03-porter-survey",
+          "edit": [
+            "vite.config.ts",
+            "src/delay-repay.ts",
+            "src/delay-repay.test.ts"
+          ],
+          "check": "checks/ch16/e03-porter-survey.test.ts",
+          "solution": [
+            "vite.config.ts",
+            "src/delay-repay.ts",
+            "src/delay-repay.test.ts"
+          ],
+          "hints": [
+            "Run npx vitest run --coverage and read the last lines. How many files were surveyed?",
+            "Take delay-repay.ts out of coverage.exclude, and write a test for each band in its comment, at both ends of the band: 14, 15, 29, 30, 59 and 60 minutes.",
+            "The test for exactly 60 minutes fails: the code says minutes > 60. Make it >= 60."
+          ]
+        }
+      ]
     },
     {
       "n": 17,

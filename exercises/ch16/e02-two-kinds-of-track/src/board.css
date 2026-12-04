@@ -1,0 +1,21 @@
+.board {
+  border-collapse: collapse;
+  width: 100%;
+  font: 16px/1.4 system-ui, sans-serif;
+}
+
+.board th,
+.board td {
+  padding: 0.4rem 0.6rem;
+  text-align: left;
+}
+
+/* Phones: there is no room for the platform. Everything else stays. */
+@media (max-width: 600px) {
+  .board .platform { display: none; }
+}
+
+/* Paper: the board changes every minute, so it is never printed. */
+@media print {
+  .board { display: none; }
+}

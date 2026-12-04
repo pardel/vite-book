@@ -280,4 +280,4 @@ Notice what kind of project this was: well organised, well commented, plausible 
 
 That is the mainline. You can read a build and say what is in each chunk and why, split a site so that visitors download what they use, keep out code nothing needs without losing code that something needs, and put the result on a server that serves every version to the people who should see it. You have reviewed four more of PORTER's patches, and now a whole site.
 
-Part 3, **The signal box**, is about Vitest. In this audit, four of the six findings could have been caught by a test of one line. Part 3 is being laid now.
+Part 3, **The signal box**, is about Vitest. In this audit, four of the six findings could have been caught by a test of one line. It starts with [Signals](/part3/ch11-signals).

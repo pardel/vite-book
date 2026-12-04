@@ -48,6 +48,32 @@ Each entry came from a patch that built without errors and was still wrong.
 
 <!--@include: ../part2/ch10-audit-station-website.md#logbook-->
 
+## Part 3: The signal box
+
+### 11. [Signals](/part3/ch11-signals)
+
+<!--@include: ../part3/ch11-signals.md#logbook-->
+
+### 12. [Waiting for trains](/part3/ch12-waiting-for-trains)
+
+<!--@include: ../part3/ch12-waiting-for-trains.md#logbook-->
+
+### 13. [Dummy loads](/part3/ch13-dummy-loads)
+
+<!--@include: ../part3/ch13-dummy-loads.md#logbook-->
+
+### 14. [Inspection photographs](/part3/ch14-inspection-photographs)
+
+<!--@include: ../part3/ch14-inspection-photographs.md#logbook-->
+
+### 15. [Real track](/part3/ch15-real-track)
+
+<!--@include: ../part3/ch15-real-track.md#logbook-->
+
+### 16. [Track survey](/part3/ch16-track-survey)
+
+<!--@include: ../part3/ch16-track-survey.md#logbook-->
+
 ## The rest of the line
 
-The logbooks for Parts 3 to 7 will appear here as those chapters are written.
+The logbooks for Parts 4 to 7 will appear here as those chapters are written.

@@ -32,6 +32,12 @@ npm install
 
 That installs Vite, Vitest and VitePress at the exact versions this book was written against. Everything is local to the folder: nothing is installed globally.
 
+Chapter 15 runs tests in a real browser, which Playwright downloads separately, once per machine (a few hundred megabytes). You can do it now or when you get there:
+
+```bash
+npx playwright install chromium
+```
+
 Now ask the signal box how you are doing:
 
 ```bash

@@ -389,6 +389,8 @@ export interface TestRun {
   failed: TestResult[]
   /** Everything Vitest printed. */
   output: string
+  /** The files asked for with `read`, as Vitest left them (undefined if missing). */
+  read: Record<string, string | undefined>
 }
 
 export interface TestRunOptions {
@@ -398,6 +400,8 @@ export interface TestRunOptions {
   args?: string[]
   /** Extra environment variables. */
   env?: Record<string, string>
+  /** Files to read from the copy after the run, such as a coverage summary. */
+  read?: string[]
 }
 
 /** Vitest's command-line script, wherever node_modules is. */
@@ -451,6 +455,11 @@ export async function runTests(dir: string, options: TestRunOptions = {}): Promi
         }
       }
     }
+    const read: Record<string, string | undefined> = {}
+    for (const file of options.read ?? []) {
+      const path = join(copy, file)
+      read[file] = existsSync(path) ? readFileSync(path, 'utf8') : undefined
+    }
     return {
       ok: output.code === 0,
       files,
@@ -458,6 +467,7 @@ export async function runTests(dir: string, options: TestRunOptions = {}): Promi
       passed: tests.filter((t) => t.status === 'passed'),
       failed: tests.filter((t) => t.status === 'failed'),
       output: output.text,
+      read,
     }
   } finally {
     clean(copy)

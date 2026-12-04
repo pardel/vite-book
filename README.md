@@ -23,10 +23,14 @@ npm install
 ```
 
 ```bash
+npx playwright install chromium
+```
+
+```bash
 npm run signals
 ```
 
-That shows every exercise and whether it passes: the signal box. Then open the book at [Setup](https://pardel.github.io/vite-book/setup) and follow along.
+The Playwright step downloads the browser that Chapter 15's tests run in. `npm run signals` shows every exercise and whether it passes: the signal box. Then open the book at [Setup](https://pardel.github.io/vite-book/setup) and follow along.
 
 | Command | What it does |
 |---|---|
@@ -62,7 +66,9 @@ The course is planned as seven parts and 33 chapters; the [timetable](https://pa
 
 **Part 2, The mainline** (production builds) is complete: five chapters and 19 exercises, covering what `vite build` does and which tool does each step, source maps, build targets and the manifest, code splitting and chunk groups, tree-shaking and `sideEffects`, deployment and caching, and a first audit of a whole site.
 
-The two appendices, the reviewer's logbook and PORTER's phrasebook, grow with each part. Parts 3 to 7 (Vitest, plugins, Vite+, SSR and VitePress, and a capstone) are still being written.
+**Part 3, The signal box** (testing with Vitest) is complete: six chapters and 20 exercises, covering tests and their config, async code and fake timers, mocks and spies, DOM tests with Testing Library, snapshots, browser mode with Playwright and screenshot comparison, coverage, projects and setup files. In Part 3 you write the tests, and the checks change the code under test to find out whether your tests notice.
+
+The two appendices, the reviewer's logbook and PORTER's phrasebook, grow with each part. Parts 4 to 7 (plugins, Vite+, SSR and VitePress, and a capstone) are still being written.
 
 ## Versions
 
