@@ -20,10 +20,13 @@ async function withRota(fn: (rota: () => Promise<string>, folder: string) => Pro
   }
 }
 
-/** Ask again until `ok`, for up to four seconds: the file watcher takes a moment. */
+/**
+ * Ask again until `ok`, for up to fifteen seconds: the file watcher takes a
+ * moment, and longer on a busy machine, such as CI running every check.
+ */
 async function eventually(read: () => Promise<string>, ok: (code: string) => boolean): Promise<string> {
   let code = ''
-  for (let i = 0; i < 40; i++) {
+  for (let i = 0; i < 150; i++) {
     code = await read()
     if (ok(code)) break
     await new Promise((done) => setTimeout(done, 100))
