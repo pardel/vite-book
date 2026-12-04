@@ -414,7 +414,7 @@ export async function runTests(dir: string, options: TestRunOptions = {}): Promi
   const runs = join(REPO, '.signal', 'runs')
   mkdirSync(runs, { recursive: true })
   const copy = join(runs, `${dir.split(/[\\/]/).pop()}-${process.pid}-${Math.random().toString(36).slice(2, 8)}`)
-  cpSync(dir, copy, { recursive: true, filter: (src) => !/[\\/](dist|node_modules|coverage|__screenshots__)([\\/]|$)/.test(src.slice(dir.length)) })
+  cpSync(dir, copy, { recursive: true, filter: (src) => !/[\\/](dist|node_modules|coverage|\.vitest)([\\/]|$)/.test(src.slice(dir.length)) })
   try {
     for (const [file, change] of Object.entries(options.change ?? {})) {
       const path = join(copy, file)

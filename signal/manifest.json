@@ -967,7 +967,66 @@
       "title": "Real track",
       "page": "part3/ch15-real-track",
       "learn": "Browser mode with Playwright, locators, visual regression",
-      "porter": "A browser test that waits a fixed second and passes on fast machines"
+      "porter": "A browser test that waits a fixed second and passes on fast machines",
+      "exercises": [
+        {
+          "id": "15.1",
+          "title": "The board on real track",
+          "dir": "exercises/ch15/e01-real-board",
+          "edit": [
+            "vite.config.ts",
+            "src/board-view.test.ts"
+          ],
+          "check": "checks/ch15/e01-real-board.test.ts",
+          "solution": [
+            "vite.config.ts",
+            "src/board-view.test.ts"
+          ],
+          "hints": [
+            "The first run says vitest/browser can be imported only inside Browser Mode. Give vite.config.ts a test.browser section: enabled: true, provider: playwright() from '@vitest/browser-playwright', headless: true, instances: [{ browser: 'chromium' }].",
+            "await page.viewport(375, 667) turns the page into a phone. Then await expect.element(locator).not.toBeVisible() for the Platform heading, and toBeVisible() for the others.",
+            "A hidden column has no place in the accessibility tree, so getByRole will not find it unless you ask: page.getByRole('columnheader', { name: 'Platform', includeHidden: true })."
+          ]
+        },
+        {
+          "id": "15.2",
+          "title": "The platform sign",
+          "dir": "exercises/ch15/e02-platform-sign",
+          "edit": [
+            "src/sign.test.ts"
+          ],
+          "check": "checks/ch15/e02-platform-sign.test.ts",
+          "solution": [
+            "src/sign.test.ts",
+            "src/__screenshots__/sign.test.ts/next-train-chromium-linux.png",
+            "src/__screenshots__/sign.test.ts/cancelled-chromium-linux.png"
+          ],
+          "hints": [
+            "Where the test says \"Photograph it here\", add await expect(sign).toMatchScreenshot('next-train').",
+            "The first run fails: there is no reference yet, so Vitest saves one. Open the picture in src/__screenshots__ and look at it, then run the tests again.",
+            "For the cancelled train, draw the sign with cancelled: true, await document.fonts.ready, and photograph page.getByRole('region', { name: 'Platform 1' }) under its own name."
+          ]
+        },
+        {
+          "id": "15.3",
+          "title": "PORTER's patch: the board that never stops loading",
+          "dir": "exercises/ch15/e03-porter-fixed-wait",
+          "edit": [
+            "src/board.test.ts",
+            "src/board.css"
+          ],
+          "check": "checks/ch15/e03-porter-fixed-wait.test.ts",
+          "solution": [
+            "src/board.test.ts",
+            "src/board.css"
+          ],
+          "hints": [
+            "Set FEED_DELAY_MS to 1200 in feed.ts and run the tests. Then put it back.",
+            "Replace the fixed wait with something that waits for the thing itself: await expect.element(page.getByRole('row').nth(2)).toBeVisible() retries until the third row appears.",
+            "Add a test that the loading message disappears: expect.element(page.getByText('Loading departures…')).not.toBeVisible(). It fails, because display: block in board.css overrides the hidden attribute. Remove that line."
+          ]
+        }
+      ]
     },
     {
       "n": 16,

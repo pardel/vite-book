@@ -6,3 +6,4 @@ book/.vitepress/cache/
 book/.vitepress/dist/
 *.local
 .DS_Store
+.vitest/
