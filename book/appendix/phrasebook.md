@@ -67,6 +67,20 @@ Each row is an idiom PORTER reaches for, what to write in its place, and what ha
 | `await new Promise((r) => setTimeout(r, 1000))` before an assertion | `await expect.element(locator).toBeVisible()` | Too short on a slow machine, too long on a fast one: a test that fails at random. ([Chapter 15](/part3/ch15-real-track)) |
 | `coverage.exclude: ['src/delay-repay.ts']` because it is hard to test | Tests for it, or a lower threshold with a comment saying why | The report says 100% of a codebase that no longer includes the risky file. ([Chapter 16](/part3/ch16-track-survey)) |
 
+## In plugins
+
+| PORTER writes | Write instead | If nobody notices |
+|---|---|---|
+| `transform(code) { … }`, with no check of the id | `transform: { filter: { id: /\.csv$/ }, handler(code) { … } }` | The hook rewrites every module, `node_modules` included. ([Chapter 17](/part4/ch17-inside-the-engine)) |
+| `resolveId` returning `'virtual:stations'` | `'\0virtual:stations'` | Other plugins may treat the id as a file. ([Chapter 17](/part4/ch17-inside-the-engine)) |
+| `if (!req.url?.startsWith('/api/')) return` in a middleware | `return next()`, or mount it at its path: `server.middlewares.use('/api', fn)` | Every other request waits for ever, and the page never loads. ([Chapter 18](/part4/ch18-working-in-the-yard)) |
+| `html.replace('</head>', …)` in `transformIndexHtml` | Return tag descriptors: `{ tag, attrs, injectTo: 'head' }` | Works on the page it was written for. ([Chapter 18](/part4/ch18-working-in-the-yard)) |
+| A plugin that turns a file into JavaScript, with no `enforce` | `enforce: 'pre'` | Vite's own plugin reads the file first, and fails on it. ([Chapter 19](/part4/ch19-fast-engines)) |
+| `this.parse(code)` in a hook with no filter | `filter: { id: …, code: 'the text you are looking for' }` | Every module in the build is parsed, to change two. ([Chapter 19](/part4/ch19-fast-engines)) |
+| `loadEnv(mode, root, '')`, exported to the page | The public settings, picked by name | The build machine's whole environment, and every secret in `.env`, is in the bundle. ([Chapter 20](/part4/ch20-audit-timetable-plugin)) |
+| `filter: { id: /\.csv/ }` | `/\.csv$/` | `LKQ.csv?url` and `?raw` are transformed too, and come out wrong. ([Chapter 20](/part4/ch20-audit-timetable-plugin)) |
+| `emitFile({ fileName: 'assets/timetable.json' })` | `name: 'timetable.json'` for a hash, or a fixed name outside `assets/` | A file with no hash is cached for a year as if it had one. ([Chapter 20](/part4/ch20-audit-timetable-plugin)) |
+
 ## In tooling
 
 | PORTER writes | Write instead | See |

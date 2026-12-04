@@ -336,4 +336,4 @@ npm run check 16.3
 <!-- #endregion logbook -->
 :::
 
-That is the end of Part 3. The railway's code now has signals: tests in Node and in a real browser, stand-ins for the feed, photographs of the posters, and a survey that says which parts nobody has inspected. Part 4, **The engine shed**, opens up the machinery that every one of those tools runs on: Vite's plugins. It is being laid now.
+That is the end of Part 3. The railway's code now has signals: tests in Node and in a real browser, stand-ins for the feed, photographs of the posters, and a survey that says which parts nobody has inspected. Part 4, **The engine shed**, opens up the machinery that every one of those tools runs on: Vite's plugins. It starts with [Inside the engine](/part4/ch17-inside-the-engine).

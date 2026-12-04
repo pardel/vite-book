@@ -68,7 +68,9 @@ The course is planned as seven parts and 33 chapters; the [timetable](https://pa
 
 **Part 3, The signal box** (testing with Vitest) is complete: six chapters and 20 exercises, covering tests and their config, async code and fake timers, mocks and spies, DOM tests with Testing Library, snapshots, browser mode with Playwright and screenshot comparison, coverage, projects and setup files. In Part 3 you write the tests, and the checks change the code under test to find out whether your tests notice.
 
-The two appendices, the reviewer's logbook and PORTER's phrasebook, grow with each part. Parts 4 to 7 (plugins, Vite+, SSR and VitePress, and a capstone) are still being written.
+**Part 4, The engine shed** (plugins) is complete: four chapters and 14 exercises, covering the plugin hooks that resolve, load and transform modules, virtual modules, dev-server middleware, `transformIndexHtml` and `hotUpdate`, hook filters, `enforce` and caching, and a second audit, of a set of plugins and the site that uses them.
+
+The two appendices, the reviewer's logbook and PORTER's phrasebook, grow with each part. Parts 5 to 7 (Vite+, SSR and VitePress, and a capstone) are still being written.
 
 ## Versions
 

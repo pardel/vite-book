@@ -1,0 +1,10 @@
+# Cache rules for the station server (Chapter 9).
+
+# Everything in assets/ has a hash in its name, so a new version is a new
+# file. Cache it for a year.
+/assets/*
+  Cache-Control: public, max-age=31536000, immutable
+
+# Everything else keeps its name between versions. Ask every time.
+/*
+  Cache-Control: no-cache

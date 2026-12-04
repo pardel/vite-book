@@ -1103,7 +1103,60 @@
       "title": "Inside the engine",
       "page": "part4/ch17-inside-the-engine",
       "learn": "Plugin anatomy: resolveId, load, transform, virtual modules, a CSV timetable plugin",
-      "porter": "A transform that also rewrites every file in node_modules"
+      "porter": "A transform that also rewrites every file in node_modules",
+      "exercises": [
+        {
+          "id": "17.1",
+          "title": "Reading timetables",
+          "dir": "exercises/ch17/e01-reading-timetables",
+          "edit": [
+            "plugins/csv-timetable.ts"
+          ],
+          "check": "checks/ch17/e01-reading-timetables.test.ts",
+          "solution": [
+            "plugins/csv-timetable.ts"
+          ],
+          "hints": [
+            "Without a plugin, Vite hands the CSV text to the bundler as if it were JavaScript. Your transform has to return JavaScript instead.",
+            "Use the object form: transform: { filter: { id: /\\.csv$/ }, handler(code) { … } }. Split the code into lines, drop the blank ones, and take the first line as the column names.",
+            "For each remaining line, split on commas, trim each value, and build an object keyed by the header. Return { code: `export default ${JSON.stringify(rows)}`, map: null }."
+          ]
+        },
+        {
+          "id": "17.2",
+          "title": "The station list",
+          "dir": "exercises/ch17/e02-station-list",
+          "edit": [
+            "plugins/stations.ts"
+          ],
+          "check": "checks/ch17/e02-station-list.test.ts",
+          "solution": [
+            "plugins/stations.ts"
+          ],
+          "hints": [
+            "Two hooks: resolveId says the import is yours, and load says what is in it.",
+            "resolveId(source) returns '\\0virtual:stations' when source is 'virtual:stations'. load(id) only answers for that resolved id.",
+            "In load, readdirSync(join(root, 'src/timetables')), keep the names ending in .csv, take the part before .csv, sort them, and return `export const stations = ${JSON.stringify(codes)}`."
+          ]
+        },
+        {
+          "id": "17.3",
+          "title": "Station names",
+          "dir": "exercises/ch17/e03-porter-station-names",
+          "edit": [
+            "plugins/station-names.ts"
+          ],
+          "check": "checks/ch17/e03-porter-station-names.test.ts",
+          "solution": [
+            "plugins/station-names.ts"
+          ],
+          "hints": [
+            "Build the site and search dist/ for 'Larkspur Quay'. Which of the places it appears should still say LKQ?",
+            "The transform has no filter and no check of the id, so it rewrites every module: feed.ts too.",
+            "Use the object form with filter: { id: /\\.csv$/ }, and move the loop into handler(code)."
+          ]
+        }
+      ]
     },
     {
       "n": 18,
@@ -1111,7 +1164,60 @@
       "title": "Working in the yard",
       "page": "part4/ch18-working-in-the-yard",
       "learn": "configureServer, middleware, transformIndexHtml, hotUpdate",
-      "porter": "Middleware that never calls next()"
+      "porter": "Middleware that never calls next()",
+      "exercises": [
+        {
+          "id": "18.1",
+          "title": "A feed in the yard",
+          "dir": "exercises/ch18/e01-feed-in-the-yard",
+          "edit": [
+            "plugins/feed-stub.ts"
+          ],
+          "check": "checks/ch18/e01-feed-in-the-yard.test.ts",
+          "solution": [
+            "plugins/feed-stub.ts"
+          ],
+          "hints": [
+            "configureServer(server) receives the dev server. server.middlewares.use('/api/departures', fn) runs fn for URLs under that path, with the path taken off req.url.",
+            "req.url is '/LKQ'. Check that it looks like a station code (/^\\/[A-Z]{3}$/); if not, call next(). Read fixtures/departures/LKQ.json if it exists and answer with res.end, Content-Type application/json.",
+            "For a code with no fixture, set res.statusCode = 404 and end with JSON { error: 'No such station: XYZ' }. Add apply: 'serve' so the build leaves the plugin out."
+          ]
+        },
+        {
+          "id": "18.2",
+          "title": "Stamping the page",
+          "dir": "exercises/ch18/e02-stamping-the-page",
+          "edit": [
+            "plugins/edition.ts"
+          ],
+          "check": "checks/ch18/e02-stamping-the-page.test.ts",
+          "solution": [
+            "plugins/edition.ts"
+          ],
+          "hints": [
+            "transformIndexHtml runs on each page, in the dev server and the build.",
+            "Return an array of tag descriptors rather than a changed string: { tag, attrs, injectTo }.",
+            "One meta tag, attrs { name: 'larkspur:edition', content: edition }, and one link, attrs { rel: 'preconnect', href: 'https://feed.larkspur.example' }, both with injectTo: 'head'."
+          ]
+        },
+        {
+          "id": "18.3",
+          "title": "The yard that stopped answering",
+          "dir": "exercises/ch18/e03-porter-no-next",
+          "edit": [
+            "plugins/feed-stub.ts"
+          ],
+          "check": "checks/ch18/e03-porter-no-next.test.ts",
+          "solution": [
+            "plugins/feed-stub.ts"
+          ],
+          "hints": [
+            "Run npm run dev and open the page. Which requests never get an answer?",
+            "A middleware must either answer or call next(). Line 12 returns and does neither.",
+            "Change it to `return next()`, or mount the middleware at '/api/departures' so Connect only calls it for the feed."
+          ]
+        }
+      ]
     },
     {
       "n": 19,
@@ -1119,7 +1225,62 @@
       "title": "Fast engines",
       "page": "part4/ch19-fast-engines",
       "learn": "Hook filters, ordering with enforce and apply, Rolldown plugins, caching",
-      "porter": "A filterless hook that runs on every module"
+      "porter": "A filterless hook that runs on every module",
+      "exercises": [
+        {
+          "id": "19.1",
+          "title": "Filters",
+          "dir": "exercises/ch19/e01-filters",
+          "edit": [
+            "plugins/csv-timetable.ts",
+            "plugins/stations.ts"
+          ],
+          "check": "checks/ch19/e01-filters.test.ts",
+          "solution": [
+            "plugins/csv-timetable.ts",
+            "plugins/stations.ts"
+          ],
+          "hints": [
+            "Each hook becomes { filter, handler }. The check counts how many modules each handler is called for.",
+            "For transform and load, the filter matches the resolved id: /\\.csv$/ and /^\\0virtual:stations$/. For resolveId, it matches what was imported: /^virtual:stations$/.",
+            "Once the filter says which modules the hook is for, take out the if that checked the id inside the function."
+          ]
+        },
+        {
+          "id": "19.2",
+          "title": "Order of working",
+          "dir": "exercises/ch19/e02-order-of-working",
+          "edit": [
+            "plugins/json-comments.ts"
+          ],
+          "check": "checks/ch19/e02-order-of-working.test.ts",
+          "solution": [
+            "plugins/json-comments.ts"
+          ],
+          "hints": [
+            "Build the site. Which plugin reports the error, and has yours run yet?",
+            "A plugin with no enforce runs after Vite's core plugins, and the JSON plugin is one of them.",
+            "Add enforce: 'pre' to the plugin object, so the comments are gone before the JSON plugin reads the file."
+          ]
+        },
+        {
+          "id": "19.3",
+          "title": "The edition stamp",
+          "dir": "exercises/ch19/e03-porter-every-module",
+          "edit": [
+            "plugins/edition-stamp.ts"
+          ],
+          "check": "checks/ch19/e03-porter-every-module.test.ts",
+          "solution": [
+            "plugins/edition-stamp.ts"
+          ],
+          "hints": [
+            "How many modules is the transform called for? date-fns alone has hundreds.",
+            "A module whose text does not contain __EDITION__ cannot contain the identifier. A filter can say that.",
+            "Use transform: { filter: { id: /\\.[cm]?[jt]sx?$/, code: '__EDITION__' }, handler(code) { … } } and drop the id check from the function."
+          ]
+        }
+      ]
     },
     {
       "n": 20,
@@ -1127,7 +1288,98 @@
       "title": "Audit 2: the timetable plugin",
       "page": "part4/ch20-audit-timetable-plugin",
       "audit": true,
-      "learn": "A plugin to review by method, with five flaws from Parts 1 to 4"
+      "learn": "A plugin to review by method, with five flaws from Parts 1 to 4",
+      "exercises": [
+        {
+          "id": "20.1",
+          "title": "Settings",
+          "dir": "exercises/ch20/timetable-site",
+          "edit": [
+            "plugins/settings.ts"
+          ],
+          "check": "checks/ch20/e01-settings.test.ts",
+          "solution": [
+            "plugins/settings.ts"
+          ],
+          "hints": [
+            "Build the site and search dist/ for fd_live_. Then for your user name.",
+            "loadEnv's third argument is the prefix a variable must start with. Every name starts with ''.",
+            "Read with the prefix 'LARKSPUR_', then keep only LARKSPUR_EDITION and LARKSPUR_HELPLINE by name: the feed token starts with LARKSPUR_ too."
+          ]
+        },
+        {
+          "id": "20.2",
+          "title": "The whole line",
+          "dir": "exercises/ch20/timetable-site",
+          "edit": [
+            "plugins/full-timetable.ts",
+            "src/main.ts"
+          ],
+          "check": "checks/ch20/e02-full-timetable.test.ts",
+          "solution": [
+            "plugins/full-timetable.ts",
+            "src/main.ts"
+          ],
+          "hints": [
+            "Read public/_headers, then the list of files the build wrote. Which file in assets/ breaks the rule's assumption?",
+            "The file needs a fixed name, so it cannot have a hash. Then it must not be in assets/.",
+            "emitFile with fileName: 'timetable.json', and change the link in src/main.ts to ${import.meta.env.BASE_URL}timetable.json."
+          ]
+        },
+        {
+          "id": "20.3",
+          "title": "Quoted names",
+          "dir": "exercises/ch20/timetable-site",
+          "edit": [
+            "plugins/parse-csv.ts",
+            "plugins/parse-csv.test.ts"
+          ],
+          "check": "checks/ch20/e03-quoted-names.test.ts",
+          "solution": [
+            "plugins/parse-csv.ts",
+            "plugins/parse-csv.test.ts"
+          ],
+          "hints": [
+            "Read the snapshot in parse-csv.test.ts as if it were the timetable. Which platform does the 08:45 leave from?",
+            "The parser splits on every comma. Walk the line a character at a time, and keep track of whether you are inside quotes; \"\" inside quotes is one quote mark.",
+            "Once the parser is right, the snapshot test fails: read the new output, then npx vitest run -u. Add a test with toEqual that says what a quoted value reads as, so that PORTER's parser would fail it."
+          ]
+        },
+        {
+          "id": "20.4",
+          "title": "The spreadsheet link",
+          "dir": "exercises/ch20/timetable-site",
+          "edit": [
+            "plugins/csv.ts"
+          ],
+          "check": "checks/ch20/e04-spreadsheet-link.test.ts",
+          "solution": [
+            "plugins/csv.ts"
+          ],
+          "hints": [
+            "Build the site and find what main.ts's spreadsheet variable became.",
+            "The id of the ?url import is src/timetables/LKQ.csv?url. Does /\\.csv/ match it?",
+            "End the pattern with $: filter: { id: /\\.csv$/ }."
+          ]
+        },
+        {
+          "id": "20.5",
+          "title": "The stand-in feed",
+          "dir": "exercises/ch20/timetable-site",
+          "edit": [
+            "plugins/feed-stub.ts"
+          ],
+          "check": "checks/ch20/e05-feed-stub.test.ts",
+          "solution": [
+            "plugins/feed-stub.ts"
+          ],
+          "hints": [
+            "Start the dev server and request /api/departures/SMH. What status and type come back?",
+            "next() passes the request on to Vite, which answers unknown paths with index.html. The comment promises a 404.",
+            "Answer it: res.statusCode = 404 and res.end(JSON.stringify({ error: `No such station: ${code}` })). Check the code is three capital letters first, and call next() if it is not."
+          ]
+        }
+      ]
     },
     {
       "n": 21,

@@ -74,6 +74,24 @@ Each entry came from a patch that built without errors and was still wrong.
 
 <!--@include: ../part3/ch16-track-survey.md#logbook-->
 
+## Part 4: The engine shed
+
+### 17. [Inside the engine](/part4/ch17-inside-the-engine)
+
+<!--@include: ../part4/ch17-inside-the-engine.md#logbook-->
+
+### 18. [Working in the yard](/part4/ch18-working-in-the-yard)
+
+<!--@include: ../part4/ch18-working-in-the-yard.md#logbook-->
+
+### 19. [Fast engines](/part4/ch19-fast-engines)
+
+<!--@include: ../part4/ch19-fast-engines.md#logbook-->
+
+### 20. [Audit 2: the timetable plugin](/part4/ch20-audit-timetable-plugin)
+
+<!--@include: ../part4/ch20-audit-timetable-plugin.md#logbook-->
+
 ## The rest of the line
 
-The logbooks for Parts 4 to 7 will appear here as those chapters are written.
+The logbooks for Parts 5 to 7 will appear here as those chapters are written.
