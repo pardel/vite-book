@@ -480,7 +480,51 @@
       "title": "Empty wagons",
       "page": "part2/ch08-empty-wagons",
       "learn": "Tree-shaking, side effects, barrel files and pure annotations",
-      "porter": "sideEffects: false, and the stylesheet that disappeared with it"
+      "porter": "sideEffects: false, and the departure board that was never defined",
+      "exercises": [
+        {
+          "id": "8.1",
+          "title": "Pure arithmetic",
+          "dir": "exercises/ch08/e01-pure-arithmetic",
+          "edit": [
+            "src/fares.ts"
+          ],
+          "check": "checks/ch08/e01-pure-arithmetic.test.ts",
+          "hints": [
+            "The page uses formatFare and nothing else. Build it with --minify false and find out what else came along.",
+            "FARE_TABLE is unused, but the call that creates it runs when the module loads. The bundler cannot tell whether buildFareTable() changes anything outside itself, so it keeps the call.",
+            "Annotate the call: export const FARE_TABLE = /* @__PURE__ */ buildFareTable()"
+          ]
+        },
+        {
+          "id": "8.2",
+          "title": "The station kit",
+          "dir": "exercises/ch08/e02-station-kit",
+          "edit": [
+            "src/station-kit/package.json"
+          ],
+          "check": "checks/ch08/e02-station-kit.test.ts",
+          "hints": [
+            "The page imports one function from the kit's index.ts, which re-exports every module in the kit. Which of those modules does the build keep, and why?",
+            "icons.ts calls registerIcon() at the top level, and signs.ts calls makeStyle(). The bundler keeps modules whose top-level code might do something. A package can promise that its modules do not.",
+            "Add \"sideEffects\": false to src/station-kit/package.json."
+          ]
+        },
+        {
+          "id": "8.3",
+          "title": "PORTER's patch: side effects",
+          "dir": "exercises/ch08/e03-porter-side-effects",
+          "edit": [
+            "package.json"
+          ],
+          "check": "checks/ch08/e03-porter-side-effects.test.ts",
+          "hints": [
+            "Build it and search the bundle for customElements. Then look at what main.ts imports from departure-board.ts.",
+            "import './departure-board' imports nothing by name: it is there only for what the module does when it runs. \"sideEffects\": false tells the bundler that no module here does anything when it runs.",
+            "List the modules that do have side effects: \"sideEffects\": [\"./src/departure-board.ts\"], or remove the field."
+          ]
+        }
+      ]
     },
     {
       "n": 9,
