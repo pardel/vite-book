@@ -828,7 +828,54 @@
       "title": "Dummy loads",
       "page": "part3/ch13-dummy-loads",
       "learn": "vi.fn, spies, vi.mock and hoisting, mocking fetch, restoring",
-      "porter": "A mock that leaks into the next test"
+      "porter": "A mock that leaks into the next test",
+      "exercises": [
+        {
+          "id": "13.1",
+          "title": "The announcer",
+          "dir": "exercises/ch13/e01-announcer",
+          "edit": [
+            "src/announcer.test.ts",
+            "src/announcer.ts"
+          ],
+          "check": "checks/ch13/e01-announcer.test.ts",
+          "hints": [
+            "Give announce a vi.fn() as its say function, then ask the stand-in what happened to it.",
+            "expect(say).not.toHaveBeenCalled() for a train on time; toHaveBeenCalledWith(text) for the exact words; toHaveBeenCalledTimes(1) for \"once\".",
+            "Use a '1 min late' row for the singular, and a 'Cancelled' row checked with both toHaveBeenCalledTimes(1) and toHaveBeenCalledWith('We are sorry to announce that the 11:45 to Brackenbridge Junction has been cancelled.')."
+          ]
+        },
+        {
+          "id": "13.2",
+          "title": "The board, without the feed",
+          "dir": "exercises/ch13/e02-board-without-feed",
+          "edit": [
+            "src/board.test.ts",
+            "src/board.ts"
+          ],
+          "check": "checks/ch13/e02-board-without-feed.test.ts",
+          "hints": [
+            "The file already replaces minutesLate with a stand-in. In each test, tell it what to answer before calling boardRows.",
+            "vi.mocked(minutesLate).mockResolvedValueOnce(0) for a train on time; mockRejectedValueOnce(new CancelledError(…)) for a cancelled one; mockRejectedValueOnce(new RangeError(…)) for any other failure, checked with await expect(…).rejects.toThrow(RangeError).",
+            "For 'once for each service': queue two answers, call boardRows with two services, then expect(minutesLate).toHaveBeenCalledTimes(2) and check vi.mocked(minutesLate).mock.calls."
+          ]
+        },
+        {
+          "id": "13.3",
+          "title": "PORTER's patch: the leaking stand-in",
+          "dir": "exercises/ch13/e03-porter-leak",
+          "edit": [
+            "src/tickets.test.ts",
+            "vite.config.ts"
+          ],
+          "check": "checks/ch13/e03-porter-leak.test.ts",
+          "hints": [
+            "Run one test on its own: npx vitest run -t \"right station\". Why does it pass in the full run?",
+            "The first test replaces fetch and never puts it back. The other two tests use that stand-in without creating one: they only pass because the first test ran first.",
+            "Give each test its own vi.spyOn(globalThis, 'fetch') with the answer it needs, and set test: { restoreMocks: true } in vite.config.ts so that every spy is put back after its test."
+          ]
+        }
+      ]
     },
     {
       "n": 14,

@@ -472,6 +472,25 @@ export async function runTests(dir: string, options: TestRunOptions = {}): Promi
 export function mutate(from: string, to: string): (code: string) => string {
   return (code) => {
     signal(code.includes(from), `this check expects the code under test to be unchanged, but it no longer contains: ${from}`)
+    if (code.split(from).length > 2) throw new Error(`mutate: ${JSON.stringify(from)} occurs more than once`)
     return code.replace(from, to)
   }
+}
+
+/**
+ * Environment variables for `runTests` that make any real network request
+ * from a test throw at once. A test that should have used a stand-in for
+ * `fetch`, and did not, fails with "a test tried to use the real network".
+ */
+export async function noNetwork(): Promise<Record<string, string>> {
+  const { mkdirSync, writeFileSync } = await import('node:fs')
+  const { pathToFileURL } = await import('node:url')
+  const dir = join(REPO, '.signal')
+  mkdirSync(dir, { recursive: true })
+  const guard = join(dir, 'no-network.mjs')
+  writeFileSync(
+    guard,
+    "globalThis.fetch = async (url) => { throw new Error(`a test tried to use the real network: ${url}`) }\n",
+  )
+  return { NODE_OPTIONS: `--import=${pathToFileURL(guard).href}` }
 }
