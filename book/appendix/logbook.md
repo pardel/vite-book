@@ -132,6 +132,20 @@ Each entry came from a patch that built without errors and was still wrong.
 
 <!--@include: ../part6/ch29-frameworks.md#logbook-->
 
-## The rest of the line
+## Part 7: Opening day
 
-The logbook for Part 7 will appear here as its chapters are written.
+### 30. [Timing the run](/part7/ch30-timing-the-run)
+
+<!--@include: ../part7/ch30-timing-the-run.md#logbook-->
+
+### 31. [New rolling stock](/part7/ch31-new-rolling-stock)
+
+<!--@include: ../part7/ch31-new-rolling-stock.md#logbook-->
+
+### 32. [Audit 3: the whole line](/part7/ch32-audit-whole-line)
+
+<!--@include: ../part7/ch32-audit-whole-line.md#logbook-->
+
+### 33. [Capstone: an unfamiliar codebase](/part7/ch33-capstone)
+
+<!--@include: ../part7/ch33-capstone.md#logbook-->

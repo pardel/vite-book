@@ -74,7 +74,9 @@ The course is planned as seven parts and 33 chapters; the [timetable](https://pa
 
 **Part 6, Other gauges** (beyond the browser) is complete: four chapters and 12 exercises, covering server-side rendering in the dev server and the build, hydration and externals, the Environment API with environment-aware plugins and an edge build, VitePress with Vue components and data loaders, and the Vue and React plugins and the meta-frameworks built on Vite.
 
-The two appendices, the reviewer's logbook and PORTER's phrasebook, grow with each part. Part 7 (opening day, with a final audit and a capstone) is still being written.
+**Part 7, Opening day** (the line in service) is complete: four chapters and 15 exercises, covering debug logs, CPU profiles, dev server warm-up and bundle analysis, upgrading across major versions of Vite and Vitest and the options that change silently, a third audit, of the whole monorepo, tools first, and a capstone on another railway's project, ending in a written verdict.
+
+The course is complete: seven parts, 33 chapters and 112 exercises. The two appendices, the reviewer's logbook and PORTER's phrasebook, collect every chapter's lessons in one place.
 
 ## Versions
 

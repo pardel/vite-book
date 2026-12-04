@@ -2204,7 +2204,64 @@
       "title": "Capstone: an unfamiliar codebase",
       "page": "part7/ch33-capstone",
       "audit": true,
-      "learn": "Another railway's generated project, assessed end to end, with a written verdict"
+      "learn": "Another railway's generated project, assessed end to end, with a written verdict",
+      "exercises": [
+        {
+          "id": "33.1",
+          "title": "Ready on a fresh clone",
+          "dir": "exercises/ch33/fernhaven-board",
+          "edit": [
+            "vite.config.ts",
+            "src/render.test.ts"
+          ],
+          "check": "checks/ch33/e01-ready.test.ts",
+          "solution": [
+            "vite.config.ts",
+            "src/render.test.ts"
+          ],
+          "hints": [
+            "Run npm run ready in the exercise folder (it is npx vitest run, then npx vite build). Read the first error of each.",
+            "One test needs a DOM, and has none. The build's config was written for a Vite before 8: Chapter 7 says what replaced it.",
+            "// @vitest-environment jsdom at the top of src/render.test.ts. In vite.config.ts, replace rollupOptions.output.manualChunks with rolldownOptions.output.codeSplitting: { groups: [{ name: 'vendor', test: /node_modules[\\\\/]date-fns/ }] }."
+          ]
+        },
+        {
+          "id": "33.2",
+          "title": "The reported bug",
+          "dir": "exercises/ch33/fernhaven-board",
+          "edit": [
+            "src/board.ts",
+            "src/board.test.ts"
+          ],
+          "check": "checks/ch33/e02-reported-bug.test.ts",
+          "solution": [
+            "src/board.ts",
+            "src/board.test.ts"
+          ],
+          "hints": [
+            "Fernhaven's report: at nine in the morning, the 10:15 was shown above the 9:05. Write a test with those times first, and watch it fail.",
+            "The feed sends \"9:05\", not \"09:05\", and sortDepartures compares the times as text, character by character.",
+            "Turn each time into minutes after midnight and compare those numbers, or use localeCompare with { numeric: true }."
+          ]
+        },
+        {
+          "id": "33.3",
+          "title": "The verdict",
+          "dir": "exercises/ch33/fernhaven-board",
+          "edit": [
+            "VERDICT.md"
+          ],
+          "check": "checks/ch33/e03-verdict.test.ts",
+          "solution": [
+            "VERDICT.md"
+          ],
+          "hints": [
+            "Go through the passes from Audit 3: run the tools, then ask what the passenger gets. Build the board and search dist/ for anything from .env.",
+            "Every VITE_ variable is in the script every visitor downloads. Read the comment above VITE_FEED_KEY in .env.",
+            "Under Must fix: the published feed key (.env:4, src/feed.ts:6), and that it has to be replaced. Then the two fixes you made, and what else you would ask for. The model verdict is in the chapter."
+          ]
+        }
+      ]
     }
   ]
 }

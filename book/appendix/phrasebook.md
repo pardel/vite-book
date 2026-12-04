@@ -40,6 +40,12 @@ Each row is an idiom PORTER reaches for, what to write in its place, and what ha
 | `manualChunks: { vendor: [...] }` | `codeSplitting: { groups: [{ name: 'vendor', test: /node_modules/ }] }` | The build fails: `manualChunks is not a function`. ([Chapter 7](/part2/ch07-junctions)) |
 | `build: { target: 'es2015' }` | Leave the default, `'baseline-widely-available'`, unless you know who you are supporting | A larger, slower bundle for browsers nobody uses, and still no polyfills: the target changes syntax, not APIs. ([Chapter 6](/part2/ch06-making-up-the-train)) |
 | `"sideEffects": false` in an app's `package.json` | Leave it out, or list the modules that do have side effects | Modules imported only for their effects (`import './departure-board'`) are dropped. No warning. ([Chapter 8](/part2/ch08-empty-wagons)) |
+| `build: { minify: false }`, to make builds faster | Leave minification on. Measure first; `reportCompressedSize: false` is the setting that saves time and ships the same files | The build is a few milliseconds faster, and every visitor downloads nearly three times the JavaScript. ([Chapter 30](/part7/ch30-timing-the-run)) |
+| A bundle analyzer plugin in every build | Only in a mode of its own: `mode === 'analyze'` | The report is written into `dist/`, and published with the site. ([Chapter 30](/part7/ch30-timing-the-run)) |
+| `esbuild: { drop: ['console'] }` | `rolldownOptions: { treeshake: { manualPureFunctions: ['console.log'] } }` | Ignored, without a warning. Every `console.log` ships, with whatever it logs. ([Chapter 31](/part7/ch31-new-rolling-stock)) |
+| `resolve: { browserField: false }` | `resolve.mainFields` without `'browser'` | A warning, and the setting is ignored: packages' `"browser"` builds are used again. ([Chapter 31](/part7/ch31-new-rolling-stock)) |
+| `optimizeDeps: { esbuildOptions: { … } }` | `optimizeDeps: { rolldownOptions: { … } }` | Partly translated, with a warning on every start. ([Chapter 31](/part7/ch31-new-rolling-stock)) |
+| `build: { polyfillModulePreload: false }` | `build: { modulePreload: { polyfill: false } }` | Still honoured, with a warning on every build. ([Chapter 31](/part7/ch31-new-rolling-stock)) |
 
 ## On the server
 
@@ -66,6 +72,7 @@ Each row is an idiom PORTER reaches for, what to write in its place, and what ha
 | `vitest -u` when a snapshot fails | Read the diff first: fix the code if the change is a bug | The bug is written into the snapshot, and the test checks that it stays. ([Chapter 14](/part3/ch14-inspection-photographs)) |
 | `await new Promise((r) => setTimeout(r, 1000))` before an assertion | `await expect.element(locator).toBeVisible()` | Too short on a slow machine, too long on a fast one: a test that fails at random. ([Chapter 15](/part3/ch15-real-track)) |
 | `coverage.exclude: ['src/delay-repay.ts']` because it is hard to test | Tests for it, or a lower threshold with a comment saying why | The report says 100% of a codebase that no longer includes the risky file. ([Chapter 16](/part3/ch16-track-survey)) |
+| A shared `vi.fn()` whose calls are counted across tests | A `vi.fn()` inside each test that uses one | Vitest 5 clears every mock's calls before each test, so the counts are wrong. `clearMocks: false` makes them pass, and keeps the tests dependent on each other. ([Chapter 31](/part7/ch31-new-rolling-stock)) |
 
 ## In plugins
 

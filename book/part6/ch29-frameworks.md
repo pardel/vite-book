@@ -247,4 +247,4 @@ The check builds the widget with its own config, reads its `package.json`, and r
 
 That is the other gauges. You can render pages on a server and hydrate them, build for the browser, the station server and the edge from one config, write plugins that know where their code will run, publish a handbook with VitePress, and put Vue and React on the line, once each. You have reviewed four more of PORTER's patches.
 
-Part 7, **Opening day**, is the last. It is about the line in service: timing it, upgrading it, a final audit of everything, and a capstone on someone else's code. It is being laid now.
+Part 7, **Opening day**, is the last. It is about the line in service: timing it, upgrading it, a final audit of everything, and a capstone on someone else's code. It starts with [Timing the run](/part7/ch30-timing-the-run).

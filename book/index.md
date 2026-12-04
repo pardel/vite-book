@@ -61,4 +61,4 @@ Checkpoints and reviews you complete are remembered by this browser only. Exerci
 
 Go to [Setup](/setup). It takes about five minutes. Then [Chapter 1](/part1/ch01-first-light) switches the departure boards on.
 
-The full [timetable](/timetable) lists every chapter and what PORTER gets wrong in each. Parts 1 to 6 are written; Part 7 is being laid.
+The full [timetable](/timetable) lists every chapter and what PORTER gets wrong in each. All seven parts are written.
