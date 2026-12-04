@@ -4,6 +4,7 @@
 // You do not need to read this file to do the course, but you are welcome
 // to: everything here uses Vite's public JavaScript API.
 import { existsSync, readFileSync, rmSync } from 'node:fs'
+import { createRequire } from 'node:module'
 import { dirname, join, resolve } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import {
@@ -360,5 +361,117 @@ export async function withStationServer<T>(dir: string, fn: (served: Served) => 
     }
   } finally {
     clean(dist)
+  }
+}
+
+// ------------------------------------------------------------ test runs
+// From Part 3 on, you write the tests. A check then runs your tests the
+// way you would, with `npx vitest run` in the exercise folder, on a copy
+// of the folder. Some checks also break the code in the copy on purpose
+// (a "mutant"), and expect at least one of your tests to fail: a test that
+// cannot fail cannot warn anyone.
+
+export interface TestResult {
+  /** The test file, relative to the exercise folder. */
+  file: string
+  /** The test's full name: describe blocks, then the test. */
+  name: string
+  status: 'passed' | 'failed' | 'skipped' | 'pending' | 'todo' | 'disabled'
+}
+
+export interface TestRun {
+  /** Vitest exited with code 0. */
+  ok: boolean
+  /** The test files that ran, relative to the exercise folder. */
+  files: string[]
+  tests: TestResult[]
+  passed: TestResult[]
+  failed: TestResult[]
+  /** Everything Vitest printed. */
+  output: string
+}
+
+export interface TestRunOptions {
+  /** Files to change in the copy before running: new contents, or a function of the old. */
+  change?: Record<string, string | ((code: string) => string)>
+  /** Extra command-line arguments for `vitest run`. */
+  args?: string[]
+  /** Extra environment variables. */
+  env?: Record<string, string>
+}
+
+/** Vitest's command-line script, wherever node_modules is. */
+function vitestBin(): string {
+  const require = createRequire(import.meta.url)
+  return join(dirname(require.resolve('vitest/package.json')), 'vitest.mjs')
+}
+
+/** Run `npx vitest run` in a copy of an exercise folder. */
+export async function runTests(dir: string, options: TestRunOptions = {}): Promise<TestRun> {
+  const { cpSync, mkdirSync, writeFileSync } = await import('node:fs')
+  const { spawn } = await import('node:child_process')
+  const { relative } = await import('node:path')
+  const runs = join(REPO, '.signal', 'runs')
+  mkdirSync(runs, { recursive: true })
+  const copy = join(runs, `${dir.split(/[\\/]/).pop()}-${process.pid}-${Math.random().toString(36).slice(2, 8)}`)
+  cpSync(dir, copy, { recursive: true, filter: (src) => !/[\\/](dist|node_modules|coverage|__screenshots__)([\\/]|$)/.test(src.slice(dir.length)) })
+  try {
+    for (const [file, change] of Object.entries(options.change ?? {})) {
+      const path = join(copy, file)
+      const before = existsSync(path) ? readFileSync(path, 'utf8') : ''
+      writeFileSync(path, typeof change === 'function' ? change(before) : change)
+    }
+    const report = join(copy, '.vitest-report.json')
+    // The check itself runs inside Vitest: leave its settings behind.
+    const env: Record<string, string> = {}
+    for (const [key, value] of Object.entries(process.env)) {
+      if (value !== undefined && !/^(VITEST|TEST$|NODE_OPTIONS$)/.test(key)) env[key] = value
+    }
+    env.FORCE_COLOR = '0'
+    Object.assign(env, options.env)
+    const output = await new Promise<{ code: number | null; text: string }>((done) => {
+      const child = spawn(
+        process.execPath,
+        [vitestBin(), 'run', '--reporter=default', '--reporter=json', `--outputFile.json=${report}`, ...(options.args ?? [])],
+        { cwd: copy, env },
+      )
+      let text = ''
+      child.stdout.on('data', (d) => (text += d))
+      child.stderr.on('data', (d) => (text += d))
+      child.on('close', (code) => done({ code, text }))
+    })
+    const tests: TestResult[] = []
+    const files: string[] = []
+    if (existsSync(report)) {
+      for (const file of JSON.parse(readFileSync(report, 'utf8')).testResults ?? []) {
+        const rel = relative(copy, file.name).split('\\').join('/')
+        files.push(rel)
+        for (const t of file.assertionResults ?? []) {
+          tests.push({ file: rel, name: [...(t.ancestorTitles ?? []), t.title].join(' > '), status: t.status })
+        }
+      }
+    }
+    return {
+      ok: output.code === 0,
+      files,
+      tests,
+      passed: tests.filter((t) => t.status === 'passed'),
+      failed: tests.filter((t) => t.status === 'failed'),
+      output: output.text,
+    }
+  } finally {
+    clean(copy)
+  }
+}
+
+/**
+ * A change for `runTests`: replace `from` with `to` in a file. Fails the
+ * check if `from` is not there, which means the file has been edited when
+ * the exercise asked you to leave it alone.
+ */
+export function mutate(from: string, to: string): (code: string) => string {
+  return (code) => {
+    signal(code.includes(from), `this check expects the code under test to be unchanged, but it no longer contains: ${from}`)
+    return code.replace(from, to)
   }
 }

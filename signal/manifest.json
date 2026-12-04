@@ -704,7 +704,68 @@
       "title": "Signals",
       "page": "part3/ch11-signals",
       "learn": "Vitest basics, sharing Vite's config, watch mode, filtering, reading failures",
-      "porter": "A test file written for Jest, which passes for the wrong reason"
+      "porter": "A test file written for Jest, which passes for the wrong reason",
+      "exercises": [
+        {
+          "id": "11.1",
+          "title": "First signal",
+          "dir": "exercises/ch11/e01-first-signal",
+          "edit": [
+            "src/fares.test.ts",
+            "src/fares.ts"
+          ],
+          "check": "checks/ch11/e01-first-signal.test.ts",
+          "hints": [
+            "Turn each test.todo into a test. Read the comment above singleFare: each bullet point is a rule, and each rule needs a test that would fail if the rule were broken.",
+            "Pick inputs where breaking the rule would change the answer. A child fare that is already a multiple of 10p after halving cannot show that rounding is missing; a short child journey is the only way to reach the £1.50 minimum.",
+            "For example: singleFare('BBJ', 'LKQ') is 444; singleFare('LKQ', 'BBJ', { child: true }) is 220; singleFare('LKQ', 'SMH', { child: true }) is 150; and expect(() => singleFare('LKQ', 'XYZ')).toThrow(RangeError)."
+          ]
+        },
+        {
+          "id": "11.2",
+          "title": "One config",
+          "dir": "exercises/ch11/e02-one-config",
+          "edit": [
+            "vitest.config.ts",
+            "vite.config.ts"
+          ],
+          "check": "checks/ch11/e02-one-config.test.ts",
+          "hints": [
+            "Run npx vitest run in the exercise folder and read the first error. Where is '@line' defined?",
+            "When a project has a vitest.config.ts, Vitest reads that file and not vite.config.ts. The alias and the define are in the file Vitest is not reading.",
+            "Either delete vitest.config.ts and move its test block into vite.config.ts (with /// <reference types=\"vitest/config\" /> at the top), or keep it and export mergeConfig(viteConfig, defineConfig({ test: { … } })), importing viteConfig from './vite.config.ts'."
+          ]
+        },
+        {
+          "id": "11.3",
+          "title": "Reading the signal",
+          "dir": "exercises/ch11/e03-reading-the-signal",
+          "edit": [
+            "src/departures.ts"
+          ],
+          "check": "checks/ch11/e03-reading-the-signal.test.ts",
+          "hints": [
+            "Four tests fail. Read the first failure only: what did the test expect, what did it receive, and for which input?",
+            "nextDeparture compares the times as strings. As text, '10:15' >= '9:30' is false, because '1' comes before '9'.",
+            "Compare minutes instead: times.find((time) => toMinutes(time) >= toMinutes(now)). toMinutes is already in the file."
+          ]
+        },
+        {
+          "id": "11.4",
+          "title": "PORTER's patch: the Jest tests",
+          "dir": "exercises/ch11/e04-porter-jest-tests",
+          "edit": [
+            "src/__tests__/refunds.ts",
+            "src/refunds.ts"
+          ],
+          "check": "checks/ch11/e04-porter-jest-tests.test.ts",
+          "hints": [
+            "npx vitest run says how many test files it ran. Count the test files in src/.",
+            "Vitest only runs files whose names end in .test.ts or .spec.ts (and the same for .js and the rest). Jest also ran every file in a __tests__ folder. Once the refund tests run, read what they find.",
+            "Rename src/__tests__/refunds.ts to src/__tests__/refunds.test.ts. The tests then fail: ADMIN_FEE is 1, but amounts are in pence, so it should be 100."
+          ]
+        }
+      ]
     },
     {
       "n": 12,
