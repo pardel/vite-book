@@ -359,7 +359,67 @@
       "title": "Making up the train",
       "page": "part2/ch06-making-up-the-train",
       "learn": "vite build and preview, the anatomy of dist/, hashed names, targets, minification, Rolldown and Oxc",
-      "porter": "A minifier option for a minifier Vite no longer uses"
+      "porter": "terserOptions for a minifier Vite no longer runs: the console logging stays",
+      "exercises": [
+        {
+          "id": "6.1",
+          "title": "The fault log",
+          "dir": "exercises/ch06/e01-fault-log",
+          "edit": [
+            "vite.config.ts"
+          ],
+          "check": "checks/ch06/e01-fault-log.test.ts",
+          "hints": [
+            "A source map connects each position in the minified bundle to a position in your source. build.sourcemap turns them on.",
+            "sourcemap: true writes the maps and adds a //# sourceMappingURL comment to each file, so browsers fetch them. One of the other values writes the maps without the comment.",
+            "build: { sourcemap: 'hidden' }"
+          ]
+        },
+        {
+          "id": "6.2",
+          "title": "Fernhaven screens",
+          "dir": "exercises/ch06/e02-fernhaven-screens",
+          "edit": [
+            "vite.config.ts",
+            "src/board.ts"
+          ],
+          "check": "checks/ch06/e02-fernhaven-screens.test.ts",
+          "hints": [
+            "build.target says which browsers the bundle must run in. The default is browsers from the start of 2026: Chrome 111 and later.",
+            "With target: 'chrome87', Vite rewrites syntax Chrome 87 cannot parse. It does not add methods that Chrome 87 lacks, and arrays had no .at() until Chrome 92.",
+            "build: { target: 'chrome87' } in the config, and rows[rows.length - 1] in place of rows.at(-1)."
+          ]
+        },
+        {
+          "id": "6.3",
+          "title": "The ticket office",
+          "dir": "exercises/ch06/e03-ticket-office",
+          "edit": [
+            "vite.config.ts"
+          ],
+          "check": "checks/ch06/e03-ticket-office.test.ts",
+          "hints": [
+            "Without an index.html, the build needs to be told where to start. The input option takes a path, relative to the project root.",
+            "The ticket office's server cannot guess hashed names like index-C5rpYApR.js. build.manifest writes a JSON file that maps each entry to the files it became.",
+            "input: 'src/main.ts' at the top level of the config, and build: { manifest: true }."
+          ]
+        },
+        {
+          "id": "6.4",
+          "title": "PORTER's patch: the quiet console",
+          "dir": "exercises/ch06/e04-porter-quiet-console",
+          "edit": [
+            "vite.config.ts",
+            "src/main.ts"
+          ],
+          "check": "checks/ch06/e04-porter-quiet-console.test.ts",
+          "hints": [
+            "Build it and search dist/assets for console.log. Then look up which minifier Vite 8 uses by default.",
+            "terserOptions are only read when build.minify is 'terser'. The default minifier is Oxc, run by Rolldown, and nothing tells you the options were ignored.",
+            "Either delete the logging from main.ts (best: the code should not log passengers at all), or move the setting to build.rolldownOptions.output.minify.compress.dropConsole. Then delete terserOptions."
+          ]
+        }
+      ]
     },
     {
       "n": 7,
