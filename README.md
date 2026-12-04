@@ -1,0 +1,81 @@
+# The Larkspur Line
+
+A hands-on course in **Vite**, **Vitest** and **Vite+** for programmers who want to use their build tools with understanding and, just as much, to judge tooling code they did not write.
+
+The Larkspur Line is a nineteen-mile coastal railway reopening after forty years. You are its first web engineer. You build its departure boards, website and ticket office one short session at a time, and you review the patches written by PORTER, the railway's well-read and slightly out-of-date AI assistant. PORTER's code always builds. It is not always right.
+
+**Read the book:** <https://pardel.github.io/vite-book/>
+
+## Start
+
+You need Node.js 22.12 or newer, and git.
+
+```bash
+git clone https://github.com/pardel/vite-book.git
+```
+
+```bash
+cd vite-book
+```
+
+```bash
+npm install
+```
+
+```bash
+npm run signals
+```
+
+That shows every exercise and whether it passes: the signal box. Then open the book at [Setup](https://pardel.github.io/vite-book/setup) and follow along.
+
+| Command | What it does |
+|---|---|
+| `npm run signals` | Show every exercise, red or green |
+| `npm run next` | Check the first exercise that is still red |
+| `npm run check 1.2` | Check one exercise |
+| `npm run hint` | One more hint for the next exercise (`npm run hint 1.2` for a given one) |
+| `npm run solution 1.2` | Print a reference solution |
+| `npm run yard 1.2` | Open an exercise in Vite's dev server |
+| `npm run book` | Run the book locally |
+
+## How it is organised
+
+Each chapter is a 30 to 45 minute session: a lesson in the book with real commands and their real output, checkpoints that ask you to predict what Vite will do, three or four exercises in this repository, and one PORTER patch to review in the book and fix in the repository.
+
+The checks do not read your code for the right words. They run real Vite builds and real dev servers against each exercise, through Vite's JavaScript API, and look at what comes out: the files in the build, what the dev server sends the browser, and whether a save is a hot update or a full reload.
+
+| Path | Contents |
+|---|---|
+| `book/` | The book, a VitePress site. Chapters are in `book/partN/`. |
+| `exercises/chNN/eNN-name/` | One small Vite project per exercise: the files you edit |
+| `checks/chNN/` | The Vitest checks that decide whether an exercise is done |
+| `checks/support/rail.ts` | Helpers the checks share: builds, dev servers, hot updates |
+| `solutions/chNN/` | Reference solutions: only the files that change |
+| `signal/` | The signal box runner, and `manifest.json`, which lists every part, chapter, exercise and hint |
+| `scripts/verify.mjs` | Checks the course itself: every exercise fails unsolved and passes solved |
+
+## Status
+
+The course is planned as seven parts and 33 chapters; the [timetable](https://pardel.github.io/vite-book/timetable) lists them all, with what PORTER gets wrong in each.
+
+**Part 1, The shunting yard** (Vite's dev server) is complete: five chapters and 18 exercises, covering the dev server and the build, modules and pre-bundling, CSS and assets, hot module replacement, and modes and environment variables. The two appendices, the reviewer's logbook and PORTER's phrasebook, grow with each part.
+
+Parts 2 to 7 (production builds, Vitest, plugins, Vite+, SSR and VitePress, and a capstone) are still being written.
+
+## Versions
+
+Everything is pinned to exact versions in `package.json`, and the book's output was produced with them: Vite 8.4.1, Vitest 5.1.2 and VitePress 2.0.0-alpha.21. If you use other versions, most of the course still applies, but hashes, messages and some defaults will differ.
+
+## Working on the course
+
+See [AUTHORING.md](AUTHORING.md) for how chapters, exercises and checks fit together, and the house style.
+
+```bash
+npm run verify
+```
+
+```bash
+npm run book:build
+```
+
+CI runs both on every push.

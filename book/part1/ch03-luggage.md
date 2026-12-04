@@ -304,12 +304,14 @@ What would have shown PORTER the broken map before Anwen saw it?
 ## Logbook
 
 ::: logbook
+<!-- #region logbook -->
 - **A URL in a string is invisible to Vite.** It is not checked, not copied into the build, not given a hash and not given the base. Look for `/src/` and hard-coded paths in strings.
 - **Images, fonts and other files your code uses should be imported** (or referenced with `url()` in CSS, or `new URL(…, import.meta.url)`), so that the build knows about them.
 - **`public/` is for files that must keep their name.** If something in `public/` is only used by your own code, ask why it is not imported.
 - **Generic class names in global stylesheets will collide eventually.** `.module.css` gives each file its own names; a misspelt one is `undefined`, not an error.
 - **Small imported files become `data:` URLs.** Fine for pictures and icons; wrong for files people download.
 - **A site under a path needs `base`**, and every URL built in code should start from `import.meta.env.BASE_URL`.
+<!-- #endregion logbook -->
 :::
 
 Next: [Changing carriages](/part1/ch04-changing-carriages), where the dev server updates a running page without reloading it, and PORTER's station clock gains a second hand every time anyone saves.

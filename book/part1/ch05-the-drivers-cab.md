@@ -242,6 +242,7 @@ The leaked build was live for a week. You have fixed the config and published a 
 ## Logbook
 
 ::: logbook
+<!-- #region logbook -->
 - **Anything a browser can download is public.** That includes every `VITE_` variable and everything passed through `define`.
 - **`define: { 'process.env': … }` is a red flag.** It usually means code written for Create React App or Node, and it often publishes the whole environment. Browser code reads `import.meta.env.VITE_*`.
 - **`loadEnv(mode, dir, '')` returns everything**, including the build machine's environment. Ask for the prefix you need.
@@ -249,6 +250,7 @@ The leaked build was live for a week. You have fixed the config and published a 
 - **A mode chooses settings, not a pipeline.** `--mode staging` is still a production build.
 - **Code behind `import.meta.env.MODE` and `DEV` checks is removed from builds where it cannot run**, so a staging banner costs production nothing.
 - **A leaked secret is replaced, not deleted.**
+<!-- #endregion logbook -->
 :::
 
 ## End of Part 1

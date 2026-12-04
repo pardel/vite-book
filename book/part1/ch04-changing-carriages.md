@@ -240,12 +240,14 @@ Suppose PORTER had **not** kept the state in `hot.data`, so that each version st
 ## Logbook
 
 ::: logbook
+<!-- #region logbook -->
 - **A module that calls `import.meta.hot.accept()` must clean up after itself.** For every `setInterval`, `addEventListener`, subscription or connection it starts, look for the `dispose` that stops it.
 - **State kept in `hot.data` is shared by every version of the module still running.** That makes a leak worse, not better.
 - **Write `import.meta.hot.accept(` literally.** The dev server finds boundaries by reading the source; an aliased call is a full reload.
 - **Importers keep the old version's exports.** A self-accepting module should own its effects, or its importer should accept it and take the new exports from the callback.
 - **Wrap HMR code in `if (import.meta.hot)`.** It is removed from the build, so it costs nothing in production.
 - **Test hot code by saving it.** A single page load tests none of it.
+<!-- #endregion logbook -->
 :::
 
 Next: [The driver's cab](/part1/ch05-the-drivers-cab), where the site learns the difference between the test server and the real one, and PORTER puts the ticketing system's secret key in every visitor's browser.

@@ -706,6 +706,8 @@ pre {
 
 /* ------------------------------------------------------------ the parts */
 .vp-doc table { font-size: 0.95rem; }
+/* Let long code in table cells wrap, instead of stretching the table off the page. */
+.vp-doc td code { white-space: normal; overflow-wrap: anywhere; }
 
 @media (prefers-reduced-motion: reduce) {
   * { transition: none !important; }

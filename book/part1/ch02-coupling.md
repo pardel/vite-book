@@ -258,12 +258,14 @@ A package you install from npm is published only as CommonJS: its code is full o
 ## Logbook
 
 ::: logbook
+<!-- #region logbook -->
 - **`require`, `module.exports` and `__dirname` do not belong in browser code.** They may build and still fail in the dev server, and the reverse.
 - **Every value you import into the browser is published.** A default import of a JSON file brings the whole file; named imports bring only the fields you name.
 - **Aliases point at absolute paths**, and the editor's `paths` should agree with Vite's (`resolve.tsconfigPaths` keeps one list).
 - **Glob patterns must be string literals.** A pattern built from a variable matches nothing, silently.
 - **A change to a dependency that does not show up** is the pre-bundle cache: `vite --force`.
 - **"Synchronous" is not a reason to avoid `import`.** Static imports are loaded before the importing module runs.
+<!-- #endregion logbook -->
 :::
 
 Next: [Luggage](/part1/ch03-luggage), where the website gets its stylesheets and pictures, and PORTER finds a path that only exists on its own machine.

@@ -204,7 +204,7 @@ export default defineConfig({
 `input` lists the build's entry points, relative to the project root. That is what exercise 1.2 needs.
 
 ::: compare If you have read older guides
-Older articles put the entry points in `build.rollupOptions.input`. Vite 8 renamed `build.rollupOptions` to `build.rolldownOptions` (the old name still works, with a deprecation warning), and added the top-level `input` option as the simpler way to say the same thing. You will see all three in the wild, and PORTER uses the oldest one.
+Older articles put the entry points in `build.rollupOptions.input`. Vite 8 renamed `build.rollupOptions` to `build.rolldownOptions` (the old name still works, and Vite 8.4 does not warn about it), and added the top-level `input` option as the simpler way to say the same thing. You will see all three in the wild, and PORTER uses the oldest one.
 :::
 
 ### Paths in a config file are relative to different things
@@ -339,12 +339,14 @@ Your fix turns the signal green. Which question should you ask PORTER before tru
 ## Logbook
 
 ::: logbook
+<!-- #region logbook -->
 - **Was it built, and was the build tried?** Ask for both. The dev server and the build are different pipelines, and each can work while the other fails. `vite build && vite preview` takes seconds.
 - **Read the whole build output.** Warnings do not fail a build. Look between `transforming...` and `✓ built`.
 - **Every `<script>` in `index.html` that points at your source needs `type="module"`.** Anything else is copied into the build as it is.
 - **Pages the build has not been told about are silently missing.** Extra HTML pages need to be listed in `input`.
 - **Check which folder each path in a config is relative to.** `root` follows the working directory, `outDir` follows the root, and `import.meta.dirname` follows the config file.
 - **Vite does not check types.** Something else must: the editor, `tsc --noEmit`, or `vp check`.
+<!-- #endregion logbook -->
 :::
 
 Next: [Coupling](/part1/ch02-coupling), where the station's code starts importing other people's, and PORTER brings in a habit from 2016.

@@ -1,0 +1,25 @@
+name: CI
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  course:
+    name: Exercises, solutions and book
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: actions/setup-node@v6
+        with:
+          node-version: 24
+          cache: npm
+
+      - run: npm ci
+
+      - name: Exercises fail unsolved and pass with the reference solutions
+        run: npm run verify
+
+      - name: Build the book
+        run: npm run book:build
