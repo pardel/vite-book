@@ -1,0 +1,9 @@
+node_modules/
+dist/
+.signal/
+.verify/
+book/.vitepress/cache/
+book/.vitepress/dist/
+*.local
+.DS_Store
+.proto/

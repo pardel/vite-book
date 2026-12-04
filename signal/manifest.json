@@ -1,0 +1,212 @@
+{
+  "parts": [
+    { "n": 1, "title": "The shunting yard", "subtitle": "Vite's dev server", "summary": "The line is being rebuilt, and nothing runs to time yet. You learn what Vite does while you develop: one module at a time, on demand, with changes pushed to the browser as you save." },
+    { "n": 2, "title": "The mainline", "subtitle": "Production builds", "summary": "Couple the carriages and send the train out. Rolldown builds, code splitting, tree-shaking and putting the site in front of real passengers." },
+    { "n": 3, "title": "The signal box", "subtitle": "Testing with Vitest", "summary": "Nothing leaves the yard on a red signal. Vitest from first test to browser mode, mocks, snapshots and coverage." },
+    { "n": 4, "title": "The engine shed", "subtitle": "Writing plugins", "summary": "Open up the machinery. The plugin hooks that every framework uses, written by hand for the railway's own file formats." },
+    { "n": 5, "title": "The control room", "subtitle": "Vite+", "summary": "One toolchain for the whole line: vp, Oxlint and Oxfmt, cached tasks, a monorepo of stations and libraries for other railways." },
+    { "n": 6, "title": "Other gauges", "subtitle": "SSR, environments and VitePress", "summary": "The same code on different track: server rendering, the Environment API, and the volunteers' handbook in VitePress." },
+    { "n": 7, "title": "Opening day", "subtitle": "Performance, upgrades and the capstone", "summary": "Timing the run, moving to new rolling stock, a final audit, and an unfamiliar codebase to judge on your own." }
+  ],
+  "chapters": [
+    {
+      "n": 1, "part": 1, "title": "First light", "page": "part1/ch01-first-light",
+      "learn": "What Vite is, index.html as the entry, the dev server and the build, config files",
+      "porter": "A classic script tag that works in dev and leaves a blank page in production",
+      "exercises": [
+        {
+          "id": "1.1", "title": "Departure line", "dir": "exercises/ch01/e01-departure-line", "edit": ["src/departure.ts"],
+          "check": "checks/ch01/e01-departure-line.test.ts",
+          "hints": [
+            "Turn each \"HH:MM\" into minutes since midnight: split on ':' and use Number() on both parts. Then subtract.",
+            "String.prototype.padEnd(16) pads a destination to 16 characters. For a long name, slice(0, 15) + '…'.",
+            "Work out the status first: minutes < 0 is 'Departed', minutes <= 1 is 'Due'. Then join the four parts with two spaces: [time, name, `P${platform}`, status].join('  ')."
+          ]
+        },
+        {
+          "id": "1.2", "title": "Second platform", "dir": "exercises/ch01/e02-second-platform", "edit": ["vite.config.ts"],
+          "check": "checks/ch01/e02-second-platform.test.ts",
+          "hints": [
+            "The dev server serves any HTML file in the root. The build starts from entry points, and by default there is only one: index.html.",
+            "The `input` option lists the build's entry points. It takes an object whose values are absolute paths to HTML files.",
+            "import { resolve } from 'node:path', then input: { main: resolve(import.meta.dirname, 'index.html'), timetable: resolve(import.meta.dirname, 'timetable.html') }."
+          ]
+        },
+        {
+          "id": "1.3", "title": "The yard moves", "dir": "exercises/ch01/e03-yard-moves", "edit": ["vite.config.ts"],
+          "check": "checks/ch01/e03-yard-moves.test.ts",
+          "hints": [
+            "`root` is the folder that holds index.html. `build.outDir` is where the build goes. Read the check's messages: which part fails?",
+            "A relative `root` is resolved from the directory you run Vite in, not from the config file. `import.meta.dirname` is the config file's folder: resolve(import.meta.dirname, 'site').",
+            "`build.outDir` is resolved from the root, so '../dist' or resolve(import.meta.dirname, 'dist'). Vite will not empty a folder outside the root unless `build.emptyOutDir` is true, and it warns about it."
+          ]
+        },
+        {
+          "id": "1.4", "title": "PORTER's patch: the blank page", "dir": "exercises/ch01/e04-porter-blank-page", "edit": ["index.html"],
+          "check": "checks/ch01/e04-porter-blank-page.test.ts",
+          "hints": [
+            "Run the build yourself and read every line it prints: npx vite build exercises/ch01/e04-porter-blank-page",
+            "Vite only follows <script> tags that are ES modules. Which attribute makes a script a module?",
+            "Replace `defer` with type=\"module\". Module scripts are deferred anyway."
+          ]
+        }
+      ]
+    },
+    {
+      "n": 2, "part": 1, "title": "Coupling", "page": "part1/ch02-coupling",
+      "learn": "ES modules in the browser, bare imports and pre-bundling, aliases, JSON and glob imports",
+      "porter": "A require() that builds perfectly and stops the dev server's page from running"
+    },
+    {
+      "n": 3, "part": 1, "title": "Luggage", "page": "part1/ch03-luggage",
+      "learn": "CSS, CSS modules, imported assets, the public folder and the base path",
+      "porter": "An image path in a string that works in dev and is missing in production"
+    },
+    {
+      "n": 4, "part": 1, "title": "Changing carriages", "page": "part1/ch04-changing-carriages",
+      "learn": "Hot module replacement: boundaries, accept, dispose and hot.data",
+      "porter": "A station clock that runs faster after every save"
+    },
+    {
+      "n": 5, "part": 1, "title": "The driver's cab", "page": "part1/ch05-the-drivers-cab",
+      "learn": "Modes, .env files, import.meta.env, define and loadEnv",
+      "porter": "process.env defined wholesale, with the ticketing key inside the bundle"
+    },
+    {
+      "n": 6, "part": 2, "title": "Making up the train", "page": "part2/ch06-making-up-the-train",
+      "learn": "vite build and preview, the anatomy of dist/, hashed names, targets, minification, Rolldown and Oxc",
+      "porter": "A minifier option for a minifier Vite no longer uses"
+    },
+    {
+      "n": 7, "part": 2, "title": "Junctions", "page": "part2/ch07-junctions",
+      "learn": "Dynamic import, lazy routes, preloading, chunk groups with codeSplitting",
+      "porter": "One static import that quietly undoes a lazy route"
+    },
+    {
+      "n": 8, "part": 2, "title": "Empty wagons", "page": "part2/ch08-empty-wagons",
+      "learn": "Tree-shaking, side effects, barrel files and pure annotations",
+      "porter": "sideEffects: false, and the stylesheet that disappeared with it"
+    },
+    {
+      "n": 9, "part": 2, "title": "Departures", "page": "part2/ch09-departures",
+      "learn": "Static hosting, base paths, SPA fallbacks, caching hashed files, GitHub Pages",
+      "porter": "A year-long cache on index.html"
+    },
+    {
+      "n": 10, "part": 2, "title": "Audit 1: the station website", "page": "part2/ch10-audit-station-website", "audit": true,
+      "learn": "A whole site to review by method, with six flaws from Parts 1 and 2"
+    },
+    {
+      "n": 11, "part": 3, "title": "Signals", "page": "part3/ch11-signals",
+      "learn": "Vitest basics, sharing Vite's config, watch mode, filtering, reading failures",
+      "porter": "A test file written for Jest, which passes for the wrong reason"
+    },
+    {
+      "n": 12, "part": 3, "title": "Waiting for trains", "page": "part3/ch12-waiting-for-trains",
+      "learn": "Async tests, fake timers, errors and expect.assertions",
+      "porter": "An assertion nobody awaits, which can never fail"
+    },
+    {
+      "n": 13, "part": 3, "title": "Dummy loads", "page": "part3/ch13-dummy-loads",
+      "learn": "vi.fn, spies, vi.mock and hoisting, mocking fetch, restoring",
+      "porter": "A mock that leaks into the next test"
+    },
+    {
+      "n": 14, "part": 3, "title": "Inspection photographs", "page": "part3/ch14-inspection-photographs",
+      "learn": "DOM environments, Testing Library, snapshots and inline snapshots",
+      "porter": "A snapshot updated to match the bug"
+    },
+    {
+      "n": 15, "part": 3, "title": "Real track", "page": "part3/ch15-real-track",
+      "learn": "Browser mode with Playwright, locators, visual regression",
+      "porter": "A browser test that waits a fixed second and passes on fast machines"
+    },
+    {
+      "n": 16, "part": 3, "title": "Track survey", "page": "part3/ch16-track-survey",
+      "learn": "Coverage, thresholds, projects, CI reporters and sharding",
+      "porter": "Full coverage, achieved by excluding the hard file"
+    },
+    {
+      "n": 17, "part": 4, "title": "Inside the engine", "page": "part4/ch17-inside-the-engine",
+      "learn": "Plugin anatomy: resolveId, load, transform, virtual modules, a CSV timetable plugin",
+      "porter": "A transform that also rewrites every file in node_modules"
+    },
+    {
+      "n": 18, "part": 4, "title": "Working in the yard", "page": "part4/ch18-working-in-the-yard",
+      "learn": "configureServer, middleware, transformIndexHtml, hotUpdate",
+      "porter": "Middleware that never calls next()"
+    },
+    {
+      "n": 19, "part": 4, "title": "Fast engines", "page": "part4/ch19-fast-engines",
+      "learn": "Hook filters, ordering with enforce and apply, Rolldown plugins, caching",
+      "porter": "A filterless hook that runs on every module"
+    },
+    {
+      "n": 20, "part": 4, "title": "Audit 2: the timetable plugin", "page": "part4/ch20-audit-timetable-plugin", "audit": true,
+      "learn": "A plugin to review by method, with five flaws from Parts 1 to 4"
+    },
+    {
+      "n": 21, "part": 5, "title": "One timetable", "page": "part5/ch21-one-timetable",
+      "learn": "Vite+: vp create, dev, build, test, one vite.config.ts, vp migrate",
+      "porter": "A Vite+ project with two copies of Vitest"
+    },
+    {
+      "n": 22, "part": 5, "title": "Inspection", "page": "part5/ch22-inspection",
+      "learn": "vp check: Oxlint, Oxfmt and type checking, rules and their categories",
+      "porter": "A green check bought with disable comments"
+    },
+    {
+      "n": 23, "part": 5, "title": "Timetabled work", "page": "part5/ch23-timetabled-work",
+      "learn": "vp run, Vite Task, cache inputs, dependency-aware scheduling",
+      "porter": "A cached build that ignores the environment variable it depends on"
+    },
+    {
+      "n": 24, "part": 5, "title": "The network", "page": "part5/ch24-the-network",
+      "learn": "Monorepos: workspaces, shared packages, running tasks across stations",
+      "porter": "A shared package imported from its source folder"
+    },
+    {
+      "n": 25, "part": 5, "title": "Rolling stock for others", "page": "part5/ch25-rolling-stock",
+      "learn": "Libraries with vp pack and tsdown: formats, types, the exports map",
+      "porter": "An exports map pointing at a file the build never writes"
+    },
+    {
+      "n": 26, "part": 6, "title": "Rendering at the station", "page": "part6/ch26-rendering-at-the-station",
+      "learn": "Server-side rendering: entries, ssrLoadModule, hydration, externals",
+      "porter": "window, read at the top of a module the server imports"
+    },
+    {
+      "n": 27, "part": 6, "title": "Many gauges", "page": "part6/ch27-many-gauges",
+      "learn": "The Environment API: client, SSR and edge environments, module runners",
+      "porter": "Server code that leaks into the client environment"
+    },
+    {
+      "n": 28, "part": 6, "title": "The volunteers' handbook", "page": "part6/ch28-volunteers-handbook",
+      "learn": "VitePress: Markdown, Vue in Markdown, data loaders, themes. This book is one.",
+      "porter": "A data loader that reads files it does not watch"
+    },
+    {
+      "n": 29, "part": 6, "title": "Frameworks on the line", "page": "part6/ch29-frameworks",
+      "learn": "Vue, React and Svelte plugins, and what meta-frameworks add on top of Vite",
+      "porter": "Two copies of the same framework in one bundle"
+    },
+    {
+      "n": 30, "part": 7, "title": "Timing the run", "page": "part7/ch30-timing-the-run",
+      "learn": "Profiling the dev server and the build, debug logs, warm-up, bundle analysis",
+      "porter": "A speed-up nobody measured"
+    },
+    {
+      "n": 31, "part": 7, "title": "New rolling stock", "page": "part7/ch31-new-rolling-stock",
+      "learn": "Upgrading: changelogs, deprecations, migration guides and codemods",
+      "porter": "PORTER's speciality: configuration from three major versions ago"
+    },
+    {
+      "n": 32, "part": 7, "title": "Audit 3: the whole line", "page": "part7/ch32-audit-whole-line", "audit": true,
+      "learn": "The railway's monorepo, reviewed tools first, with six flaws from the whole course"
+    },
+    {
+      "n": 33, "part": 7, "title": "Capstone: an unfamiliar codebase", "page": "part7/ch33-capstone", "audit": true,
+      "learn": "Another railway's generated project, assessed end to end, with a written verdict"
+    }
+  ]
+}
