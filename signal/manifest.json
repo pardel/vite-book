@@ -1387,7 +1387,51 @@
       "title": "One timetable",
       "page": "part5/ch21-one-timetable",
       "learn": "Vite+: vp create, dev, build, test, one vite.config.ts, vp migrate",
-      "porter": "A Vite+ project with two copies of Vitest"
+      "porter": "A Vite+ project with two copies of Vitest",
+      "exercises": [
+        {
+          "id": "21.1",
+          "title": "One config",
+          "dir": "exercises/ch21/e01-one-config",
+          "edit": [
+            "vite.config.ts",
+            "package.json"
+          ],
+          "check": "checks/ch21/e01-one-config.test.ts",
+          "solution": [
+            "vite.config.ts",
+            "package.json"
+          ],
+          "hints": [
+            "Run npx vp test and npx vp fmt --check in the exercise folder first. One works already; one does not.",
+            "Import defineConfig from 'vite-plus'. Copy vitest.config.ts's test block into it as it is, and .prettierrc's three settings into a block called fmt.",
+            "Delete vitest.config.ts and .prettierrc. In package.json: dev is vp dev, build is vp build, test is vp test, and format can become check: vp check."
+          ],
+          "remove": [
+            "vitest.config.ts",
+            ".prettierrc"
+          ]
+        },
+        {
+          "id": "21.2",
+          "title": "Two copies of Vitest",
+          "dir": "exercises/ch21/e02-porter-two-vitests",
+          "edit": [
+            "package.json",
+            "src/fares.spec.ts"
+          ],
+          "check": "checks/ch21/e02-porter-two-vitests.test.ts",
+          "solution": [
+            "package.json",
+            "src/fares.spec.ts"
+          ],
+          "hints": [
+            "Run npx vp --version. Which Vitest does vp test use? Which one does npm test use?",
+            "Vite+ brings Vitest with it. The project should not install another, and its scripts should not run the vitest command.",
+            "Remove vitest from devDependencies, pin @vitest/coverage-v8 to the Vitest version vp --version prints, make the scripts vp test and vp test --coverage, and import from 'vite-plus/test'."
+          ]
+        }
+      ]
     },
     {
       "n": 22,
@@ -1395,7 +1439,72 @@
       "title": "Inspection",
       "page": "part5/ch22-inspection",
       "learn": "vp check: Oxlint, Oxfmt and type checking, rules and their categories",
-      "porter": "A green check bought with disable comments"
+      "porter": "A green check bought with disable comments",
+      "exercises": [
+        {
+          "id": "22.1",
+          "title": "Warnings are not enough",
+          "dir": "exercises/ch22/e01-strict-check",
+          "edit": [
+            "vite.config.ts",
+            "src/delays.ts",
+            "src/platforms.ts",
+            "src/main.ts"
+          ],
+          "check": "checks/ch22/e01-strict-check.test.ts",
+          "solution": [
+            "vite.config.ts",
+            "src/delays.ts",
+            "src/platforms.ts",
+            "src/main.ts"
+          ],
+          "hints": [
+            "Run npx vp check in the exercise folder. It finds one problem, and passes. Why?",
+            "In the lint block: categories: { correctness: 'error' } makes Oxlint's correctness rules fail the check, and options: { typeAware: true, typeCheck: true } turns type checking on.",
+            "Then fix what it finds: Number.isNaN(minutes) instead of === NaN, and a platform is a string ('1'), so fromPlatform should take a string, and main.ts should pass '1'."
+          ]
+        },
+        {
+          "id": "22.2",
+          "title": "House rules",
+          "dir": "exercises/ch22/e02-house-rules",
+          "edit": [
+            "vite.config.ts",
+            "src/items.ts"
+          ],
+          "check": "checks/ch22/e02-house-rules.test.ts",
+          "solution": [
+            "vite.config.ts",
+            "src/items.ts"
+          ],
+          "hints": [
+            "Rules go in lint.rules, by name: 'error', 'warn' or 'off'. A rule with options is an array: ['error', { … }].",
+            "eqeqeq: 'error', 'no-console': ['error', { allow: ['error', 'warn'] }] and 'typescript/no-explicit-any': 'error'.",
+            "Then src/items.ts: === instead of ==, delete the console.log, and JSON.parse(text) is unknown until Array.isArray says otherwise: return rows as Item[]."
+          ]
+        },
+        {
+          "id": "22.3",
+          "title": "The green check",
+          "dir": "exercises/ch22/e03-porter-disable",
+          "edit": [
+            "vite.config.ts",
+            "src/refunds.ts",
+            "src/totals.ts"
+          ],
+          "check": "checks/ch22/e03-porter-disable.test.ts",
+          "solution": [
+            "vite.config.ts",
+            "src/refunds.ts",
+            "src/totals.ts"
+          ],
+          "hints": [
+            "Delete the /* oxlint-disable */ and the // @ts-ignore, and run npx vp check. Now it has something to say.",
+            "Two bugs: the third branch of refund() repeats the second (it should be 15 minutes), and reduce() without a starting value starts with the first claim, not 0.",
+            "To stop it happening again: 'unicorn/no-abusive-eslint-disable': 'error' and 'typescript/ban-ts-comment': 'error' in rules, and reportUnusedDisableDirectives: 'error' in lint.options."
+          ]
+        }
+      ]
     },
     {
       "n": 23,
@@ -1403,7 +1512,60 @@
       "title": "Timetabled work",
       "page": "part5/ch23-timetabled-work",
       "learn": "vp run, Vite Task, cache inputs, dependency-aware scheduling",
-      "porter": "A cached build that ignores the environment variable it depends on"
+      "porter": "A cached build that ignores the environment variable it depends on",
+      "exercises": [
+        {
+          "id": "23.1",
+          "title": "Tasks",
+          "dir": "exercises/ch23/e01-tasks",
+          "edit": [
+            "vite.config.ts"
+          ],
+          "check": "checks/ch23/e01-tasks.test.ts",
+          "solution": [
+            "vite.config.ts"
+          ],
+          "hints": [
+            "A run block has tasks: run: { tasks: { name: … } }. A task can be a command, as a string.",
+            "timetable is 'node scripts/timetable.mjs'. site needs to be an object, to say what it depends on.",
+            "site: { command: 'vp build', dependsOn: ['timetable'] }. Then npx vp run site, twice."
+          ]
+        },
+        {
+          "id": "23.2",
+          "title": "Publish",
+          "dir": "exercises/ch23/e02-publish",
+          "edit": [
+            "vite.config.ts"
+          ],
+          "check": "checks/ch23/e02-publish.test.ts",
+          "solution": [
+            "vite.config.ts"
+          ],
+          "hints": [
+            "Run npx vp run publish twice, and read published.log after each. What did the second run do?",
+            "A task in run.tasks is cached unless it says otherwise. A cache hit replays the output and puts back the files the task wrote.",
+            "Add cache: false to the publish task. Leave the other two as they are."
+          ]
+        },
+        {
+          "id": "23.3",
+          "title": "The winter timetable",
+          "dir": "exercises/ch23/e03-porter-edition",
+          "edit": [
+            "vite.config.ts"
+          ],
+          "check": "checks/ch23/e03-porter-edition.test.ts",
+          "solution": [
+            "vite.config.ts"
+          ],
+          "hints": [
+            "Run LARKSPUR_EDITION=winter npx vp run site, and look for the edition in dist/assets. Then run npx vp build with the same variable.",
+            "A cached task runs with only the environment variables it declares. The rest are removed, so vite.config.ts never sees LARKSPUR_EDITION, and the cache never knows it changed.",
+            "Make site an object: { command: 'vp build', cache: { env: ['LARKSPUR_EDITION'] } }."
+          ]
+        }
+      ]
     },
     {
       "n": 24,
@@ -1411,7 +1573,66 @@
       "title": "The network",
       "page": "part5/ch24-the-network",
       "learn": "Monorepos: workspaces, shared packages, running tasks across stations",
-      "porter": "A shared package imported from its source folder"
+      "porter": "A shared package imported from its source folder",
+      "exercises": [
+        {
+          "id": "24.1",
+          "title": "The network",
+          "dir": "exercises/ch24/e01-workspace",
+          "edit": [
+            "vite.config.ts",
+            "apps/site/package.json"
+          ],
+          "check": "checks/ch24/e01-workspace.test.ts",
+          "solution": [
+            "pnpm-workspace.yaml",
+            "apps/site/package.json"
+          ],
+          "hints": [
+            "A workspace is declared at its root. Vite+'s monorepo template uses pnpm, whose file is pnpm-workspace.yaml.",
+            "pnpm-workspace.yaml has a packages: list of folders: '- apps/*' and '- packages/*'.",
+            "The site's package.json needs \"dependencies\": { \"@larkspur/fares\": \"workspace:*\" }. Then npx vp install, and npx vp run -r build."
+          ]
+        },
+        {
+          "id": "24.2",
+          "title": "Ready on a fresh clone",
+          "dir": "exercises/ch24/e02-ready",
+          "edit": [
+            "package.json"
+          ],
+          "check": "checks/ch24/e02-ready.test.ts",
+          "solution": [
+            "package.json"
+          ],
+          "hints": [
+            "Delete packages/fares/dist (or start from a fresh clone) and run npx vp run ready. Which step fails, and what does it need?",
+            "The site's types come from the library's dist/index.d.mts, which only exists after the library is built.",
+            "Build first: \"ready\": \"vp run -r build && vp check && vp run -r test\"."
+          ]
+        },
+        {
+          "id": "24.3",
+          "title": "The shortcut",
+          "dir": "exercises/ch24/e03-porter-shortcut",
+          "edit": [
+            "apps/site/src/main.ts",
+            "apps/site/package.json",
+            "packages/fares/src/index.ts"
+          ],
+          "check": "checks/ch24/e03-porter-shortcut.test.ts",
+          "solution": [
+            "apps/site/src/main.ts",
+            "apps/site/package.json",
+            "packages/fares/src/index.ts"
+          ],
+          "hints": [
+            "Change the site's import to '@larkspur/fares' and run npx vp run ready. What is missing?",
+            "The site needs to depend on the library (workspace:*), and the library's index.ts has to export what the site uses.",
+            "Add export { priceFor } from './price' to packages/fares/src/index.ts."
+          ]
+        }
+      ]
     },
     {
       "n": 25,
@@ -1419,7 +1640,60 @@
       "title": "Rolling stock for others",
       "page": "part5/ch25-rolling-stock",
       "learn": "Libraries with vp pack and tsdown: formats, types, the exports map",
-      "porter": "An exports map pointing at a file the build never writes"
+      "porter": "An exports map pointing at a file the build never writes",
+      "exercises": [
+        {
+          "id": "25.1",
+          "title": "Rolling stock",
+          "dir": "exercises/ch25/e01-pack",
+          "edit": [
+            "vite.config.ts"
+          ],
+          "check": "checks/ch25/e01-pack.test.ts",
+          "solution": [
+            "vite.config.ts"
+          ],
+          "hints": [
+            "Run npx vp pack and look at dist/ and package.json. What did it build, and what can another project import?",
+            "The pack block takes format (a list), dts, and exports.",
+            "pack: { format: ['esm', 'cjs'], dts: true, exports: true }. exports: true writes package.json's exports map from what was built."
+          ]
+        },
+        {
+          "id": "25.2",
+          "title": "Dependencies",
+          "dir": "exercises/ch25/e02-dependencies",
+          "edit": [
+            "package.json"
+          ],
+          "check": "checks/ch25/e02-dependencies.test.ts",
+          "solution": [
+            "package.json"
+          ],
+          "hints": [
+            "Run npx vp pack and look at the size of dist/index.mjs, then at the top of it.",
+            "vp pack leaves out the packages a library's users will install for it: its dependencies and peerDependencies. devDependencies are only for building it, so they are bundled.",
+            "Move date-fns from devDependencies to dependencies."
+          ]
+        },
+        {
+          "id": "25.3",
+          "title": "Fares 2.1.0",
+          "dir": "exercises/ch25/e03-porter-exports",
+          "edit": [
+            "vite.config.ts"
+          ],
+          "check": "checks/ch25/e03-porter-exports.test.ts",
+          "solution": [
+            "vite.config.ts"
+          ],
+          "hints": [
+            "Run npx vp pack, then compare the files in dist/ with the paths in package.json.",
+            "vp pack writes .mjs and .cjs, and .d.mts and .d.cts. The map was written by hand, for a different build. Let vp pack write it.",
+            "Add exports: true and publint: true to the pack block. (Fixing the map by hand works too, with publint: true to keep it right.)"
+          ]
+        }
+      ]
     },
     {
       "n": 26,

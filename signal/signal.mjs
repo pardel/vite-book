@@ -180,6 +180,7 @@ function solution(id) {
     console.log(amber(`── ${relative(repo, path).replace(/^solutions\//, 'exercises/')}`))
     console.log(readFileSync(path, 'utf8'))
   }
+  for (const file of ex.remove ?? []) console.log(amber(`── ${ex.dir}/${file}: delete it`))
 }
 
 // ------------------------------------------------------------------ yard

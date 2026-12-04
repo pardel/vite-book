@@ -1,0 +1,15 @@
+{
+  "name": "@larkspur/departures",
+  "version": "1.0.0",
+  "description": "How the Larkspur Line describes a departure.",
+  "type": "module",
+  "files": [
+    "dist"
+  ],
+  "scripts": {
+    "build": "vp pack"
+  },
+  "dependencies": {
+    "date-fns": "^4.4.0"
+  }
+}

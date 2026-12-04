@@ -1,0 +1,9 @@
+{
+  "name": "@larkspur/site",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "vp dev",
+    "build": "vp build"
+  }
+}

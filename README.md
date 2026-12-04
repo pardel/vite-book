@@ -70,9 +70,11 @@ The course is planned as seven parts and 33 chapters; the [timetable](https://pa
 
 **Part 4, The engine shed** (plugins) is complete: four chapters and 14 exercises, covering the plugin hooks that resolve, load and transform modules, virtual modules, dev-server middleware, `transformIndexHtml` and `hotUpdate`, hook filters, `enforce` and caching, and a second audit, of a set of plugins and the site that uses them.
 
+**Part 5, The control room** (Vite+) is complete: five chapters and 14 exercises, covering the `vp` command and one `vite.config.ts` for every tool, `vp migrate`, `vp check` with Oxlint, Oxfmt and type checking, cached tasks with `vp run` and their environment variables, a pnpm monorepo with dependency-ordered builds, and libraries with `vp pack`, type declarations, the `exports` map and publint. Vite+ is installed with the course, and every Part 5 check runs `vp` on a copy of your folder.
+
 **Part 6, Other gauges** (beyond the browser) is complete: four chapters and 12 exercises, covering server-side rendering in the dev server and the build, hydration and externals, the Environment API with environment-aware plugins and an edge build, VitePress with Vue components and data loaders, and the Vue and React plugins and the meta-frameworks built on Vite.
 
-The two appendices, the reviewer's logbook and PORTER's phrasebook, grow with each part. Parts 5 and 7 (Vite+, and opening day with a final audit and a capstone) are still being written.
+The two appendices, the reviewer's logbook and PORTER's phrasebook, grow with each part. Part 7 (opening day, with a final audit and a capstone) is still being written.
 
 ## Versions
 

@@ -1,0 +1,11 @@
+{
+  "name": "larkspur-journeys",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "vp dev",
+    "build": "vp build",
+    "test": "vp test",
+    "check": "vp check"
+  }
+}

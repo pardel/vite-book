@@ -1,0 +1,8 @@
+{
+  "name": "larkspur-timetable",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "vp dev"
+  }
+}

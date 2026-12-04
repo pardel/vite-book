@@ -92,8 +92,15 @@ Each row is an idiom PORTER reaches for, what to write in its place, and what ha
 
 ## In tooling
 
-| PORTER writes | Write instead | See |
+| PORTER writes | Write instead | If nobody notices |
 |---|---|---|
-| `.eslintrc.json`, `.prettierrc`, `lint-staged` | `vp check`, with `lint`, `fmt` and `staged` in `vite.config.ts` | Part 5 |
-
-The row marked Part 5 is explained, with exercises, in that part.
+| `"vitest": "4.1.12"` beside `vite-plus`, and `"test": "vitest run"` | No `vitest` of your own: `"test": "vp test"`, imports from `vite-plus/test`, `@vitest/*` at the bundled version | `vp test` and `npm test` run different Vitests, and CI fails on start. ([Chapter 21](/part5/ch21-one-timetable)) |
+| `vitest.config.ts` left after `vp migrate` | Its settings in the `test` block of `vite.config.ts`, and the file deleted | `vp test` reads it, and ignores the `test` block. ([Chapter 21](/part5/ch21-one-timetable)) |
+| `lint: {}`, trusting the defaults | `categories: { correctness: 'error' }` and `options: { typeAware: true, typeCheck: true }` | Correctness findings are warnings, types are not checked, and `vp check` passes. ([Chapter 22](/part5/ch22-inspection)) |
+| `/* oxlint-disable */`, `// @ts-ignore` | Fix the code, or disable one rule on one line, with a reason | A green check on a bug the tools had found. ([Chapter 22](/part5/ch22-inspection)) |
+| A cached task that reads an undeclared environment variable | `cache: { env: ['LARKSPUR_EDITION'] }` | The task never sees the variable, and a change to it is a cache hit. ([Chapter 23](/part5/ch23-timetabled-work)) |
+| A cached `publish` or `deploy` task | `cache: false` | The second run replays the first one's output, and publishes nothing. ([Chapter 23](/part5/ch23-timetabled-work)) |
+| `"ready": "vp check && vp run -r build"` | Build the libraries first: `vp run -r build && vp check` | A fresh clone cannot find the library's types: `TS2307`. ([Chapter 24](/part5/ch24-the-network)) |
+| `import … from '../../../packages/fares/src/price'` | `import … from '@larkspur/fares'`, with `"workspace:*"` | The app passes while the package as published is broken. ([Chapter 24](/part5/ch24-the-network)) |
+| A runtime dependency in `devDependencies` | `dependencies`, or `peerDependencies` for a framework | `vp pack` copies the whole package into the library. ([Chapter 25](/part5/ch25-rolling-stock)) |
+| An `exports` map written by hand | `pack: { exports: true, publint: true }` | The map names files the build does not write, and only the users find out. ([Chapter 25](/part5/ch25-rolling-stock)) |

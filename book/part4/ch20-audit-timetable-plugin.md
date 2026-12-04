@@ -288,4 +288,4 @@ Look at where the five came from. Not one is about the plugin API being misused:
 
 That is the engine shed. You can write a plugin that teaches Vite a new kind of file, make modules that do not exist on disk, change the dev server's answers and pages, decide what a save does, and keep a plugin fast and in the right place in the order. You have reviewed three more of PORTER's patches, and a whole plugin.
 
-Part 5, **The control room**, is about Vite+, the toolchain built around Vite: one command for creating, checking, testing, building and running a project's tasks. It is being laid now.
+Part 5, **The control room**, is about Vite+, the toolchain built around Vite: one command for creating, checking, testing, building and running a project's tasks. It starts with [One timetable](/part5/ch21-one-timetable).

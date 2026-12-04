@@ -1,0 +1,12 @@
+{
+  "name": "@larkspur/fares",
+  "version": "2.0.0",
+  "description": "Fares for the Larkspur Line and its neighbours.",
+  "files": [
+    "dist"
+  ],
+  "type": "module",
+  "scripts": {
+    "build": "vp pack"
+  }
+}

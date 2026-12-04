@@ -13,7 +13,7 @@ node --version
 If it prints `v22.12.0` or higher, you are ready. If not, install the current LTS release from [nodejs.org](https://nodejs.org), or with a version manager such as `fnm`, `nvm` or `mise`.
 
 ::: compare A note on Vite+
-In Part 5 you will meet **Vite+**, whose `vp` command can install and switch Node.js versions for you, as `rustup` does for Rust. You do not need it yet. The first four parts use plain `npm`, so that you can see each tool on its own before Vite+ ties them together.
+In Part 5 you will meet **Vite+**, whose `vp` command runs Vite, Vitest, a linter, a formatter and a task runner as one toolchain. You do not need it yet: it is installed with the course. The first four parts use plain `npm`, so that you can see each tool on its own before Vite+ ties them together.
 :::
 
 ## The course repository

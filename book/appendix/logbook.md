@@ -92,6 +92,28 @@ Each entry came from a patch that built without errors and was still wrong.
 
 <!--@include: ../part4/ch20-audit-timetable-plugin.md#logbook-->
 
+## Part 5: The control room
+
+### 21. [One timetable](/part5/ch21-one-timetable)
+
+<!--@include: ../part5/ch21-one-timetable.md#logbook-->
+
+### 22. [Inspection](/part5/ch22-inspection)
+
+<!--@include: ../part5/ch22-inspection.md#logbook-->
+
+### 23. [Timetabled work](/part5/ch23-timetabled-work)
+
+<!--@include: ../part5/ch23-timetabled-work.md#logbook-->
+
+### 24. [The network](/part5/ch24-the-network)
+
+<!--@include: ../part5/ch24-the-network.md#logbook-->
+
+### 25. [Rolling stock for others](/part5/ch25-rolling-stock)
+
+<!--@include: ../part5/ch25-rolling-stock.md#logbook-->
+
 ## Part 6: Other gauges
 
 ### 26. [Rendering at the station](/part6/ch26-rendering-at-the-station)
@@ -112,4 +134,4 @@ Each entry came from a patch that built without errors and was still wrong.
 
 ## The rest of the line
 
-The logbooks for Parts 5 and 7 will appear here as those chapters are written.
+The logbook for Part 7 will appear here as its chapters are written.

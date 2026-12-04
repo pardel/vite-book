@@ -1,0 +1,10 @@
+{
+  "name": "larkspur-departures",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "vp dev",
+    "build": "vp build",
+    "check": "vp check"
+  }
+}
