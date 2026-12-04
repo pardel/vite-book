@@ -1,0 +1,8 @@
+{
+  "name": "larkspur-line",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "ready": "vp run -r build && vp check && vp run -r test"
+  }
+}

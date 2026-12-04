@@ -2026,7 +2026,60 @@
       "title": "New rolling stock",
       "page": "part7/ch31-new-rolling-stock",
       "learn": "Upgrading: changelogs, deprecations, migration guides and codemods",
-      "porter": "PORTER's speciality: configuration from three major versions ago"
+      "porter": "PORTER's speciality: configuration from three major versions ago",
+      "exercises": [
+        {
+          "id": "31.1",
+          "title": "Read the warnings",
+          "dir": "exercises/ch31/e01-warnings",
+          "edit": [
+            "vite.config.ts"
+          ],
+          "check": "checks/ch31/e01-warnings.test.ts",
+          "solution": [
+            "vite.config.ts"
+          ],
+          "hints": [
+            "Run npx vite build and read every line before the file sizes. Each warning names the option to use instead.",
+            "browserField: false becomes a resolve.mainFields list without 'browser'. optimizeDeps.esbuildOptions becomes optimizeDeps.rolldownOptions, where define lives under transform. polyfillModulePreload becomes modulePreload.polyfill.",
+            "resolve: { mainFields: ['module', 'jsnext:main', 'jsnext'] }, optimizeDeps: { rolldownOptions: { transform: { define: { global: 'globalThis' } } } }, build: { modulePreload: { polyfill: false } }."
+          ]
+        },
+        {
+          "id": "31.2",
+          "title": "Cleared between tests",
+          "dir": "exercises/ch31/e02-cleared",
+          "edit": [
+            "src/announce.test.ts"
+          ],
+          "check": "checks/ch31/e02-cleared.test.ts",
+          "solution": [
+            "src/announce.test.ts"
+          ],
+          "hints": [
+            "Run npx vitest run in the exercise folder. How many times has speak been called when the second test starts?",
+            "Vitest 5 clears every mock's calls before each test (clearMocks: true). The tests were counting calls made by the tests before them.",
+            "Make a new const speak = vi.fn() inside each test, and count only that test's calls: 2, 2 and 1. Setting clearMocks: false would only hide the problem."
+          ]
+        },
+        {
+          "id": "31.3",
+          "title": "Three major versions",
+          "dir": "exercises/ch31/e03-porter-drop",
+          "edit": [
+            "vite.config.ts"
+          ],
+          "check": "checks/ch31/e03-porter-drop.test.ts",
+          "solution": [
+            "vite.config.ts"
+          ],
+          "hints": [
+            "Build it and search dist/assets for console.log. Then run npx vp lint --type-aware --type-check vite.config.ts.",
+            "Vite 8 transforms and minifies with Oxc and bundles with Rolldown. The esbuild block is not passed to anything that drops console calls.",
+            "Remove the esbuild block and add build.rolldownOptions: { treeshake: { manualPureFunctions: ['console.log'] } }."
+          ]
+        }
+      ]
     },
     {
       "n": 32,
@@ -2034,7 +2087,116 @@
       "title": "Audit 3: the whole line",
       "page": "part7/ch32-audit-whole-line",
       "audit": true,
-      "learn": "The railway's monorepo, reviewed tools first, with six flaws from the whole course"
+      "learn": "The railway's monorepo, reviewed tools first, with six flaws from the whole course",
+      "exercises": [
+        {
+          "id": "32.1",
+          "title": "The poster",
+          "dir": "exercises/ch32/larkspur-line",
+          "edit": [
+            "apps/site/src/poster.ts"
+          ],
+          "check": "checks/ch32/e01-poster.test.ts",
+          "solution": [
+            "apps/site/src/poster.ts"
+          ],
+          "hints": [
+            "Build the site and open dist/index.html through npx vp preview. Which image is missing, and what address does the page ask for?",
+            "A path in a string is invisible to Vite: nothing copies the file into the build. Import the file, and use the URL the import gives you.",
+            "import posterUrl from './assets/opening-day.svg', then img.src = posterUrl."
+          ]
+        },
+        {
+          "id": "32.2",
+          "title": "The countdown",
+          "dir": "exercises/ch32/larkspur-line",
+          "edit": [
+            "apps/site/vite.config.ts"
+          ],
+          "check": "checks/ch32/e02-opening-day.test.ts",
+          "solution": [
+            "apps/site/vite.config.ts"
+          ],
+          "hints": [
+            "Build the site and search the script for new Date. What does the countdown compute from?",
+            "A define value is pasted into the code as it is. '2027-03-14' is the expression 2027 - 3 - 14.",
+            "__OPENING_DAY__: JSON.stringify('2027-03-14')."
+          ]
+        },
+        {
+          "id": "32.3",
+          "title": "The planner",
+          "dir": "exercises/ch32/larkspur-line",
+          "edit": [
+            "apps/site/src/header.ts",
+            "apps/site/src/planner.ts"
+          ],
+          "check": "checks/ch32/e03-planner.test.ts",
+          "solution": [
+            "apps/site/src/header.ts",
+            "apps/site/src/planner.ts",
+            "apps/site/src/labels.ts"
+          ],
+          "hints": [
+            "Read everything npx vp build prints, in apps/site. One line is not a file size.",
+            "header.ts imports one constant from planner.ts, so planner.ts, and the timetable it imports, are in the entry chunk. The dynamic import in main.ts moves nothing.",
+            "Move PLANNER_LABEL into a small module of its own, such as src/labels.ts, and import it from there in header.ts."
+          ]
+        },
+        {
+          "id": "32.4",
+          "title": "Fares",
+          "dir": "exercises/ch32/larkspur-line",
+          "edit": [
+            "packages/fares/src/price.ts",
+            "packages/fares/src/price.test.ts"
+          ],
+          "check": "checks/ch32/e04-fares.test.ts",
+          "solution": [
+            "packages/fares/src/price.ts",
+            "packages/fares/src/price.test.ts"
+          ],
+          "hints": [
+            "Read the comment above priceFor, then the condition for children, then the test called 'a 16-year-old'. Which of the three is right?",
+            "The comment says under 16. The code says 16 or under, and the test's expected value was copied from what the code returned.",
+            "if (passenger.age < 16), and test both ends of the rule: 15 pays 180, and 16 pays 360."
+          ]
+        },
+        {
+          "id": "32.5",
+          "title": "The preview banner",
+          "dir": "exercises/ch32/larkspur-line",
+          "edit": [
+            "apps/site/plugins/preview-banner.ts"
+          ],
+          "check": "checks/ch32/e05-banner.test.ts",
+          "solution": [
+            "apps/site/plugins/preview-banner.ts"
+          ],
+          "hints": [
+            "Build the site and read dist/index.html. Then read the comment at the top of plugins/preview-banner.ts.",
+            "A plugin runs in the dev server and in the build unless it says otherwise.",
+            "Add apply: 'serve' to the plugin object."
+          ]
+        },
+        {
+          "id": "32.6",
+          "title": "The senior fare",
+          "dir": "exercises/ch32/larkspur-line",
+          "edit": [
+            "apps/site/src/fare-panel.ts"
+          ],
+          "check": "checks/ch32/e06-railcard.test.ts",
+          "solution": [
+            "apps/site/src/fare-panel.ts"
+          ],
+          "hints": [
+            "Search the site for @ts-. What would TypeScript say about that line without the comment?",
+            "The library's Railcard type is right. The site asks for a railcard that does not exist, and the library returns NaN for it: the page says £NaN.",
+            "railcard: 'senior', and delete the @ts-expect-error line. Consider adding typescript/ban-ts-comment to the root config's rules."
+          ]
+        }
+      ]
     },
     {
       "n": 33,
