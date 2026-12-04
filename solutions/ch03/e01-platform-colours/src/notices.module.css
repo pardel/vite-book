@@ -1,0 +1,11 @@
+/* The notices panel: dark text on cream paper. */
+.panel {
+  background: #fff8e1;
+  padding: 1rem;
+}
+
+.row {
+  color: #333;
+  border-bottom: 1px dashed #c9b98a;
+  padding: 0.5rem 0;
+}

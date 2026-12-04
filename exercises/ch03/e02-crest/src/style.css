@@ -1,0 +1,15 @@
+#masthead {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+
+/* TODO: put the green lamp (src/assets/lamp-green.svg) before the status line. */
+.status::before {
+  content: '';
+  display: inline-block;
+  width: 1em;
+  height: 1em;
+  margin-right: 0.5em;
+  vertical-align: -0.15em;
+}

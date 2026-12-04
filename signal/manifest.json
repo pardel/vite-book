@@ -182,7 +182,70 @@
       "title": "Luggage",
       "page": "part1/ch03-luggage",
       "learn": "CSS, CSS modules, imported assets, the public folder and the base path",
-      "porter": "An image path in a string that works in dev and is missing in production"
+      "porter": "An image path in a string that works in dev and is missing in production",
+      "exercises": [
+        {
+          "id": "3.1",
+          "title": "Platform colours",
+          "dir": "exercises/ch03/e01-platform-colours",
+          "edit": [
+            "src/board.ts",
+            "src/notices.ts",
+            "src/board.css",
+            "src/notices.css"
+          ],
+          "check": "checks/ch03/e01-platform-colours.test.ts",
+          "hints": [
+            "Both stylesheets define .row, and every class in an ordinary stylesheet is global. Whichever rule comes last wins, on every page.",
+            "Rename each stylesheet to end in .module.css. Vite then gives every class a unique name, and the import gives you an object that maps your names to the generated ones.",
+            "import styles from './board.module.css', then class=\"${styles.row}\" (and the same for board, time and panel). Do the same in notices.ts."
+          ]
+        },
+        {
+          "id": "3.2",
+          "title": "The crest",
+          "dir": "exercises/ch03/e02-crest",
+          "edit": [
+            "src/main.ts",
+            "src/style.css"
+          ],
+          "check": "checks/ch03/e02-crest.test.ts",
+          "hints": [
+            "In TypeScript, an image is something you import. The import gives you the URL the image will have, in the dev server and in the build.",
+            "In CSS, url() with a relative path is followed by Vite in the same way. Small files are inlined as data: URLs; larger ones become files with a hash in the name.",
+            "import crest from './assets/crest.svg' in main.ts, and background: url('./assets/lamp-green.svg') center / contain no-repeat; in the .status::before rule."
+          ]
+        },
+        {
+          "id": "3.3",
+          "title": "The poster link",
+          "dir": "exercises/ch03/e03-poster-link",
+          "edit": [
+            "vite.config.ts",
+            "src/main.ts"
+          ],
+          "check": "checks/ch03/e03-poster-link.test.ts",
+          "hints": [
+            "Two separate problems: the site lives under /larkspur/, and the PDF must keep the exact name the posters print. Build it and look at dist/ to see both.",
+            "The base option tells Vite where the site will live. Files in public/ are copied to the output as they are, with no hash, and are never imported.",
+            "base: '/larkspur/' in the config; move the PDF to public/timetable.pdf; link.href = `${import.meta.env.BASE_URL}timetable.pdf`."
+          ]
+        },
+        {
+          "id": "3.4",
+          "title": "PORTER's patch: the route map",
+          "dir": "exercises/ch03/e04-porter-route-map",
+          "edit": [
+            "src/main.ts"
+          ],
+          "check": "checks/ch03/e04-porter-route-map.test.ts",
+          "hints": [
+            "Build it, then run `npx vite preview` in the exercise folder and look at the Network tab.",
+            "The dev server serves your source folder, so /src/assets/route-map.svg exists there. dist/ has no src folder. Vite never sees a URL inside a string, so it cannot fix it for you.",
+            "import routeMap from './assets/route-map.svg', then src=\"${routeMap}\"."
+          ]
+        }
+      ]
     },
     {
       "n": 4,

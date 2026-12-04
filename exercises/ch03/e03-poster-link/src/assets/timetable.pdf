@@ -1,0 +1,41 @@
+%PDF-1.4
+1 0 obj
+<< /Type /Catalog /Pages 2 0 R >>
+endobj
+2 0 obj
+<< /Type /Pages /Kids [3 0 R] /Count 1 >>
+endobj
+3 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Contents 4 0 R /Resources << /Font << /F1 5 0 R /F2 6 0 R >> >> >>
+endobj
+4 0 obj
+<< /Length 451 >>
+stream
+BT /F2 20 Tf 72 760 Td (The Larkspur Line) Tj ET
+BT /F1 13 Tf 72 732 Td (Timetable from Saturday 3 April 2027) Tj ET
+BT /F1 11 Tf 72 700 Td (Larkspur Quay       dep 10:15  11:05  13:30  15:45) Tj ET
+BT /F1 11 Tf 72 684 Td (Saltmarsh Halt      dep 10:31  11:21  13:46  16:01) Tj ET
+BT /F1 11 Tf 72 668 Td (Brackenbridge Jn    arr 10:58  11:48  14:13  16:28) Tj ET
+BT /F1 10 Tf 72 636 Td (Printed posters link here. Please do not move this file.) Tj ET
+endstream
+endobj
+5 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Courier >>
+endobj
+6 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold >>
+endobj
+xref
+0 7
+0000000000 65535 f 
+0000000009 00000 n 
+0000000058 00000 n 
+0000000115 00000 n 
+0000000251 00000 n 
+0000000752 00000 n 
+0000000820 00000 n 
+trailer
+<< /Size 7 /Root 1 0 R >>
+startxref
+895
+%%EOF

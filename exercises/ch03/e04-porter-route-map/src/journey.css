@@ -1,0 +1,15 @@
+#journey {
+  max-width: 44rem;
+  font-family: system-ui, sans-serif;
+}
+
+.map {
+  width: 100%;
+  height: auto;
+  border-radius: 6px;
+}
+
+label {
+  display: inline-block;
+  margin: 1rem 1rem 0 0;
+}

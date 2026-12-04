@@ -1,0 +1,15 @@
+#masthead {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+
+.status::before {
+  content: '';
+  display: inline-block;
+  width: 1em;
+  height: 1em;
+  margin-right: 0.5em;
+  vertical-align: -0.15em;
+  background: url('./assets/lamp-green.svg') center / contain no-repeat;
+}

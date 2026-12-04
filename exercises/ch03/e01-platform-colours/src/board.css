@@ -1,0 +1,17 @@
+/* The departure board: amber dot-matrix on black. */
+.board {
+  background: #111;
+  padding: 1rem;
+  font-family: ui-monospace, monospace;
+}
+
+.row {
+  display: flex;
+  gap: 1.5rem;
+  color: #ffb000;
+  padding: 0.25rem 0;
+}
+
+.time {
+  font-weight: 700;
+}
