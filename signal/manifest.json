@@ -427,7 +427,52 @@
       "title": "Junctions",
       "page": "part2/ch07-junctions",
       "learn": "Dynamic import, lazy routes, preloading, chunk groups with codeSplitting",
-      "porter": "One static import that quietly undoes a lazy route"
+      "porter": "One static import that quietly undoes a lazy route",
+      "exercises": [
+        {
+          "id": "7.1",
+          "title": "The planner, on request",
+          "dir": "exercises/ch07/e01-planner-on-request",
+          "edit": [
+            "src/main.ts"
+          ],
+          "check": "checks/ch07/e01-planner-on-request.test.ts",
+          "hints": [
+            "Build it and look at the size of the one JavaScript file. Most of it is date-fns, which only the planner uses.",
+            "A static import at the top of main.ts puts the planner in the entry chunk. import('./planner'), called when the button is clicked, makes it a chunk of its own, loaded then.",
+            "button.addEventListener('click', async () => { const { openPlanner } = await import('./planner'); openPlanner(section) }), and remove the import at the top."
+          ]
+        },
+        {
+          "id": "7.2",
+          "title": "The vendor coach",
+          "dir": "exercises/ch07/e02-vendor-coach",
+          "edit": [
+            "vite.config.ts"
+          ],
+          "check": "checks/ch07/e02-vendor-coach.test.ts",
+          "hints": [
+            "The timetable changes every week, and date-fns a few times a year. In one chunk, every timetable edit gives the whole chunk a new name, and every visitor downloads date-fns again.",
+            "Rolldown's codeSplitting option takes groups: each has a name and a test that picks modules by their path. Modules installed from npm have node_modules in their path.",
+            "build: { rolldownOptions: { output: { codeSplitting: { groups: [{ name: 'vendor', test: /node_modules/ }] } } } }"
+          ]
+        },
+        {
+          "id": "7.3",
+          "title": "PORTER's patch: the travel tips",
+          "dir": "exercises/ch07/e03-porter-tips",
+          "edit": [
+            "src/tip.ts",
+            "src/planner.ts"
+          ],
+          "check": "checks/ch07/e03-porter-tips.test.ts",
+          "hints": [
+            "Build it and read the whole output. There is one line in the middle that is not a file size.",
+            "The tips are imported statically from planner.ts, and a module can only be in one chunk. So the planner, and date-fns with it, come back into the entry chunk.",
+            "Move PLANNER_TIPS into a module of its own (src/tips.ts), import it from there in tip.ts, and have planner.ts import or re-export it from there too."
+          ]
+        }
+      ]
     },
     {
       "n": 8,
