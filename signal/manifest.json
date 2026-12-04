@@ -253,7 +253,51 @@
       "title": "Changing carriages",
       "page": "part1/ch04-changing-carriages",
       "learn": "Hot module replacement: boundaries, accept, dispose and hot.data",
-      "porter": "A station clock that runs faster after every save"
+      "porter": "A departure countdown that runs faster after every save",
+      "exercises": [
+        {
+          "id": "4.1",
+          "title": "The fare table",
+          "dir": "exercises/ch04/e01-fare-table",
+          "edit": [
+            "src/main.ts"
+          ],
+          "check": "checks/ch04/e01-fare-table.test.ts",
+          "hints": [
+            "Run `npm run yard 4.1`, type into the form, then change a fare and save. The page reloads and the form is empty: no module accepted the update, so the dev server had to reload.",
+            "A module can accept updates to one of its dependencies: import.meta.hot.accept('./fares', callback). The callback receives the new version of fares.ts.",
+            "if (import.meta.hot) { import.meta.hot.accept('./fares', (updated) => { if (updated) renderFares(table, updated.fares) }) }"
+          ]
+        },
+        {
+          "id": "4.2",
+          "title": "Head count",
+          "dir": "exercises/ch04/e02-head-count",
+          "edit": [
+            "src/tally.ts"
+          ],
+          "check": "checks/ch04/e02-head-count.test.ts",
+          "hints": [
+            "When a module accepts its own update, the new version runs from the top, with fresh variables. The old version's count is gone.",
+            "import.meta.hot.data is an object that is kept from one version of a module to the next. dispose() runs in the old version just before the new one starts.",
+            "let count: number = import.meta.hot?.data.count ?? 0, and import.meta.hot.dispose((data) => { data.count = count }) before accept()."
+          ]
+        },
+        {
+          "id": "4.3",
+          "title": "PORTER's patch: the countdown",
+          "dir": "exercises/ch04/e03-porter-countdown",
+          "edit": [
+            "src/countdown.ts"
+          ],
+          "check": "checks/ch04/e03-porter-countdown.test.ts",
+          "hints": [
+            "Save countdown.ts three times in the dev server and watch the display. What happens to the old version of the module when the new one runs?",
+            "Nothing stops the old version's setInterval. Each save adds one more interval, and they all share the state object in hot.data.",
+            "const timer = setInterval(…), then import.meta.hot.dispose(() => clearInterval(timer))."
+          ]
+        }
+      ]
     },
     {
       "n": 5,

@@ -213,8 +213,12 @@ export async function servedCode(dir: string, url: string): Promise<string> {
 export interface HotRunner {
   /** Import a module through the dev server, as the browser would. */
   load<T = Record<string, unknown>>(url: string): Promise<T>
-  /** Pretend a file was saved: send the same hot update the dev server would. */
-  save(file: string): Promise<void>
+  /**
+   * Pretend a file was saved: send the same hot update the dev server would.
+   * Resolves to what the dev server decided: 'update' if a module accepted
+   * the change, 'full-reload' if the page would have reloaded.
+   */
+  save(file: string): Promise<'update' | 'full-reload' | 'none'>
 }
 
 /**
@@ -226,19 +230,101 @@ export async function withHotRunner<T>(dir: string, fn: (hot: HotRunner) => Prom
   return withDevServer(dir, async (server) => {
     const env = server.environments.ssr
     const runner = createServerModuleRunner(env, { hmr: { logger: false } })
+    // Note what the dev server sends after each save.
+    const sent: string[] = []
+    const send = env.hot.send.bind(env.hot)
+    env.hot.send = ((...args: unknown[]) => {
+      const payload = args[0] as { type?: string } | string
+      if (typeof payload === 'object' && payload.type) sent.push(payload.type)
+      return (send as (...a: unknown[]) => void)(...args)
+    }) as typeof send
     try {
       return await fn({
         load: (url) => runner.import(url),
         async save(file) {
           const [mod] = env.moduleGraph.getModulesByFile(join(dir, file)) ?? []
           if (!mod) throw new Error(`${file} has not been loaded yet, so there is nothing to update.`)
+          sent.length = 0
           await env.reloadModule(mod)
           // Give the update a moment to reach the runner and run.
           await new Promise((done) => setTimeout(done, 50))
+          if (sent.includes('full-reload')) return 'full-reload'
+          return sent.includes('update') ? 'update' : 'none'
         },
       })
     } finally {
       await runner.close()
     }
   })
+}
+
+/** A stand-in for one element on the page, for code run with `withHotRunner`. */
+export interface FakeElement {
+  innerHTML: string
+  textContent: string
+  /** How many times innerHTML or textContent has been set. */
+  writes: number
+  /** A click handler the code assigned, if any. */
+  onclick: (() => void) | null
+  /** Call the click handler, as a click would. */
+  click(): void
+  addEventListener(): void
+}
+
+export interface FakePage {
+  /** The element a selector returned, or undefined if nothing asked for it. */
+  element(selector: string): FakeElement | undefined
+  /** How many times the code has called `document.querySelector`. */
+  queries: number
+  /** Take the fake `document` away again. */
+  remove(): void
+}
+
+/**
+ * Just enough of `document` for the exercises' modules to run in Node:
+ * `querySelector` returns an element that records what is written to it.
+ */
+export function fakePage(): FakePage {
+  const elements = new Map<string, FakeElement>()
+  const page = {
+    queries: 0,
+    element: (selector: string) => elements.get(selector),
+    remove: () => {
+      delete (globalThis as { document?: unknown }).document
+    },
+  }
+  const make = (): FakeElement => {
+    let html = ''
+    const el = {
+      writes: 0,
+      get innerHTML() {
+        return html
+      },
+      set innerHTML(value: string) {
+        html = value
+        el.writes++
+      },
+      get textContent() {
+        return html
+      },
+      set textContent(value: string) {
+        html = value
+        el.writes++
+      },
+      onclick: null as (() => void) | null,
+      click() {
+        el.onclick?.()
+      },
+      addEventListener() {},
+    }
+    return el
+  }
+  ;(globalThis as { document?: unknown }).document = {
+    querySelector(selector: string) {
+      page.queries++
+      if (!elements.has(selector)) elements.set(selector, make())
+      return elements.get(selector)
+    },
+  }
+  return page
 }
