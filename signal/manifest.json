@@ -773,7 +773,54 @@
       "title": "Waiting for trains",
       "page": "part3/ch12-waiting-for-trains",
       "learn": "Async tests, fake timers, errors and expect.assertions",
-      "porter": "An assertion nobody awaits, which can never fail"
+      "porter": "An assertion nobody awaits, which passes before it has run",
+      "exercises": [
+        {
+          "id": "12.1",
+          "title": "Late running",
+          "dir": "exercises/ch12/e01-late-running",
+          "edit": [
+            "src/live.test.ts",
+            "src/live.ts"
+          ],
+          "check": "checks/ch12/e01-late-running.test.ts",
+          "hints": [
+            "minutesLate returns a promise. Make each test async, and await what you are checking.",
+            "For the rejections, the check breaks live.ts so that an unknown service resolves to 0. A test with try/catch, and the expect inside the catch, still passes then. Use .rejects instead.",
+            "await expect(minutesLate('09:99 XYZ')).rejects.toThrow(RangeError) and await expect(minutesLate('11:45 LKQ')).rejects.toThrow(CancelledError). The 08:45 is expected at 08:43, so it is 0 minutes late."
+          ]
+        },
+        {
+          "id": "12.2",
+          "title": "The countdown",
+          "dir": "exercises/ch12/e02-countdown",
+          "edit": [
+            "src/countdown.test.ts",
+            "src/countdown.ts"
+          ],
+          "check": "checks/ch12/e02-countdown.test.ts",
+          "hints": [
+            "The tests already use fake timers. vi.advanceTimersByTime(ms) moves the fake clock on, running every timer that falls due, and Date.now() moves with it.",
+            "Collect what is shown in an array, advance the clock, and look at the array: its length tells you how many updates there were, and shown.at(-1) is the latest.",
+            "Every 15 s: after 14_999 ms there is still one entry, after 15_000 there are two. Due: advance 105_000 ms (to 10:14:15). Departed: advance ten minutes and count the \"Departed\" entries. Stop: call the returned function, advance, and check nothing more was shown."
+          ]
+        },
+        {
+          "id": "12.3",
+          "title": "PORTER's patch: the cancelled train",
+          "dir": "exercises/ch12/e03-porter-unawaited",
+          "edit": [
+            "src/board.test.ts",
+            "src/board.ts"
+          ],
+          "check": "checks/ch12/e03-porter-unawaited.test.ts",
+          "hints": [
+            "The second test returns before its assertion runs. Make it wait for boardRows, and see what it finds.",
+            "Make the test async and await boardRows. It then fails: board.ts catches every error, CancelledError included, and shows 'On time'.",
+            "In board.ts, import CancelledError from './live'. In the catch, return { service, status: 'Cancelled' } when error instanceof CancelledError, and throw error otherwise."
+          ]
+        }
+      ]
     },
     {
       "n": 13,

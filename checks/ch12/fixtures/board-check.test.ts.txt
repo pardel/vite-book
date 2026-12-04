@@ -1,0 +1,11 @@
+import { expect, test } from 'vitest'
+import { boardRows } from './board'
+
+test('check: a cancelled train is shown as cancelled', async () => {
+  const rows = await boardRows(['07:15 LKQ', '11:45 LKQ'])
+  expect(rows.map((row) => row.status)).toEqual(['7 min late', 'Cancelled'])
+})
+
+test('check: an unknown service is an error', async () => {
+  await expect(boardRows(['09:99 XYZ'])).rejects.toThrow(RangeError)
+})
