@@ -305,7 +305,53 @@
       "title": "The driver's cab",
       "page": "part1/ch05-the-drivers-cab",
       "learn": "Modes, .env files, import.meta.env, define and loadEnv",
-      "porter": "process.env defined wholesale, with the ticketing key inside the bundle"
+      "porter": "process.env defined wholesale, with the ticketing key inside the bundle",
+      "exercises": [
+        {
+          "id": "5.1",
+          "title": "Staging",
+          "dir": "exercises/ch05/e01-staging",
+          "edit": [
+            "src/main.ts"
+          ],
+          "check": "checks/ch05/e01-staging.test.ts",
+          "hints": [
+            "`vite build --mode staging` loads .env, then .env.staging on top of it. The second file does not exist yet.",
+            "import.meta.env.MODE is the mode, as a string the build replaces. A test like `if (import.meta.env.MODE === 'staging')` becomes `if (false)` in a production build, and the code inside it is removed.",
+            "Create .env.staging with VITE_TICKETS_API=https://staging.tickets.larkspurline.org.uk/api, and wrap the banner call: if (import.meta.env.MODE === 'staging') showStagingBanner(document.querySelector('#banner')!)."
+          ]
+        },
+        {
+          "id": "5.2",
+          "title": "The edition",
+          "dir": "exercises/ch05/e02-edition",
+          "edit": [
+            "vite.config.ts"
+          ],
+          "check": "checks/ch05/e02-edition.test.ts",
+          "hints": [
+            "Build it and open the page: the edition is \"undefined\". Vite reads .env files for your app, not for your config, so process.env.TIMETABLE_EDITION is empty there.",
+            "loadEnv(mode, directory, prefixes) reads the .env files for a mode. To get the mode, export a function from the config: defineConfig(({ mode }) => ({ … })).",
+            "const env = loadEnv(mode, import.meta.dirname, 'TIMETABLE_'), then define: { __TIMETABLE_EDITION__: JSON.stringify(env.TIMETABLE_EDITION) }. define pastes code, so a string needs its quotes."
+          ]
+        },
+        {
+          "id": "5.3",
+          "title": "PORTER's patch: process.env",
+          "dir": "exercises/ch05/e03-porter-process-env",
+          "edit": [
+            "vite.config.ts",
+            "src/main.ts",
+            ".env"
+          ],
+          "check": "checks/ch05/e03-porter-process-env.test.ts",
+          "hints": [
+            "Build it and search dist/assets for lk_live_. Then look at what else is next to it.",
+            "loadEnv with the prefix '' returns every variable in every .env file and in the environment of the process running the build. define puts the whole object into the bundle.",
+            "Delete the define. Rename the public variable to VITE_TICKETS_API_URL in .env, and read import.meta.env.VITE_TICKETS_API_URL in main.ts."
+          ]
+        }
+      ]
     },
     {
       "n": 6,
