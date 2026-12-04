@@ -328,3 +328,37 @@ export function fakePage(): FakePage {
   }
   return page
 }
+
+export interface Served {
+  /** Request a path from the running server, e.g. get('/planner'). */
+  get(path: string): Promise<Response>
+  /** The built files, as `buildExercise` returns them. */
+  build: BuildResult
+}
+
+/**
+ * Build an exercise to a temporary folder (public/ included), start the
+ * exercise's own `server.mjs` on it, run `fn`, and stop the server.
+ */
+export async function withStationServer<T>(dir: string, fn: (served: Served) => Promise<T>): Promise<T> {
+  const { mkdtempSync } = await import('node:fs')
+  const { tmpdir } = await import('node:os')
+  const { pathToFileURL } = await import('node:url')
+  const dist = mkdtempSync(join(tmpdir(), 'larkspur-dist-'))
+  try {
+    const build = await buildExercise(dir, { write: true, config: { build: { outDir: dist, emptyOutDir: true } } })
+    if (build.error) throw new Error(`The build failed: ${build.error}`)
+    const server = await import(`${pathToFileURL(join(dir, 'server.mjs')).href}?t=${Date.now()}`)
+    const http = server.createStationServer(dist) as import('node:http').Server
+    await new Promise<void>((done) => http.listen(0, '127.0.0.1', done))
+    const { port } = http.address() as import('node:net').AddressInfo
+    try {
+      return await fn({ build, get: (path) => fetch(`http://127.0.0.1:${port}${path}`) })
+    } finally {
+      http.closeAllConnections()
+      await new Promise((done) => http.close(done))
+    }
+  } finally {
+    clean(dist)
+  }
+}

@@ -270,7 +270,7 @@ How could PORTER have found out that the option was being ignored?
 - [ ] From a warning in the build output
   - There was none. Vite does not warn about options for a minifier it is not using.
 - [ ] From the type checker, which marks the option as unknown
-  - `terserOptions` is a real option in Vite's types. It is valid; it just does not apply.
+  - In this repository, it does: Terser is not installed, so Vite's types cannot describe its options, and the editor underlines `compress`. That is a useful hint. But in a project that has Terser installed for some other reason there is no underline, and the option still does nothing.
 - [x] By searching the built files for the thing it was meant to remove
   - Building and then looking for `console.log` in `dist/assets/` takes seconds. When a setting is meant to change the output, check the output.
 

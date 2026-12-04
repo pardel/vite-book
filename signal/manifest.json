@@ -532,7 +532,52 @@
       "title": "Departures",
       "page": "part2/ch09-departures",
       "learn": "Static hosting, base paths, SPA fallbacks, caching hashed files, GitHub Pages",
-      "porter": "A year-long cache on index.html"
+      "porter": "A year-long cache on index.html",
+      "exercises": [
+        {
+          "id": "9.1",
+          "title": "Deep links",
+          "dir": "exercises/ch09/e01-deep-links",
+          "edit": [
+            "server.mjs"
+          ],
+          "check": "checks/ch09/e01-deep-links.test.ts",
+          "hints": [
+            "Run npx vite build, then node server.mjs, in the exercise folder. Click through to the planner, then press reload.",
+            "/planner is not a file in dist/: it is a page of the app, which the app's router draws. The server has to answer with index.html and let the router do the rest. But a missing script should still be a 404.",
+            "In the catch block: if (extname(path) === '') { serve dist/index.html with status 200 and Cache-Control from cacheControlFor('/index.html') }, otherwise the 404 as before."
+          ]
+        },
+        {
+          "id": "9.2",
+          "title": "GitHub Pages",
+          "dir": "exercises/ch09/e02-github-pages",
+          "edit": [
+            "vite.config.ts",
+            ".github/workflows/pages.yml"
+          ],
+          "check": "checks/ch09/e02-github-pages.test.ts",
+          "hints": [
+            "The site is published under /larkspur-line/, not at the root of the domain. Chapter 3 covered which option that needs.",
+            "GitHub Pages has no setting for app routes, but it serves 404.html for any path it has no file for. The upload step needs to know which folder to publish.",
+            "base: '/larkspur-line/' in the config; in the workflow, a step `- run: cp dist/index.html dist/404.html` after the build, and `path: dist` for upload-pages-artifact."
+          ]
+        },
+        {
+          "id": "9.3",
+          "title": "PORTER's patch: the cache",
+          "dir": "exercises/ch09/e03-porter-cache",
+          "edit": [
+            "server.mjs"
+          ],
+          "check": "checks/ch09/e03-porter-cache.test.ts",
+          "hints": [
+            "Which files in dist/ have a hash in their name? List them.",
+            "index.html is never fingerprinted: it is the one file that has to change for visitors to find the new hashed files. Files copied from public/ keep their names too.",
+            "Return 'public, max-age=31536000, immutable' only for paths under /assets/, and 'no-cache' for everything else."
+          ]
+        }
+      ]
     },
     {
       "n": 10,

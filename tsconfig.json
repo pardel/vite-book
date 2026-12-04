@@ -11,6 +11,7 @@
     "allowImportingTsExtensions": true,
     "resolveJsonModule": true,
     "isolatedModules": true,
+    "moduleDetection": "force",
     "verbatimModuleSyntax": true
   },
   "include": ["exercises", "checks"]
