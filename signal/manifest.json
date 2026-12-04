@@ -883,7 +883,83 @@
       "title": "Inspection photographs",
       "page": "part3/ch14-inspection-photographs",
       "learn": "DOM environments, Testing Library, snapshots and inline snapshots",
-      "porter": "A snapshot updated to match the bug"
+      "porter": "A snapshot updated to match the bug",
+      "exercises": [
+        {
+          "id": "14.1",
+          "title": "The board on screen",
+          "dir": "exercises/ch14/e01-board-on-screen",
+          "edit": [
+            "src/board-view.test.ts",
+            "vite.config.ts"
+          ],
+          "check": "checks/ch14/e01-board-on-screen.test.ts",
+          "solution": [
+            "vite.config.ts",
+            "src/board-view.test.ts"
+          ],
+          "hints": [
+            "The first run fails with \"document is not defined\": Node has no DOM. Create vite.config.ts with test: { environment: 'jsdom' }.",
+            "Draw the board into document.body, then find things the way a reader would: screen.getByRole('table', { name: 'Departures from Fernhaven' }), screen.getAllByRole('columnheader'), screen.getByText('No more departures today').",
+            "For the destination test, draw a departure whose status contains HTML, such as '<b>Delayed</b>', and check that screen.getByText('<b>Delayed</b>') finds it as text."
+          ]
+        },
+        {
+          "id": "14.2",
+          "title": "The fare finder",
+          "dir": "exercises/ch14/e02-fare-finder",
+          "edit": [
+            "src/fare-finder.test.ts"
+          ],
+          "check": "checks/ch14/e02-fare-finder.test.ts",
+          "solution": [
+            "src/fare-finder.test.ts"
+          ],
+          "hints": [
+            "Copy the first test's steps into a helper, findFare(from, to, child), that returns screen.getByRole('status').textContent.",
+            "Tick the box with await user.click(screen.getByLabelText('Child ticket')). Larkspur Quay to Brackenbridge Junction is £2.20 for a child.",
+            "For 'replaces the last answer', search twice in one test and check the status shows only the second fare: Larkspur Quay to Saltmarsh Halt is £1.92."
+          ]
+        },
+        {
+          "id": "14.3",
+          "title": "The printed timetable",
+          "dir": "exercises/ch14/e03-printed-timetable",
+          "edit": [
+            "src/timetable.test.ts"
+          ],
+          "check": "checks/ch14/e03-printed-timetable.test.ts",
+          "solution": [
+            "src/timetable.test.ts"
+          ],
+          "hints": [
+            "Run npx vitest run once. Vitest writes the snapshot into the brackets of toMatchInlineSnapshot(). Read it against the rules in timetable.ts.",
+            "Replace the test.todo with a test that prints a station with no departures, using an empty toMatchInlineSnapshot(), and run the tests again.",
+            "The check runs with CI=true, where Vitest compares snapshots and never writes them. Run CI=true npx vitest run yourself to see what it sees."
+          ]
+        },
+        {
+          "id": "14.4",
+          "title": "PORTER's patch: the summer poster",
+          "dir": "exercises/ch14/e04-porter-snapshot",
+          "edit": [
+            "src/poster.ts",
+            "src/poster.test.ts",
+            "src/__snapshots__/poster.test.ts.snap"
+          ],
+          "check": "checks/ch14/e04-porter-snapshot.test.ts",
+          "solution": [
+            "src/poster.ts",
+            "src/poster.test.ts",
+            "src/__snapshots__/poster.test.ts.snap"
+          ],
+          "hints": [
+            "Read the .snap file as a passenger would. When does the first train leave Fernhaven?",
+            "byTime compares the times as text, so '10:15' comes before '7:15'. Compare minutes after midnight instead: hours * 60 + minutes.",
+            "After the fix, the snapshot test fails, as it should: run npx vitest run -u, read the new .snap file, and add a test that checks the order by itself."
+          ]
+        }
+      ]
     },
     {
       "n": 15,
