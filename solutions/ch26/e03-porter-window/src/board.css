@@ -1,0 +1,22 @@
+body {
+  font-family: system-ui, sans-serif;
+  background: #10202b;
+  color: #f4d35e;
+}
+table {
+  border-collapse: collapse;
+  width: 100%;
+}
+td,
+th {
+  padding: 0.4rem 0.6rem;
+  text-align: left;
+}
+
+/* Phones are too narrow for four columns: leave out the platform there.
+   The server cannot know how wide the screen is. The browser can. */
+@media (max-width: 600px) {
+  .platform {
+    display: none;
+  }
+}

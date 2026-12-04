@@ -1427,7 +1427,66 @@
       "title": "Rendering at the station",
       "page": "part6/ch26-rendering-at-the-station",
       "learn": "Server-side rendering: entries, ssrLoadModule, hydration, externals",
-      "porter": "window, read at the top of a module the server imports"
+      "porter": "window, read at the top of a module the server imports",
+      "exercises": [
+        {
+          "id": "26.1",
+          "title": "The board on the server",
+          "dir": "exercises/ch26/e01-board-on-the-server",
+          "edit": [
+            "src/entry-server.ts",
+            "server/page.js"
+          ],
+          "check": "checks/ch26/e01-board-on-the-server.test.ts",
+          "solution": [
+            "src/entry-server.ts",
+            "server/page.js"
+          ],
+          "hints": [
+            "render(url) only needs board.ts: stationFor(url) gives the code, and boardHtml(code) the HTML, or null for a station that does not exist.",
+            "In renderPage: read index.html from server.config.root, then await server.transformIndexHtml(url, html).",
+            "Then const { render } = await server.ssrLoadModule('/src/entry-server.ts'), call render(url), and replace '<!--app-html-->' with its html. Return its status too."
+          ]
+        },
+        {
+          "id": "26.2",
+          "title": "Two builds",
+          "dir": "exercises/ch26/e02-two-builds",
+          "edit": [
+            "vite.config.ts",
+            "server/prod.js"
+          ],
+          "check": "checks/ch26/e02-two-builds.test.ts",
+          "solution": [
+            "vite.config.ts",
+            "server/prod.js"
+          ],
+          "hints": [
+            "Each build is an environment: client and ssr, each with its own build.outDir.",
+            "The ssr environment needs an entry: build.rolldownOptions.input: 'src/entry-server.ts'. builder: {} makes vite build build every environment.",
+            "In prod.js, the template is dist/client/index.html, and render comes from await import(pathToFileURL(join(dist, 'server/entry-server.js')).href)."
+          ]
+        },
+        {
+          "id": "26.3",
+          "title": "The narrow board",
+          "dir": "exercises/ch26/e03-porter-window",
+          "edit": [
+            "src/board.ts",
+            "src/board.css"
+          ],
+          "check": "checks/ch26/e03-porter-window.test.ts",
+          "solution": [
+            "src/board.ts",
+            "src/board.css"
+          ],
+          "hints": [
+            "Run the check, or npm run dev, and read the error. Which line of board.ts runs when the module is imported?",
+            "The server cannot know how wide the screen is, so it should send every column. Something in the browser has to hide one.",
+            "Delete line 4, always draw the platform cells, give them class=\"platform\", and add @media (max-width: 600px) { .platform { display: none } } to board.css."
+          ]
+        }
+      ]
     },
     {
       "n": 27,
@@ -1435,7 +1494,62 @@
       "title": "Many gauges",
       "page": "part6/ch27-many-gauges",
       "learn": "The Environment API: client, SSR and edge environments, module runners",
-      "porter": "Server code that leaks into the client environment"
+      "porter": "Server code that leaks into the client environment",
+      "exercises": [
+        {
+          "id": "27.1",
+          "title": "One module, two answers",
+          "dir": "exercises/ch27/e01-one-module-two-answers",
+          "edit": [
+            "plugins/feed.ts"
+          ],
+          "check": "checks/ch27/e01-one-module-two-answers.test.ts",
+          "solution": [
+            "plugins/feed.ts"
+          ],
+          "hints": [
+            "load is called once for each environment. this.environment.config.consumer is 'server' or 'client'.",
+            "For the server, return code that imports readFile from 'node:fs/promises' and reads `${folder}/${code}.json`; put the folder in with JSON.stringify(fixtures).",
+            "For the client, return code whose departures(code) fetches '/api/departures/' + code, throws if !response.ok, and returns response.json()."
+          ]
+        },
+        {
+          "id": "27.2",
+          "title": "An edge gauge",
+          "dir": "exercises/ch27/e02-edge-gauge",
+          "edit": [
+            "vite.config.ts"
+          ],
+          "check": "checks/ch27/e02-edge-gauge.test.ts",
+          "solution": [
+            "vite.config.ts"
+          ],
+          "hints": [
+            "Add a third key under environments, edge, next to client and ssr.",
+            "Give it consumer: 'server', build.outDir 'dist/edge' and build.rolldownOptions.input 'src/entry-edge.ts'.",
+            "Add resolve: { noExternal: true } so that date-fns is bundled, and define: { __RUNTIME__: JSON.stringify('edge') }."
+          ]
+        },
+        {
+          "id": "27.3",
+          "title": "The fare table",
+          "dir": "exercises/ch27/e03-porter-fares",
+          "edit": [
+            "src/main.ts",
+            "plugins/server-only.ts"
+          ],
+          "check": "checks/ch27/e03-porter-fares.test.ts",
+          "solution": [
+            "src/main.ts",
+            "plugins/server-only.ts"
+          ],
+          "hints": [
+            "Build the site and read the warning. Then search dist/ for LARK-STAFF.",
+            "The page should fetch('/api/fares'), which the dev server already answers. import type { Fare } is safe: types are removed.",
+            "The plugin needs applyToEnvironment (consumer 'client'), enforce: 'pre' so that Vite's resolver does not answer first, and a resolveId filter /\\.server(\\.[cm]?[jt]s)?$/ whose handler calls this.error(...) with the importer."
+          ]
+        }
+      ]
     },
     {
       "n": 28,
@@ -1443,7 +1557,64 @@
       "title": "The volunteers' handbook",
       "page": "part6/ch28-volunteers-handbook",
       "learn": "VitePress: Markdown, Vue in Markdown, data loaders, themes. This book is one.",
-      "porter": "A data loader that reads files it does not watch"
+      "porter": "A data loader that reads files it does not watch",
+      "exercises": [
+        {
+          "id": "28.1",
+          "title": "The handbook",
+          "dir": "exercises/ch28/e01-the-handbook",
+          "edit": [
+            ".vitepress/config.ts",
+            "safety.md"
+          ],
+          "check": "checks/ch28/e01-the-handbook.test.ts",
+          "solution": [
+            ".vitepress/config.ts",
+            "safety.md"
+          ],
+          "hints": [
+            "Run npx vitepress build in the exercise folder and read the error first.",
+            "safety.md links to ./signal. The page is signals.md.",
+            "In the config: title, base: '/handbook/', and themeConfig.sidebar with one group { text: 'Handbook', items: [{ text, link }, …] }."
+          ]
+        },
+        {
+          "id": "28.2",
+          "title": "Signals on the page",
+          "dir": "exercises/ch28/e02-signals-on-the-page",
+          "edit": [
+            ".vitepress/theme/components/SignalAspect.vue",
+            ".vitepress/theme/index.ts"
+          ],
+          "check": "checks/ch28/e02-signals-on-the-page.test.ts",
+          "solution": [
+            ".vitepress/theme/components/SignalAspect.vue",
+            ".vitepress/theme/index.ts"
+          ],
+          "hints": [
+            "The component takes one prop, aspect, and draws a <p> with two classes, a lamp <span>, and a name from a lookup table.",
+            "<p :class=\"['aspect', `aspect-${aspect}`]\"><span class=\"lamp\"></span> {{ NAMES[aspect] }}</p>, with the lamp coloured in <style scoped>.",
+            "In theme/index.ts, export { extends: DefaultTheme, enhanceApp({ app }) { app.component('SignalAspect', SignalAspect) } }."
+          ]
+        },
+        {
+          "id": "28.3",
+          "title": "The rota",
+          "dir": "exercises/ch28/e03-porter-rota",
+          "edit": [
+            "rota.data.ts"
+          ],
+          "check": "checks/ch28/e03-porter-rota.test.ts",
+          "solution": [
+            "rota.data.ts"
+          ],
+          "hints": [
+            "Run npx vitepress dev, open /rota, and change a file in rota/. Does the page change?",
+            "VitePress caches a loader's data until a file it watches changes. This loader watches nothing.",
+            "Add watch: ['./rota/*.json'], and use the paths VitePress passes to load(watchedFiles) instead of listing the folder."
+          ]
+        }
+      ]
     },
     {
       "n": 29,
@@ -1451,7 +1622,66 @@
       "title": "Frameworks on the line",
       "page": "part6/ch29-frameworks",
       "learn": "Vue, React and Svelte plugins, and what meta-frameworks add on top of Vite",
-      "porter": "Two copies of the same framework in one bundle"
+      "porter": "Two copies of the same framework in one bundle",
+      "exercises": [
+        {
+          "id": "29.1",
+          "title": "A Vue board",
+          "dir": "exercises/ch29/e01-vue-board",
+          "edit": [
+            "vite.config.ts",
+            "src/DepartureBoard.vue"
+          ],
+          "check": "checks/ch29/e01-vue-board.test.ts",
+          "solution": [
+            "vite.config.ts",
+            "src/DepartureBoard.vue"
+          ],
+          "hints": [
+            "Add vue() from '@vitejs/plugin-vue' to the plugins.",
+            "withDefaults(defineProps<…>(), { limit: 4 }), then a computed that sorts a copy ([...props.departures]) by time and slices it to the limit.",
+            "In the template: a p.board-empty with v-if when there are no departures, otherwise a table.board with a tr v-for over the computed list."
+          ]
+        },
+        {
+          "id": "29.2",
+          "title": "A React board",
+          "dir": "exercises/ch29/e02-react-board",
+          "edit": [
+            "vite.config.ts",
+            "src/DepartureBoard.tsx"
+          ],
+          "check": "checks/ch29/e02-react-board.test.ts",
+          "solution": [
+            "vite.config.ts",
+            "src/DepartureBoard.tsx"
+          ],
+          "hints": [
+            "Add react() from '@vitejs/plugin-react' to the plugins: that is what gives the dev server Fast Refresh.",
+            "Return <p className=\"board-empty\"> when departures is empty.",
+            "Otherwise sort a copy, [...departures].sort(…), slice it to limit, and map it to <tr key={train.time}> rows inside <table className=\"board\"><tbody>."
+          ]
+        },
+        {
+          "id": "29.3",
+          "title": "Next trains",
+          "dir": "exercises/ch29/e03-porter-next-trains",
+          "edit": [
+            "packages/next-trains/vite.config.ts",
+            "packages/next-trains/package.json"
+          ],
+          "check": "checks/ch29/e03-porter-next-trains.test.ts",
+          "solution": [
+            "packages/next-trains/vite.config.ts",
+            "packages/next-trains/package.json"
+          ],
+          "hints": [
+            "Run npm run build:widget and look at the size of packages/next-trains/dist/index.js. What is in it?",
+            "Library mode bundles every import unless it is external. React should come from the site.",
+            "Add build.rolldownOptions.external: [/^react($|\\/)/], and move react from dependencies to peerDependencies."
+          ]
+        }
+      ]
     },
     {
       "n": 30,

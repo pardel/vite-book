@@ -92,6 +92,24 @@ Each entry came from a patch that built without errors and was still wrong.
 
 <!--@include: ../part4/ch20-audit-timetable-plugin.md#logbook-->
 
+## Part 6: Other gauges
+
+### 26. [Rendering at the station](/part6/ch26-rendering-at-the-station)
+
+<!--@include: ../part6/ch26-rendering-at-the-station.md#logbook-->
+
+### 27. [Many gauges](/part6/ch27-many-gauges)
+
+<!--@include: ../part6/ch27-many-gauges.md#logbook-->
+
+### 28. [The volunteers' handbook](/part6/ch28-volunteers-handbook)
+
+<!--@include: ../part6/ch28-volunteers-handbook.md#logbook-->
+
+### 29. [Frameworks on the line](/part6/ch29-frameworks)
+
+<!--@include: ../part6/ch29-frameworks.md#logbook-->
+
 ## The rest of the line
 
-The logbooks for Parts 5 to 7 will appear here as those chapters are written.
+The logbooks for Parts 5 and 7 will appear here as those chapters are written.

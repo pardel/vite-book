@@ -81,6 +81,15 @@ Each row is an idiom PORTER reaches for, what to write in its place, and what ha
 | `filter: { id: /\.csv/ }` | `/\.csv$/` | `LKQ.csv?url` and `?raw` are transformed too, and come out wrong. ([Chapter 20](/part4/ch20-audit-timetable-plugin)) |
 | `emitFile({ fileName: 'assets/timetable.json' })` | `name: 'timetable.json'` for a hash, or a fixed name outside `assets/` | A file with no hash is cached for a year as if it had one. ([Chapter 20](/part4/ch20-audit-timetable-plugin)) |
 
+## Across environments and frameworks
+
+| PORTER writes | Write instead | If nobody notices |
+|---|---|---|
+| `const narrow = window.matchMedia(…)` at the top of a module | A CSS media query, or the check inside code only the browser runs | The server cannot import the module: `window is not defined`, and every page is down. ([Chapter 26](/part6/ch26-rendering-at-the-station)) |
+| `import { fareTable } from './fares.server'` in browser code | `fetch('/api/fares')`, `import type` for the types, and a plugin that fails the client build on `.server.ts` imports | `Module "node:fs" has been externalized for browser compatibility`, and the module's secrets are in the bundle. ([Chapter 27](/part6/ch27-many-gauges)) |
+| A VitePress data loader with no `watch` | `watch: ['./rota/*.json']`, and `load(watchedFiles)` | The dev server shows the data it read when it started. ([Chapter 28](/part6/ch28-volunteers-handbook)) |
+| A library built with `build.lib` and nothing external | `rolldownOptions.external` for the framework, and a `peerDependencies` entry | Two copies of React: `Invalid hook call`. ([Chapter 29](/part6/ch29-frameworks)) |
+
 ## In tooling
 
 | PORTER writes | Write instead | See |

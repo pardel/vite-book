@@ -70,7 +70,9 @@ The course is planned as seven parts and 33 chapters; the [timetable](https://pa
 
 **Part 4, The engine shed** (plugins) is complete: four chapters and 14 exercises, covering the plugin hooks that resolve, load and transform modules, virtual modules, dev-server middleware, `transformIndexHtml` and `hotUpdate`, hook filters, `enforce` and caching, and a second audit, of a set of plugins and the site that uses them.
 
-The two appendices, the reviewer's logbook and PORTER's phrasebook, grow with each part. Parts 5 to 7 (Vite+, SSR and VitePress, and a capstone) are still being written.
+**Part 6, Other gauges** (beyond the browser) is complete: four chapters and 12 exercises, covering server-side rendering in the dev server and the build, hydration and externals, the Environment API with environment-aware plugins and an edge build, VitePress with Vue components and data loaders, and the Vue and React plugins and the meta-frameworks built on Vite.
+
+The two appendices, the reviewer's logbook and PORTER's phrasebook, grow with each part. Parts 5 and 7 (Vite+, and opening day with a final audit and a capstone) are still being written.
 
 ## Versions
 
