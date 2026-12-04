@@ -58,9 +58,11 @@ The checks do not read your code for the right words. They run real Vite builds 
 
 The course is planned as seven parts and 33 chapters; the [timetable](https://pardel.github.io/vite-book/timetable) lists them all, with what PORTER gets wrong in each.
 
-**Part 1, The shunting yard** (Vite's dev server) is complete: five chapters and 18 exercises, covering the dev server and the build, modules and pre-bundling, CSS and assets, hot module replacement, and modes and environment variables. The two appendices, the reviewer's logbook and PORTER's phrasebook, grow with each part.
+**Part 1, The shunting yard** (Vite's dev server) is complete: five chapters and 18 exercises, covering the dev server and the build, modules and pre-bundling, CSS and assets, hot module replacement, and modes and environment variables.
 
-Parts 2 to 7 (production builds, Vitest, plugins, Vite+, SSR and VitePress, and a capstone) are still being written.
+**Part 2, The mainline** (production builds) is complete: five chapters and 19 exercises, covering what `vite build` does and which tool does each step, source maps, build targets and the manifest, code splitting and chunk groups, tree-shaking and `sideEffects`, deployment and caching, and a first audit of a whole site.
+
+The two appendices, the reviewer's logbook and PORTER's phrasebook, grow with each part. Parts 3 to 7 (Vitest, plugins, Vite+, SSR and VitePress, and a capstone) are still being written.
 
 ## Versions
 

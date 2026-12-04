@@ -34,6 +34,10 @@ for (const ex of exercises) {
   for (const file of ex.edit ?? []) {
     if (!existsSync(join(repo, ex.dir, file))) problems.push(`${ex.id}: missing file to edit ${ex.dir}/${file}`)
   }
+  for (const file of ex.solution ?? []) {
+    const path = join(ex.dir.replace(/^exercises\//, 'solutions/'), file)
+    if (!existsSync(join(repo, path))) problems.push(`${ex.id}: missing solution file ${path}`)
+  }
   if (!ex.hints?.length) problems.push(`${ex.id}: no hints`)
 }
 if (problems.length) finish()

@@ -173,7 +173,10 @@ function solution(id) {
       const path = join(folder, name)
       return statSync(path).isDirectory() ? walk(path) : [path]
     })
-  for (const path of walk(dir)) {
+  // Exercises that share a folder (an audit) list their own files, so
+  // that one finding's solution does not give away the others.
+  const files = ex.solution ? ex.solution.map((file) => join(dir, file)) : walk(dir)
+  for (const path of files) {
     console.log(amber(`── ${relative(repo, path).replace(/^solutions\//, 'exercises/')}`))
     console.log(readFileSync(path, 'utf8'))
   }

@@ -585,7 +585,118 @@
       "title": "Audit 1: the station website",
       "page": "part2/ch10-audit-station-website",
       "audit": true,
-      "learn": "A whole site to review by method, with six flaws from Parts 1 and 2"
+      "learn": "A whole site to review by method, with six flaws from Parts 1 and 2",
+      "exercises": [
+        {
+          "id": "10.1",
+          "title": "Notices",
+          "dir": "exercises/ch10/station-website",
+          "edit": [
+            "src/notices.ts"
+          ],
+          "check": "checks/ch10/e01-notices.test.ts",
+          "solution": [
+            "src/notices.ts"
+          ],
+          "hints": [
+            "The notices page says \"No notices.\" Which notices does the build find, and when does it look for them?",
+            "import.meta.glob is expanded by Vite before any code runs, so a pattern with ${…} in it cannot be read. Vite does not complain: the pattern matches nothing.",
+            "Glob every edition with a literal pattern, './notices/*/*.md', then keep the entries whose path starts with `./notices/${edition}/`."
+          ]
+        },
+        {
+          "id": "10.2",
+          "title": "Route map",
+          "dir": "exercises/ch10/station-website",
+          "edit": [
+            "src/home.ts"
+          ],
+          "check": "checks/ch10/e02-route-map.test.ts",
+          "solution": [
+            "src/home.ts"
+          ],
+          "hints": [
+            "Build the site and look in dist/: is there a route map in it?",
+            "A path in a string is only text to Vite. It is not followed, so the file is not copied, and /src/ does not exist in production.",
+            "Import the file, `import routeMap from './assets/route-map.svg'`, and use ${routeMap} as the image's src."
+          ]
+        },
+        {
+          "id": "10.3",
+          "title": "Tickets",
+          "dir": "exercises/ch10/station-website",
+          "edit": [
+            ".env",
+            "src/tickets.ts",
+            "src/vite-env.d.ts"
+          ],
+          "check": "checks/ch10/e03-tickets.test.ts",
+          "solution": [
+            ".env",
+            "src/tickets.ts",
+            "src/vite-env.d.ts"
+          ],
+          "hints": [
+            "Read .env as a visitor would: which of these values end up in the JavaScript they download?",
+            "Everything named VITE_ is written into the bundle. The comment on the key says it is private; the comment on the fares endpoint says it is public.",
+            "Remove the Authorization header from tickets.ts, the key from .env, and VITE_TICKETS_KEY from vite-env.d.ts. Then tell Tomasz: a key that has been published must be replaced."
+          ]
+        },
+        {
+          "id": "10.4",
+          "title": "Front page",
+          "dir": "exercises/ch10/station-website",
+          "edit": [
+            "src/home.ts",
+            "src/planner.ts"
+          ],
+          "check": "checks/ch10/e04-front-page.test.ts",
+          "solution": [
+            "src/running-times.ts",
+            "src/planner.ts",
+            "src/home.ts"
+          ],
+          "hints": [
+            "Build the site and read the lines between the file sizes.",
+            "INEFFECTIVE_DYNAMIC_IMPORT: home.ts imports planner.ts statically, to get journeyTime, so the planner and date-fns are on every page.",
+            "Move runningTimes and journeyTime into a module of their own, such as src/running-times.ts, and import them from there in both home.ts and planner.ts."
+          ]
+        },
+        {
+          "id": "10.5",
+          "title": "Departure board",
+          "dir": "exercises/ch10/station-website",
+          "edit": [
+            "package.json"
+          ],
+          "check": "checks/ch10/e05-departure-board.test.ts",
+          "solution": [
+            "package.json"
+          ],
+          "hints": [
+            "main.ts imports departure-board.ts without any names. What is that import for?",
+            "The module is there only for its side effect, customElements.define. Something in the project promises the bundler that no module has side effects that matter.",
+            "Remove \"sideEffects\": false from package.json, or replace it with [\"./src/departure-board.ts\"]."
+          ]
+        },
+        {
+          "id": "10.6",
+          "title": "Station server",
+          "dir": "exercises/ch10/station-website",
+          "edit": [
+            "server.mjs"
+          ],
+          "check": "checks/ch10/e06-station-server.test.ts",
+          "solution": [
+            "server.mjs"
+          ],
+          "hints": [
+            "Which addresses does a visitor ask for by name, and which names change when the site does?",
+            "The rule keeps /planner, /notices and /timetable.pdf for a year: none of them has a hash in its name, and /planner is index.html under another address.",
+            "Cache by kind of file: 'public, max-age=31536000, immutable' for paths under /assets/, and 'no-cache' for everything else."
+          ]
+        }
+      ]
     },
     {
       "n": 11,

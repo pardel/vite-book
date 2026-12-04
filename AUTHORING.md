@@ -17,7 +17,7 @@ How the course fits together, and how to add to it without breaking it.
 1. Write the exercise folder, starting from a copy of a similar one. Keep it small: one idea, a few files.
 2. Write the check. Test what Vite **produces**, not what the learner typed: build output, dev-server output, hot-update behaviour. Read source only for things that cannot be seen any other way (for example, "the base comes from `BASE_URL`, not a hard-coded string").
 3. Write the solution files.
-4. Add the exercise to the manifest: `id`, `title`, `dir`, `edit` (the files the learner should open, most important first), `check`, and three `hints` that go from a nudge to the answer.
+4. Add the exercise to the manifest: `id`, `title`, `dir`, `edit` (the files the learner should open, most important first), `check`, and three `hints` that go from a nudge to the answer. When several exercises share one folder, as in an audit, give each a `solution` list of its own solution files, so that `npm run solution` for one finding does not print the fixes for the others.
 5. Run `npm run verify`. Every check file must fail against the exercises and pass with the solutions copied over them.
 
 ### The check helpers

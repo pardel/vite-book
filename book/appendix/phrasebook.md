@@ -21,6 +21,8 @@ Each row is an idiom PORTER reaches for, what to write in its place, and what ha
 | `const hot = import.meta.hot; hot.accept()` | `import.meta.hot.accept()`, written out in full | Every save reloads the page, without an error. ([Chapter 4](/part1/ch04-changing-carriages)) |
 | `setInterval(…)` in a self-accepting module | Keep the handle and clear it in `import.meta.hot.dispose` | One more interval every save. ([Chapter 4](/part1/ch04-changing-carriages)) |
 | `process.env.REACT_APP_TICKETS_API` | `import.meta.env.VITE_TICKETS_API` | `process is not defined` in the browser, which tempts the next phrase. ([Chapter 5](/part1/ch05-the-drivers-cab)) |
+| `VITE_TICKETS_KEY=lk_live_…` in `.env` | Keep private keys on a server. Only values the public may see are named `VITE_` | The key is in the JavaScript every visitor downloads. ([Chapter 5](/part1/ch05-the-drivers-cab), [Chapter 10](/part2/ch10-audit-station-website)) |
+| `import { helper } from './planner'` in a page that loads at once | Move the shared code into a small module of its own | The lazy chunk is merged back into the entry, with everything it imports. The build prints `INEFFECTIVE_DYNAMIC_IMPORT`. ([Chapter 7](/part2/ch07-junctions)) |
 
 ## In `vite.config.ts`
 
@@ -32,10 +34,20 @@ Each row is an idiom PORTER reaches for, what to write in its place, and what ha
 | `path.resolve(__dirname, 'src')` | `resolve(import.meta.dirname, 'src')` | Works today, because Vite rewrites it when it bundles the config, and prints a warning that a future version will not. Anywhere else in an ES module, `__dirname` is not defined. ([Chapter 2](/part1/ch02-coupling)) |
 | `root: 'site'` with `outDir: 'dist'`, run from elsewhere | Paths built from `import.meta.dirname` | Relative paths are resolved from different places; the output goes somewhere unexpected. ([Chapter 1](/part1/ch01-first-light)) |
 | The `vite-tsconfig-paths` plugin | `resolve.tsconfigPaths: true` | Still works, but is a dependency Vite no longer needs. ([Chapter 2](/part1/ch02-coupling)) |
-| `build.rollupOptions` | `build.rolldownOptions` | Vite 8 bundles with Rolldown. The old name still works, without a warning, so it is a sign of when the config was written rather than a bug. (Part 2) |
-| `esbuild: { … }` | `oxc: { … }` | Vite 8 transforms with Oxc. (Part 2) |
-| `manualChunks: { vendor: [...] }` | `codeSplitting` groups | The object form was removed. (Part 2) |
-| `build: { target: 'es2015' }` | Leave the default, `'baseline-widely-available'`, unless you know who you are supporting | A larger, slower bundle for browsers nobody uses. (Part 2) |
+| `build.rollupOptions` | `build.rolldownOptions` | Vite 8 bundles with Rolldown. The old name still works, without a warning, so it is a sign of when the config was written rather than a bug. ([Chapter 6](/part2/ch06-making-up-the-train)) |
+| `esbuild: { … }` | `oxc: { … }` | Vite 8 transforms with Oxc. ([Chapter 6](/part2/ch06-making-up-the-train)) |
+| `terserOptions: { compress: { drop_console: true } }` | `rolldownOptions.output.minify.compress.dropConsole` | Ignored unless `minify` is `'terser'`. The build succeeds and the logging stays. ([Chapter 6](/part2/ch06-making-up-the-train)) |
+| `manualChunks: { vendor: [...] }` | `codeSplitting: { groups: [{ name: 'vendor', test: /node_modules/ }] }` | The build fails: `manualChunks is not a function`. ([Chapter 7](/part2/ch07-junctions)) |
+| `build: { target: 'es2015' }` | Leave the default, `'baseline-widely-available'`, unless you know who you are supporting | A larger, slower bundle for browsers nobody uses, and still no polyfills: the target changes syntax, not APIs. ([Chapter 6](/part2/ch06-making-up-the-train)) |
+| `"sideEffects": false` in an app's `package.json` | Leave it out, or list the modules that do have side effects | Modules imported only for their effects (`import './departure-board'`) are dropped. No warning. ([Chapter 8](/part2/ch08-empty-wagons)) |
+
+## On the server
+
+| PORTER writes | Write instead | If nobody notices |
+|---|---|---|
+| `Cache-Control: public, max-age=31536000, immutable` for every response | A year only for `/assets/`, `no-cache` for everything else | Visitors keep `index.html`, and the version it points at, for a year. It cannot be recalled. ([Chapter 9](/part2/ch09-departures)) |
+| A cache rule that protects `index.html` by name | A rule that caches only what has a hash in its name | App routes such as `/planner`, served with `index.html`, and files from `public/` are cached for a year. ([Chapter 10](/part2/ch10-audit-station-website)) |
+| No fallback, because `vite preview` worked | A fallback to `index.html` for paths with no extension | Bookmarks and reloads on app routes are 404s. ([Chapter 9](/part2/ch09-departures)) |
 
 ## In tests and tooling
 
@@ -45,4 +57,4 @@ Each row is an idiom PORTER reaches for, what to write in its place, and what ha
 | A separate `jest.config.js` with its own aliases and transforms | The `test` block in `vite.config.ts`, which shares everything else | Part 3 |
 | `.eslintrc.json`, `.prettierrc`, `lint-staged` | `vp check`, with `lint`, `fmt` and `staged` in `vite.config.ts` | Part 5 |
 
-The rows marked Part 2, 3 and 5 are explained, with exercises, in those parts.
+The rows marked Part 3 and 5 are explained, with exercises, in those parts.

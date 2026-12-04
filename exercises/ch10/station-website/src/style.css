@@ -1,0 +1,19 @@
+body {
+  font-family: system-ui, sans-serif;
+  display: grid;
+  grid-template-columns: 1fr 16rem;
+  gap: 1rem 2rem;
+  max-width: 60rem;
+  margin: 0 auto;
+  padding: 1rem;
+}
+
+nav {
+  grid-column: 1 / -1;
+  display: flex;
+  gap: 1rem;
+}
+
+img {
+  max-width: 100%;
+}
