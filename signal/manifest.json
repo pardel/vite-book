@@ -1963,7 +1963,62 @@
       "title": "Timing the run",
       "page": "part7/ch30-timing-the-run",
       "learn": "Profiling the dev server and the build, debug logs, warm-up, bundle analysis",
-      "porter": "A speed-up nobody measured"
+      "porter": "A speed-up nobody measured",
+      "exercises": [
+        {
+          "id": "30.1",
+          "title": "Warm-up",
+          "dir": "exercises/ch30/e01-warmup",
+          "edit": [
+            "vite.config.ts"
+          ],
+          "check": "checks/ch30/e01-warmup.test.ts",
+          "solution": [
+            "vite.config.ts"
+          ],
+          "hints": [
+            "Run npx vite --debug transform in the exercise folder, open the page, and press Plan a journey. Which files are transformed, and when?",
+            "server.warmup.clientFiles lists files for the dev server to transform as soon as it starts. Their static imports are warmed with them.",
+            "server: { warmup: { clientFiles: ['./src/planner/index.ts'] } }. Not './src/**/*.ts', which warms the archive too."
+          ]
+        },
+        {
+          "id": "30.2",
+          "title": "The heaviest wagon",
+          "dir": "exercises/ch30/e02-heaviest-wagon",
+          "edit": [
+            "vite.config.ts",
+            "src/main.ts"
+          ],
+          "check": "checks/ch30/e02-heaviest-wagon.test.ts",
+          "solution": [
+            "vite.config.ts",
+            "src/main.ts"
+          ],
+          "hints": [
+            "Run npx vite build and look at the size of the script. Then add the analyzer and read dist/analyze-data.md.",
+            "export default defineConfig(({ mode }) => ({ … })) lets the config depend on the mode. Put bundleAnalyzerPlugin({ format: 'md' }) in build.rolldownOptions.plugins only when mode === 'analyze'.",
+            "The report shows line.geo.json. Import it inside the click handler: const { default: line } = await import('./map/line.geo.json')."
+          ]
+        },
+        {
+          "id": "30.3",
+          "title": "The fast build",
+          "dir": "exercises/ch30/e03-porter-minify",
+          "edit": [
+            "vite.config.ts"
+          ],
+          "check": "checks/ch30/e03-porter-minify.test.ts",
+          "solution": [
+            "vite.config.ts"
+          ],
+          "hints": [
+            "Build it twice, with and without minify: false, and compare the time Vite reports (built in …) and the size of the script.",
+            "Oxc's minifier takes milliseconds. Turning it off saves almost nothing, and every screen downloads the difference, every time it starts.",
+            "Delete minify: false. reportCompressedSize: false can stay: computing gzip sizes is real work, and nothing is shipped differently."
+          ]
+        }
+      ]
     },
     {
       "n": 31,
