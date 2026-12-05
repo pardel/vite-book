@@ -1,0 +1,21 @@
+{
+  "name": "@larkspur/fares",
+  "version": "2.1.0",
+  "description": "Fares for the Larkspur Line and its neighbours.",
+  "files": [
+    "dist"
+  ],
+  "type": "module",
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js",
+      "require": "./dist/index.cjs"
+    }
+  },
+  "scripts": {
+    "build": "vp pack"
+  }
+}

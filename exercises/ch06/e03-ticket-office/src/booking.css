@@ -1,0 +1,5 @@
+#booking {
+  display: grid;
+  gap: 0.5rem;
+  max-width: 24rem;
+}

@@ -34,6 +34,13 @@ for (const ex of exercises) {
   for (const file of ex.edit ?? []) {
     if (!existsSync(join(repo, ex.dir, file))) problems.push(`${ex.id}: missing file to edit ${ex.dir}/${file}`)
   }
+  for (const file of ex.solution ?? []) {
+    const path = join(ex.dir.replace(/^exercises\//, 'solutions/'), file)
+    if (!existsSync(join(repo, path))) problems.push(`${ex.id}: missing solution file ${path}`)
+  }
+  for (const file of ex.remove ?? []) {
+    if (!existsSync(join(repo, ex.dir, file))) problems.push(`${ex.id}: missing file to delete ${ex.dir}/${file}`)
+  }
   if (!ex.hints?.length) problems.push(`${ex.id}: no hints`)
 }
 if (problems.length) finish()
@@ -59,6 +66,10 @@ const unsolved = copyCourse('unsolved')
 const solved = join(work, 'solved')
 cpSync(unsolved, solved, { recursive: true })
 cpSync(join(repo, 'solutions'), join(solved, 'exercises'), { recursive: true })
+// Some solutions delete files, such as a config file merged into another.
+for (const ex of exercises) {
+  for (const file of ex.remove ?? []) rmSync(join(solved, ex.dir, file), { force: true })
+}
 
 // --------------------------------------------------------------- run checks
 function runChecks(root) {

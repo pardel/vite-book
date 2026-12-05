@@ -1,0 +1,6 @@
+{
+  "name": "larkspur-platform-display",
+  "private": true,
+  "type": "module",
+  "sideEffects": ["./src/departure-board.ts"]
+}

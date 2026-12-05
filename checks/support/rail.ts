@@ -4,6 +4,7 @@
 // You do not need to read this file to do the course, but you are welcome
 // to: everything here uses Vite's public JavaScript API.
 import { existsSync, readFileSync, rmSync } from 'node:fs'
+import { createRequire } from 'node:module'
 import { dirname, join, resolve } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import {
@@ -327,4 +328,183 @@ export function fakePage(): FakePage {
     },
   }
   return page
+}
+
+export interface Served {
+  /** Request a path from the running server, e.g. get('/planner'). */
+  get(path: string): Promise<Response>
+  /** The built files, as `buildExercise` returns them. */
+  build: BuildResult
+}
+
+/**
+ * Build an exercise to a temporary folder (public/ included), start the
+ * exercise's own `server.mjs` on it, run `fn`, and stop the server.
+ */
+export async function withStationServer<T>(dir: string, fn: (served: Served) => Promise<T>): Promise<T> {
+  const { mkdtempSync } = await import('node:fs')
+  const { tmpdir } = await import('node:os')
+  const { pathToFileURL } = await import('node:url')
+  const dist = mkdtempSync(join(tmpdir(), 'larkspur-dist-'))
+  try {
+    const build = await buildExercise(dir, { write: true, config: { build: { outDir: dist, emptyOutDir: true } } })
+    if (build.error) throw new Error(`The build failed: ${build.error}`)
+    const server = await import(`${pathToFileURL(join(dir, 'server.mjs')).href}?t=${Date.now()}`)
+    const http = server.createStationServer(dist) as import('node:http').Server
+    await new Promise<void>((done) => http.listen(0, '127.0.0.1', done))
+    const { port } = http.address() as import('node:net').AddressInfo
+    try {
+      return await fn({ build, get: (path) => fetch(`http://127.0.0.1:${port}${path}`) })
+    } finally {
+      http.closeAllConnections()
+      await new Promise((done) => http.close(done))
+    }
+  } finally {
+    clean(dist)
+  }
+}
+
+// ------------------------------------------------------------ test runs
+// From Part 3 on, you write the tests. A check then runs your tests the
+// way you would, with `npx vitest run` in the exercise folder, on a copy
+// of the folder. Some checks also break the code in the copy on purpose
+// (a "mutant"), and expect at least one of your tests to fail: a test that
+// cannot fail cannot warn anyone.
+
+export interface TestResult {
+  /** The test file, relative to the exercise folder. */
+  file: string
+  /** The test's full name: describe blocks, then the test. */
+  name: string
+  status: 'passed' | 'failed' | 'skipped' | 'pending' | 'todo' | 'disabled'
+}
+
+export interface TestRun {
+  /** Vitest exited with code 0. */
+  ok: boolean
+  /** The test files that ran, relative to the exercise folder. */
+  files: string[]
+  tests: TestResult[]
+  passed: TestResult[]
+  failed: TestResult[]
+  /** Everything Vitest printed. */
+  output: string
+  /** The files asked for with `read`, as Vitest left them (undefined if missing). */
+  read: Record<string, string | undefined>
+}
+
+export interface TestRunOptions {
+  /** Files to change in the copy before running: new contents, or a function of the old. */
+  change?: Record<string, string | ((code: string) => string)>
+  /** Extra command-line arguments for `vitest run`. */
+  args?: string[]
+  /** Extra environment variables. */
+  env?: Record<string, string>
+  /** Files to read from the copy after the run, such as a coverage summary. */
+  read?: string[]
+  /**
+   * Arguments for one `vitest run` in the copy before `change` is applied,
+   * such as `['--update']` to make screenshots on this machine to compare against.
+   */
+  prepare?: string[]
+}
+
+/** Vitest's command-line script, wherever node_modules is. */
+function vitestBin(): string {
+  const require = createRequire(import.meta.url)
+  return join(dirname(require.resolve('vitest/package.json')), 'vitest.mjs')
+}
+
+/** Run `npx vitest run` in a copy of an exercise folder. */
+export async function runTests(dir: string, options: TestRunOptions = {}): Promise<TestRun> {
+  const { cpSync, mkdirSync, writeFileSync } = await import('node:fs')
+  const { spawn } = await import('node:child_process')
+  const { relative } = await import('node:path')
+  const runs = join(REPO, '.signal', 'runs')
+  mkdirSync(runs, { recursive: true })
+  const copy = join(runs, `${dir.split(/[\\/]/).pop()}-${process.pid}-${Math.random().toString(36).slice(2, 8)}`)
+  cpSync(dir, copy, { recursive: true, filter: (src) => !/[\\/](dist|node_modules|coverage|\.vitest)([\\/]|$)/.test(src.slice(dir.length)) })
+  try {
+    const report = join(copy, '.vitest-report.json')
+    // The check itself runs inside Vitest: leave its settings behind.
+    const env: Record<string, string> = {}
+    for (const [key, value] of Object.entries(process.env)) {
+      if (value !== undefined && !/^(VITEST|TEST$|NODE_OPTIONS$)/.test(key)) env[key] = value
+    }
+    env.FORCE_COLOR = '0'
+    Object.assign(env, options.env)
+    const vitest = (args: string[]) =>
+      new Promise<{ code: number | null; text: string }>((done) => {
+        const child = spawn(process.execPath, [vitestBin(), 'run', ...args], { cwd: copy, env })
+        let text = ''
+        child.stdout.on('data', (d) => (text += d))
+        child.stderr.on('data', (d) => (text += d))
+        child.on('close', (code) => done({ code, text }))
+      })
+    if (options.prepare) await vitest(options.prepare)
+    for (const [file, change] of Object.entries(options.change ?? {})) {
+      const path = join(copy, file)
+      const before = existsSync(path) ? readFileSync(path, 'utf8') : ''
+      writeFileSync(path, typeof change === 'function' ? change(before) : change)
+    }
+    const output = await vitest(['--reporter=default', '--reporter=json', `--outputFile.json=${report}`, ...(options.args ?? [])])
+    const tests: TestResult[] = []
+    const files: string[] = []
+    if (existsSync(report)) {
+      for (const file of JSON.parse(readFileSync(report, 'utf8')).testResults ?? []) {
+        const rel = relative(copy, file.name).split('\\').join('/')
+        files.push(rel)
+        for (const t of file.assertionResults ?? []) {
+          tests.push({ file: rel, name: [...(t.ancestorTitles ?? []), t.title].join(' > '), status: t.status })
+        }
+      }
+    }
+    const read: Record<string, string | undefined> = {}
+    for (const file of options.read ?? []) {
+      const path = join(copy, file)
+      read[file] = existsSync(path) ? readFileSync(path, 'utf8') : undefined
+    }
+    return {
+      ok: output.code === 0,
+      files,
+      tests,
+      passed: tests.filter((t) => t.status === 'passed'),
+      failed: tests.filter((t) => t.status === 'failed'),
+      output: output.text,
+      read,
+    }
+  } finally {
+    clean(copy)
+  }
+}
+
+/**
+ * A change for `runTests`: replace `from` with `to` in a file. Fails the
+ * check if `from` is not there, which means the file has been edited when
+ * the exercise asked you to leave it alone.
+ */
+export function mutate(from: string, to: string): (code: string) => string {
+  return (code) => {
+    signal(code.includes(from), `this check expects the code under test to be unchanged, but it no longer contains: ${from}`)
+    if (code.split(from).length > 2) throw new Error(`mutate: ${JSON.stringify(from)} occurs more than once`)
+    return code.replace(from, to)
+  }
+}
+
+/**
+ * Environment variables for `runTests` that make any real network request
+ * from a test throw at once. A test that should have used a stand-in for
+ * `fetch`, and did not, fails with "a test tried to use the real network".
+ */
+export async function noNetwork(): Promise<Record<string, string>> {
+  const { mkdirSync, writeFileSync } = await import('node:fs')
+  const { pathToFileURL } = await import('node:url')
+  const dir = join(REPO, '.signal')
+  mkdirSync(dir, { recursive: true })
+  const guard = join(dir, 'no-network.mjs')
+  writeFileSync(
+    guard,
+    "globalThis.fetch = async (url) => { throw new Error(`a test tried to use the real network: ${url}`) }\n",
+  )
+  return { NODE_OPTIONS: `--import=${pathToFileURL(guard).href}` }
 }

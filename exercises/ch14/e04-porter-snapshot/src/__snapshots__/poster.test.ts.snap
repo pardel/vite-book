@@ -1,0 +1,11 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`prints the summer poster for Fernhaven 1`] = `
+"Summer departures from Fernhaven
+
+10:15  Larkspur Quay
+13:30  Larkspur Quay
+17:05  Brackenbridge Junction
+ 7:15  Brackenbridge Junction
+ 9:40  Brackenbridge Junction"
+`;

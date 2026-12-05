@@ -257,4 +257,4 @@ The leaked build was live for a week. You have fixed the config and published a 
 
 That is the shunting yard. You can run the dev server and the build and explain the difference, import modules, styles and files, write code that survives a hot update, and keep settings and secrets where they belong. You have also reviewed five of PORTER's patches, and every one of them built.
 
-Part 2, **The mainline**, is about what happens after `vite build`: how Rolldown splits and shakes a bundle, how to read what it produced, and how to make it smaller. It is being laid now.
+Part 2, **The mainline**, is about what happens after `vite build`: how Rolldown splits and shakes a bundle, how to read what it produced, how to make it smaller, and how to put it in front of passengers. It starts with [Making up the train](/part2/ch06-making-up-the-train).

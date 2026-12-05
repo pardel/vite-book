@@ -23,10 +23,14 @@ npm install
 ```
 
 ```bash
+npx playwright install chromium
+```
+
+```bash
 npm run signals
 ```
 
-That shows every exercise and whether it passes: the signal box. Then open the book at [Setup](https://pardel.github.io/vite-book/setup) and follow along.
+The Playwright step downloads the browser that Chapter 15's tests run in. `npm run signals` shows every exercise and whether it passes: the signal box. Then open the book at [Setup](https://pardel.github.io/vite-book/setup) and follow along.
 
 | Command | What it does |
 |---|---|
@@ -58,9 +62,21 @@ The checks do not read your code for the right words. They run real Vite builds 
 
 The course is planned as seven parts and 33 chapters; the [timetable](https://pardel.github.io/vite-book/timetable) lists them all, with what PORTER gets wrong in each.
 
-**Part 1, The shunting yard** (Vite's dev server) is complete: five chapters and 18 exercises, covering the dev server and the build, modules and pre-bundling, CSS and assets, hot module replacement, and modes and environment variables. The two appendices, the reviewer's logbook and PORTER's phrasebook, grow with each part.
+**Part 1, The shunting yard** (Vite's dev server) is complete: five chapters and 18 exercises, covering the dev server and the build, modules and pre-bundling, CSS and assets, hot module replacement, and modes and environment variables.
 
-Parts 2 to 7 (production builds, Vitest, plugins, Vite+, SSR and VitePress, and a capstone) are still being written.
+**Part 2, The mainline** (production builds) is complete: five chapters and 19 exercises, covering what `vite build` does and which tool does each step, source maps, build targets and the manifest, code splitting and chunk groups, tree-shaking and `sideEffects`, deployment and caching, and a first audit of a whole site.
+
+**Part 3, The signal box** (testing with Vitest) is complete: six chapters and 20 exercises, covering tests and their config, async code and fake timers, mocks and spies, DOM tests with Testing Library, snapshots, browser mode with Playwright and screenshot comparison, coverage, projects and setup files. In Part 3 you write the tests, and the checks change the code under test to find out whether your tests notice.
+
+**Part 4, The engine shed** (plugins) is complete: four chapters and 14 exercises, covering the plugin hooks that resolve, load and transform modules, virtual modules, dev-server middleware, `transformIndexHtml` and `hotUpdate`, hook filters, `enforce` and caching, and a second audit, of a set of plugins and the site that uses them.
+
+**Part 5, The control room** (Vite+) is complete: five chapters and 14 exercises, covering the `vp` command and one `vite.config.ts` for every tool, `vp migrate`, `vp check` with Oxlint, Oxfmt and type checking, cached tasks with `vp run` and their environment variables, a pnpm monorepo with dependency-ordered builds, and libraries with `vp pack`, type declarations, the `exports` map and publint. Vite+ is installed with the course, and every Part 5 check runs `vp` on a copy of your folder.
+
+**Part 6, Other gauges** (beyond the browser) is complete: four chapters and 12 exercises, covering server-side rendering in the dev server and the build, hydration and externals, the Environment API with environment-aware plugins and an edge build, VitePress with Vue components and data loaders, and the Vue and React plugins and the meta-frameworks built on Vite.
+
+**Part 7, Opening day** (the line in service) is complete: four chapters and 15 exercises, covering debug logs, CPU profiles, dev server warm-up and bundle analysis, upgrading across major versions of Vite and Vitest and the options that change silently, a third audit, of the whole monorepo, tools first, and a capstone on another railway's project, ending in a written verdict.
+
+The course is complete: seven parts, 33 chapters and 112 exercises. The two appendices, the reviewer's logbook and PORTER's phrasebook, collect every chapter's lessons in one place.
 
 ## Versions
 

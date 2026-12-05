@@ -359,7 +359,67 @@
       "title": "Making up the train",
       "page": "part2/ch06-making-up-the-train",
       "learn": "vite build and preview, the anatomy of dist/, hashed names, targets, minification, Rolldown and Oxc",
-      "porter": "A minifier option for a minifier Vite no longer uses"
+      "porter": "terserOptions for a minifier Vite no longer runs: the console logging stays",
+      "exercises": [
+        {
+          "id": "6.1",
+          "title": "The fault log",
+          "dir": "exercises/ch06/e01-fault-log",
+          "edit": [
+            "vite.config.ts"
+          ],
+          "check": "checks/ch06/e01-fault-log.test.ts",
+          "hints": [
+            "A source map connects each position in the minified bundle to a position in your source. build.sourcemap turns them on.",
+            "sourcemap: true writes the maps and adds a //# sourceMappingURL comment to each file, so browsers fetch them. One of the other values writes the maps without the comment.",
+            "build: { sourcemap: 'hidden' }"
+          ]
+        },
+        {
+          "id": "6.2",
+          "title": "Fernhaven screens",
+          "dir": "exercises/ch06/e02-fernhaven-screens",
+          "edit": [
+            "vite.config.ts",
+            "src/board.ts"
+          ],
+          "check": "checks/ch06/e02-fernhaven-screens.test.ts",
+          "hints": [
+            "build.target says which browsers the bundle must run in. The default is browsers from the start of 2026: Chrome 111 and later.",
+            "With target: 'chrome87', Vite rewrites syntax Chrome 87 cannot parse. It does not add methods that Chrome 87 lacks, and arrays had no .at() until Chrome 92.",
+            "build: { target: 'chrome87' } in the config, and rows[rows.length - 1] in place of rows.at(-1)."
+          ]
+        },
+        {
+          "id": "6.3",
+          "title": "The ticket office",
+          "dir": "exercises/ch06/e03-ticket-office",
+          "edit": [
+            "vite.config.ts"
+          ],
+          "check": "checks/ch06/e03-ticket-office.test.ts",
+          "hints": [
+            "Without an index.html, the build needs to be told where to start. The input option takes a path, relative to the project root.",
+            "The ticket office's server cannot guess hashed names like index-C5rpYApR.js. build.manifest writes a JSON file that maps each entry to the files it became.",
+            "input: 'src/main.ts' at the top level of the config, and build: { manifest: true }."
+          ]
+        },
+        {
+          "id": "6.4",
+          "title": "PORTER's patch: the quiet console",
+          "dir": "exercises/ch06/e04-porter-quiet-console",
+          "edit": [
+            "vite.config.ts",
+            "src/main.ts"
+          ],
+          "check": "checks/ch06/e04-porter-quiet-console.test.ts",
+          "hints": [
+            "Build it and search dist/assets for console.log. Then look up which minifier Vite 8 uses by default.",
+            "terserOptions are only read when build.minify is 'terser'. The default minifier is Oxc, run by Rolldown, and nothing tells you the options were ignored.",
+            "Either delete the logging from main.ts (best: the code should not log passengers at all), or move the setting to build.rolldownOptions.output.minify.compress.dropConsole. Then delete terserOptions."
+          ]
+        }
+      ]
     },
     {
       "n": 7,
@@ -367,7 +427,52 @@
       "title": "Junctions",
       "page": "part2/ch07-junctions",
       "learn": "Dynamic import, lazy routes, preloading, chunk groups with codeSplitting",
-      "porter": "One static import that quietly undoes a lazy route"
+      "porter": "One static import that quietly undoes a lazy route",
+      "exercises": [
+        {
+          "id": "7.1",
+          "title": "The planner, on request",
+          "dir": "exercises/ch07/e01-planner-on-request",
+          "edit": [
+            "src/main.ts"
+          ],
+          "check": "checks/ch07/e01-planner-on-request.test.ts",
+          "hints": [
+            "Build it and look at the size of the one JavaScript file. Most of it is date-fns, which only the planner uses.",
+            "A static import at the top of main.ts puts the planner in the entry chunk. import('./planner'), called when the button is clicked, makes it a chunk of its own, loaded then.",
+            "button.addEventListener('click', async () => { const { openPlanner } = await import('./planner'); openPlanner(section) }), and remove the import at the top."
+          ]
+        },
+        {
+          "id": "7.2",
+          "title": "The vendor coach",
+          "dir": "exercises/ch07/e02-vendor-coach",
+          "edit": [
+            "vite.config.ts"
+          ],
+          "check": "checks/ch07/e02-vendor-coach.test.ts",
+          "hints": [
+            "The timetable changes every week, and date-fns a few times a year. In one chunk, every timetable edit gives the whole chunk a new name, and every visitor downloads date-fns again.",
+            "Rolldown's codeSplitting option takes groups: each has a name and a test that picks modules by their path. Modules installed from npm have node_modules in their path.",
+            "build: { rolldownOptions: { output: { codeSplitting: { groups: [{ name: 'vendor', test: /node_modules/ }] } } } }"
+          ]
+        },
+        {
+          "id": "7.3",
+          "title": "PORTER's patch: the travel tips",
+          "dir": "exercises/ch07/e03-porter-tips",
+          "edit": [
+            "src/tip.ts",
+            "src/planner.ts"
+          ],
+          "check": "checks/ch07/e03-porter-tips.test.ts",
+          "hints": [
+            "Build it and read the whole output. There is one line in the middle that is not a file size.",
+            "The tips are imported statically from planner.ts, and a module can only be in one chunk. So the planner, and date-fns with it, come back into the entry chunk.",
+            "Move PLANNER_TIPS into a module of its own (src/tips.ts), import it from there in tip.ts, and have planner.ts import or re-export it from there too."
+          ]
+        }
+      ]
     },
     {
       "n": 8,
@@ -375,7 +480,51 @@
       "title": "Empty wagons",
       "page": "part2/ch08-empty-wagons",
       "learn": "Tree-shaking, side effects, barrel files and pure annotations",
-      "porter": "sideEffects: false, and the stylesheet that disappeared with it"
+      "porter": "sideEffects: false, and the departure board that was never defined",
+      "exercises": [
+        {
+          "id": "8.1",
+          "title": "Pure arithmetic",
+          "dir": "exercises/ch08/e01-pure-arithmetic",
+          "edit": [
+            "src/fares.ts"
+          ],
+          "check": "checks/ch08/e01-pure-arithmetic.test.ts",
+          "hints": [
+            "The page uses formatFare and nothing else. Build it with --minify false and find out what else came along.",
+            "FARE_TABLE is unused, but the call that creates it runs when the module loads. The bundler cannot tell whether buildFareTable() changes anything outside itself, so it keeps the call.",
+            "Annotate the call: export const FARE_TABLE = /* @__PURE__ */ buildFareTable()"
+          ]
+        },
+        {
+          "id": "8.2",
+          "title": "The station kit",
+          "dir": "exercises/ch08/e02-station-kit",
+          "edit": [
+            "src/station-kit/package.json"
+          ],
+          "check": "checks/ch08/e02-station-kit.test.ts",
+          "hints": [
+            "The page imports one function from the kit's index.ts, which re-exports every module in the kit. Which of those modules does the build keep, and why?",
+            "icons.ts calls registerIcon() at the top level, and signs.ts calls makeStyle(). The bundler keeps modules whose top-level code might do something. A package can promise that its modules do not.",
+            "Add \"sideEffects\": false to src/station-kit/package.json."
+          ]
+        },
+        {
+          "id": "8.3",
+          "title": "PORTER's patch: side effects",
+          "dir": "exercises/ch08/e03-porter-side-effects",
+          "edit": [
+            "package.json"
+          ],
+          "check": "checks/ch08/e03-porter-side-effects.test.ts",
+          "hints": [
+            "Build it and search the bundle for customElements. Then look at what main.ts imports from departure-board.ts.",
+            "import './departure-board' imports nothing by name: it is there only for what the module does when it runs. \"sideEffects\": false tells the bundler that no module here does anything when it runs.",
+            "List the modules that do have side effects: \"sideEffects\": [\"./src/departure-board.ts\"], or remove the field."
+          ]
+        }
+      ]
     },
     {
       "n": 9,
@@ -383,7 +532,52 @@
       "title": "Departures",
       "page": "part2/ch09-departures",
       "learn": "Static hosting, base paths, SPA fallbacks, caching hashed files, GitHub Pages",
-      "porter": "A year-long cache on index.html"
+      "porter": "A year-long cache on index.html",
+      "exercises": [
+        {
+          "id": "9.1",
+          "title": "Deep links",
+          "dir": "exercises/ch09/e01-deep-links",
+          "edit": [
+            "server.mjs"
+          ],
+          "check": "checks/ch09/e01-deep-links.test.ts",
+          "hints": [
+            "Run npx vite build, then node server.mjs, in the exercise folder. Click through to the planner, then press reload.",
+            "/planner is not a file in dist/: it is a page of the app, which the app's router draws. The server has to answer with index.html and let the router do the rest. But a missing script should still be a 404.",
+            "In the catch block: if (extname(path) === '') { serve dist/index.html with status 200 and Cache-Control from cacheControlFor('/index.html') }, otherwise the 404 as before."
+          ]
+        },
+        {
+          "id": "9.2",
+          "title": "GitHub Pages",
+          "dir": "exercises/ch09/e02-github-pages",
+          "edit": [
+            "vite.config.ts",
+            ".github/workflows/pages.yml"
+          ],
+          "check": "checks/ch09/e02-github-pages.test.ts",
+          "hints": [
+            "The site is published under /larkspur-line/, not at the root of the domain. Chapter 3 covered which option that needs.",
+            "GitHub Pages has no setting for app routes, but it serves 404.html for any path it has no file for. The upload step needs to know which folder to publish.",
+            "base: '/larkspur-line/' in the config; in the workflow, a step `- run: cp dist/index.html dist/404.html` after the build, and `path: dist` for upload-pages-artifact."
+          ]
+        },
+        {
+          "id": "9.3",
+          "title": "PORTER's patch: the cache",
+          "dir": "exercises/ch09/e03-porter-cache",
+          "edit": [
+            "server.mjs"
+          ],
+          "check": "checks/ch09/e03-porter-cache.test.ts",
+          "hints": [
+            "Which files in dist/ have a hash in their name? List them.",
+            "index.html is never fingerprinted: it is the one file that has to change for visitors to find the new hashed files. Files copied from public/ keep their names too.",
+            "Return 'public, max-age=31536000, immutable' only for paths under /assets/, and 'no-cache' for everything else."
+          ]
+        }
+      ]
     },
     {
       "n": 10,
@@ -391,7 +585,118 @@
       "title": "Audit 1: the station website",
       "page": "part2/ch10-audit-station-website",
       "audit": true,
-      "learn": "A whole site to review by method, with six flaws from Parts 1 and 2"
+      "learn": "A whole site to review by method, with six flaws from Parts 1 and 2",
+      "exercises": [
+        {
+          "id": "10.1",
+          "title": "Notices",
+          "dir": "exercises/ch10/station-website",
+          "edit": [
+            "src/notices.ts"
+          ],
+          "check": "checks/ch10/e01-notices.test.ts",
+          "solution": [
+            "src/notices.ts"
+          ],
+          "hints": [
+            "The notices page says \"No notices.\" Which notices does the build find, and when does it look for them?",
+            "import.meta.glob is expanded by Vite before any code runs, so a pattern with ${…} in it cannot be read. Vite does not complain: the pattern matches nothing.",
+            "Glob every edition with a literal pattern, './notices/*/*.md', then keep the entries whose path starts with `./notices/${edition}/`."
+          ]
+        },
+        {
+          "id": "10.2",
+          "title": "Route map",
+          "dir": "exercises/ch10/station-website",
+          "edit": [
+            "src/home.ts"
+          ],
+          "check": "checks/ch10/e02-route-map.test.ts",
+          "solution": [
+            "src/home.ts"
+          ],
+          "hints": [
+            "Build the site and look in dist/: is there a route map in it?",
+            "A path in a string is only text to Vite. It is not followed, so the file is not copied, and /src/ does not exist in production.",
+            "Import the file, `import routeMap from './assets/route-map.svg'`, and use ${routeMap} as the image's src."
+          ]
+        },
+        {
+          "id": "10.3",
+          "title": "Tickets",
+          "dir": "exercises/ch10/station-website",
+          "edit": [
+            ".env",
+            "src/tickets.ts",
+            "src/vite-env.d.ts"
+          ],
+          "check": "checks/ch10/e03-tickets.test.ts",
+          "solution": [
+            ".env",
+            "src/tickets.ts",
+            "src/vite-env.d.ts"
+          ],
+          "hints": [
+            "Read .env as a visitor would: which of these values end up in the JavaScript they download?",
+            "Everything named VITE_ is written into the bundle. The comment on the key says it is private; the comment on the fares endpoint says it is public.",
+            "Remove the Authorization header from tickets.ts, the key from .env, and VITE_TICKETS_KEY from vite-env.d.ts. Then tell Tomasz: a key that has been published must be replaced."
+          ]
+        },
+        {
+          "id": "10.4",
+          "title": "Front page",
+          "dir": "exercises/ch10/station-website",
+          "edit": [
+            "src/home.ts",
+            "src/planner.ts"
+          ],
+          "check": "checks/ch10/e04-front-page.test.ts",
+          "solution": [
+            "src/running-times.ts",
+            "src/planner.ts",
+            "src/home.ts"
+          ],
+          "hints": [
+            "Build the site and read the lines between the file sizes.",
+            "INEFFECTIVE_DYNAMIC_IMPORT: home.ts imports planner.ts statically, to get journeyTime, so the planner and date-fns are on every page.",
+            "Move runningTimes and journeyTime into a module of their own, such as src/running-times.ts, and import them from there in both home.ts and planner.ts."
+          ]
+        },
+        {
+          "id": "10.5",
+          "title": "Departure board",
+          "dir": "exercises/ch10/station-website",
+          "edit": [
+            "package.json"
+          ],
+          "check": "checks/ch10/e05-departure-board.test.ts",
+          "solution": [
+            "package.json"
+          ],
+          "hints": [
+            "main.ts imports departure-board.ts without any names. What is that import for?",
+            "The module is there only for its side effect, customElements.define. Something in the project promises the bundler that no module has side effects that matter.",
+            "Remove \"sideEffects\": false from package.json, or replace it with [\"./src/departure-board.ts\"]."
+          ]
+        },
+        {
+          "id": "10.6",
+          "title": "Station server",
+          "dir": "exercises/ch10/station-website",
+          "edit": [
+            "server.mjs"
+          ],
+          "check": "checks/ch10/e06-station-server.test.ts",
+          "solution": [
+            "server.mjs"
+          ],
+          "hints": [
+            "Which addresses does a visitor ask for by name, and which names change when the site does?",
+            "The rule keeps /planner, /notices and /timetable.pdf for a year: none of them has a hash in its name, and /planner is index.html under another address.",
+            "Cache by kind of file: 'public, max-age=31536000, immutable' for paths under /assets/, and 'no-cache' for everything else."
+          ]
+        }
+      ]
     },
     {
       "n": 11,
@@ -399,7 +704,68 @@
       "title": "Signals",
       "page": "part3/ch11-signals",
       "learn": "Vitest basics, sharing Vite's config, watch mode, filtering, reading failures",
-      "porter": "A test file written for Jest, which passes for the wrong reason"
+      "porter": "A test file written for Jest, which passes for the wrong reason",
+      "exercises": [
+        {
+          "id": "11.1",
+          "title": "First signal",
+          "dir": "exercises/ch11/e01-first-signal",
+          "edit": [
+            "src/fares.test.ts",
+            "src/fares.ts"
+          ],
+          "check": "checks/ch11/e01-first-signal.test.ts",
+          "hints": [
+            "Turn each test.todo into a test. Read the comment above singleFare: each bullet point is a rule, and each rule needs a test that would fail if the rule were broken.",
+            "Pick inputs where breaking the rule would change the answer. A child fare that is already a multiple of 10p after halving cannot show that rounding is missing; a short child journey is the only way to reach the £1.50 minimum.",
+            "For example: singleFare('BBJ', 'LKQ') is 444; singleFare('LKQ', 'BBJ', { child: true }) is 220; singleFare('LKQ', 'SMH', { child: true }) is 150; and expect(() => singleFare('LKQ', 'XYZ')).toThrow(RangeError)."
+          ]
+        },
+        {
+          "id": "11.2",
+          "title": "One config",
+          "dir": "exercises/ch11/e02-one-config",
+          "edit": [
+            "vitest.config.ts",
+            "vite.config.ts"
+          ],
+          "check": "checks/ch11/e02-one-config.test.ts",
+          "hints": [
+            "Run npx vitest run in the exercise folder and read the first error. Where is '@line' defined?",
+            "When a project has a vitest.config.ts, Vitest reads that file and not vite.config.ts. The alias and the define are in the file Vitest is not reading.",
+            "Either delete vitest.config.ts and move its test block into vite.config.ts (with /// <reference types=\"vitest/config\" /> at the top), or keep it and export mergeConfig(viteConfig, defineConfig({ test: { … } })), importing viteConfig from './vite.config.ts'."
+          ]
+        },
+        {
+          "id": "11.3",
+          "title": "Reading the signal",
+          "dir": "exercises/ch11/e03-reading-the-signal",
+          "edit": [
+            "src/departures.ts"
+          ],
+          "check": "checks/ch11/e03-reading-the-signal.test.ts",
+          "hints": [
+            "Four tests fail. Read the first failure only: what did the test expect, what did it receive, and for which input?",
+            "nextDeparture compares the times as strings. As text, '10:15' >= '9:30' is false, because '1' comes before '9'.",
+            "Compare minutes instead: times.find((time) => toMinutes(time) >= toMinutes(now)). toMinutes is already in the file."
+          ]
+        },
+        {
+          "id": "11.4",
+          "title": "PORTER's patch: the Jest tests",
+          "dir": "exercises/ch11/e04-porter-jest-tests",
+          "edit": [
+            "src/__tests__/refunds.ts",
+            "src/refunds.ts"
+          ],
+          "check": "checks/ch11/e04-porter-jest-tests.test.ts",
+          "hints": [
+            "npx vitest run says how many test files it ran. Count the test files in src/.",
+            "Vitest only runs files whose names end in .test.ts or .spec.ts (and the same for .js and the rest). Jest also ran every file in a __tests__ folder. Once the refund tests run, read what they find.",
+            "Rename src/__tests__/refunds.ts to src/__tests__/refunds.test.ts. The tests then fail: ADMIN_FEE is 1, but amounts are in pence, so it should be 100."
+          ]
+        }
+      ]
     },
     {
       "n": 12,
@@ -407,7 +773,54 @@
       "title": "Waiting for trains",
       "page": "part3/ch12-waiting-for-trains",
       "learn": "Async tests, fake timers, errors and expect.assertions",
-      "porter": "An assertion nobody awaits, which can never fail"
+      "porter": "An assertion nobody awaits, which passes before it has run",
+      "exercises": [
+        {
+          "id": "12.1",
+          "title": "Late running",
+          "dir": "exercises/ch12/e01-late-running",
+          "edit": [
+            "src/live.test.ts",
+            "src/live.ts"
+          ],
+          "check": "checks/ch12/e01-late-running.test.ts",
+          "hints": [
+            "minutesLate returns a promise. Make each test async, and await what you are checking.",
+            "For the rejections, the check breaks live.ts so that an unknown service resolves to 0. A test with try/catch, and the expect inside the catch, still passes then. Use .rejects instead.",
+            "await expect(minutesLate('09:99 XYZ')).rejects.toThrow(RangeError) and await expect(minutesLate('11:45 LKQ')).rejects.toThrow(CancelledError). The 08:45 is expected at 08:43, so it is 0 minutes late."
+          ]
+        },
+        {
+          "id": "12.2",
+          "title": "The countdown",
+          "dir": "exercises/ch12/e02-countdown",
+          "edit": [
+            "src/countdown.test.ts",
+            "src/countdown.ts"
+          ],
+          "check": "checks/ch12/e02-countdown.test.ts",
+          "hints": [
+            "The tests already use fake timers. vi.advanceTimersByTime(ms) moves the fake clock on, running every timer that falls due, and Date.now() moves with it.",
+            "Collect what is shown in an array, advance the clock, and look at the array: its length tells you how many updates there were, and shown.at(-1) is the latest.",
+            "Every 15 s: after 14_999 ms there is still one entry, after 15_000 there are two. Due: advance 105_000 ms (to 10:14:15). Departed: advance ten minutes and count the \"Departed\" entries. Stop: call the returned function, advance, and check nothing more was shown."
+          ]
+        },
+        {
+          "id": "12.3",
+          "title": "PORTER's patch: the cancelled train",
+          "dir": "exercises/ch12/e03-porter-unawaited",
+          "edit": [
+            "src/board.test.ts",
+            "src/board.ts"
+          ],
+          "check": "checks/ch12/e03-porter-unawaited.test.ts",
+          "hints": [
+            "The second test returns before its assertion runs. Make it wait for boardRows, and see what it finds.",
+            "Make the test async and await boardRows. It then fails: board.ts catches every error, CancelledError included, and shows 'On time'.",
+            "In board.ts, import CancelledError from './live'. In the catch, return { service, status: 'Cancelled' } when error instanceof CancelledError, and throw error otherwise."
+          ]
+        }
+      ]
     },
     {
       "n": 13,
@@ -415,7 +828,54 @@
       "title": "Dummy loads",
       "page": "part3/ch13-dummy-loads",
       "learn": "vi.fn, spies, vi.mock and hoisting, mocking fetch, restoring",
-      "porter": "A mock that leaks into the next test"
+      "porter": "A mock that leaks into the next test",
+      "exercises": [
+        {
+          "id": "13.1",
+          "title": "The announcer",
+          "dir": "exercises/ch13/e01-announcer",
+          "edit": [
+            "src/announcer.test.ts",
+            "src/announcer.ts"
+          ],
+          "check": "checks/ch13/e01-announcer.test.ts",
+          "hints": [
+            "Give announce a vi.fn() as its say function, then ask the stand-in what happened to it.",
+            "expect(say).not.toHaveBeenCalled() for a train on time; toHaveBeenCalledWith(text) for the exact words; toHaveBeenCalledTimes(1) for \"once\".",
+            "Use a '1 min late' row for the singular, and a 'Cancelled' row checked with both toHaveBeenCalledTimes(1) and toHaveBeenCalledWith('We are sorry to announce that the 11:45 to Brackenbridge Junction has been cancelled.')."
+          ]
+        },
+        {
+          "id": "13.2",
+          "title": "The board, without the feed",
+          "dir": "exercises/ch13/e02-board-without-feed",
+          "edit": [
+            "src/board.test.ts",
+            "src/board.ts"
+          ],
+          "check": "checks/ch13/e02-board-without-feed.test.ts",
+          "hints": [
+            "The file already replaces minutesLate with a stand-in. In each test, tell it what to answer before calling boardRows.",
+            "vi.mocked(minutesLate).mockResolvedValueOnce(0) for a train on time; mockRejectedValueOnce(new CancelledError(…)) for a cancelled one; mockRejectedValueOnce(new RangeError(…)) for any other failure, checked with await expect(…).rejects.toThrow(RangeError).",
+            "For 'once for each service': queue two answers, call boardRows with two services, then expect(minutesLate).toHaveBeenCalledTimes(2) and check vi.mocked(minutesLate).mock.calls."
+          ]
+        },
+        {
+          "id": "13.3",
+          "title": "PORTER's patch: the leaking stand-in",
+          "dir": "exercises/ch13/e03-porter-leak",
+          "edit": [
+            "src/tickets.test.ts",
+            "vite.config.ts"
+          ],
+          "check": "checks/ch13/e03-porter-leak.test.ts",
+          "hints": [
+            "Run one test on its own: npx vitest run -t \"right station\". Why does it pass in the full run?",
+            "The first test replaces fetch and never puts it back. The other two tests use that stand-in without creating one: they only pass because the first test ran first.",
+            "Give each test its own vi.spyOn(globalThis, 'fetch') with the answer it needs, and set test: { restoreMocks: true } in vite.config.ts so that every spy is put back after its test."
+          ]
+        }
+      ]
     },
     {
       "n": 14,
@@ -423,7 +883,83 @@
       "title": "Inspection photographs",
       "page": "part3/ch14-inspection-photographs",
       "learn": "DOM environments, Testing Library, snapshots and inline snapshots",
-      "porter": "A snapshot updated to match the bug"
+      "porter": "A snapshot updated to match the bug",
+      "exercises": [
+        {
+          "id": "14.1",
+          "title": "The board on screen",
+          "dir": "exercises/ch14/e01-board-on-screen",
+          "edit": [
+            "src/board-view.test.ts",
+            "vite.config.ts"
+          ],
+          "check": "checks/ch14/e01-board-on-screen.test.ts",
+          "solution": [
+            "vite.config.ts",
+            "src/board-view.test.ts"
+          ],
+          "hints": [
+            "The first run fails with \"document is not defined\": Node has no DOM. Create vite.config.ts with test: { environment: 'jsdom' }.",
+            "Draw the board into document.body, then find things the way a reader would: screen.getByRole('table', { name: 'Departures from Fernhaven' }), screen.getAllByRole('columnheader'), screen.getByText('No more departures today').",
+            "For the destination test, draw a departure whose status contains HTML, such as '<b>Delayed</b>', and check that screen.getByText('<b>Delayed</b>') finds it as text."
+          ]
+        },
+        {
+          "id": "14.2",
+          "title": "The fare finder",
+          "dir": "exercises/ch14/e02-fare-finder",
+          "edit": [
+            "src/fare-finder.test.ts"
+          ],
+          "check": "checks/ch14/e02-fare-finder.test.ts",
+          "solution": [
+            "src/fare-finder.test.ts"
+          ],
+          "hints": [
+            "Copy the first test's steps into a helper, findFare(from, to, child), that returns screen.getByRole('status').textContent.",
+            "Tick the box with await user.click(screen.getByLabelText('Child ticket')). Larkspur Quay to Brackenbridge Junction is £2.20 for a child.",
+            "For 'replaces the last answer', search twice in one test and check the status shows only the second fare: Larkspur Quay to Saltmarsh Halt is £1.92."
+          ]
+        },
+        {
+          "id": "14.3",
+          "title": "The printed timetable",
+          "dir": "exercises/ch14/e03-printed-timetable",
+          "edit": [
+            "src/timetable.test.ts"
+          ],
+          "check": "checks/ch14/e03-printed-timetable.test.ts",
+          "solution": [
+            "src/timetable.test.ts"
+          ],
+          "hints": [
+            "Run npx vitest run once. Vitest writes the snapshot into the brackets of toMatchInlineSnapshot(). Read it against the rules in timetable.ts.",
+            "Replace the test.todo with a test that prints a station with no departures, using an empty toMatchInlineSnapshot(), and run the tests again.",
+            "The check runs with CI=true, where Vitest compares snapshots and never writes them. Run CI=true npx vitest run yourself to see what it sees."
+          ]
+        },
+        {
+          "id": "14.4",
+          "title": "PORTER's patch: the summer poster",
+          "dir": "exercises/ch14/e04-porter-snapshot",
+          "edit": [
+            "src/poster.ts",
+            "src/poster.test.ts",
+            "src/__snapshots__/poster.test.ts.snap"
+          ],
+          "check": "checks/ch14/e04-porter-snapshot.test.ts",
+          "solution": [
+            "src/poster.ts",
+            "src/poster.test.ts",
+            "src/__snapshots__/poster.test.ts.snap"
+          ],
+          "hints": [
+            "Read the .snap file as a passenger would. When does the first train leave Fernhaven?",
+            "byTime compares the times as text, so '10:15' comes before '7:15'. Compare minutes after midnight instead: hours * 60 + minutes.",
+            "After the fix, the snapshot test fails, as it should: run npx vitest run -u, read the new .snap file, and add a test that checks the order by itself."
+          ]
+        }
+      ]
     },
     {
       "n": 15,
@@ -431,7 +967,66 @@
       "title": "Real track",
       "page": "part3/ch15-real-track",
       "learn": "Browser mode with Playwright, locators, visual regression",
-      "porter": "A browser test that waits a fixed second and passes on fast machines"
+      "porter": "A browser test that waits a fixed second and passes on fast machines",
+      "exercises": [
+        {
+          "id": "15.1",
+          "title": "The board on real track",
+          "dir": "exercises/ch15/e01-real-board",
+          "edit": [
+            "vite.config.ts",
+            "src/board-view.test.ts"
+          ],
+          "check": "checks/ch15/e01-real-board.test.ts",
+          "solution": [
+            "vite.config.ts",
+            "src/board-view.test.ts"
+          ],
+          "hints": [
+            "The first run says vitest/browser can be imported only inside Browser Mode. Give vite.config.ts a test.browser section: enabled: true, provider: playwright() from '@vitest/browser-playwright', headless: true, instances: [{ browser: 'chromium' }].",
+            "await page.viewport(375, 667) turns the page into a phone. Then await expect.element(locator).not.toBeVisible() for the Platform heading, and toBeVisible() for the others.",
+            "A hidden column has no place in the accessibility tree, so getByRole will not find it unless you ask: page.getByRole('columnheader', { name: 'Platform', includeHidden: true })."
+          ]
+        },
+        {
+          "id": "15.2",
+          "title": "The platform sign",
+          "dir": "exercises/ch15/e02-platform-sign",
+          "edit": [
+            "src/sign.test.ts"
+          ],
+          "check": "checks/ch15/e02-platform-sign.test.ts",
+          "solution": [
+            "src/sign.test.ts",
+            "src/__screenshots__/sign.test.ts/next-train-chromium-linux.png",
+            "src/__screenshots__/sign.test.ts/cancelled-chromium-linux.png"
+          ],
+          "hints": [
+            "Where the test says \"Photograph it here\", add await expect(sign).toMatchScreenshot('next-train').",
+            "The first run fails: there is no reference yet, so Vitest saves one. Open the picture in src/__screenshots__ and look at it, then run the tests again.",
+            "For the cancelled train, draw the sign with cancelled: true, await document.fonts.ready, and photograph page.getByRole('region', { name: 'Platform 1' }) under its own name."
+          ]
+        },
+        {
+          "id": "15.3",
+          "title": "PORTER's patch: the board that never stops loading",
+          "dir": "exercises/ch15/e03-porter-fixed-wait",
+          "edit": [
+            "src/board.test.ts",
+            "src/board.css"
+          ],
+          "check": "checks/ch15/e03-porter-fixed-wait.test.ts",
+          "solution": [
+            "src/board.test.ts",
+            "src/board.css"
+          ],
+          "hints": [
+            "Set FEED_DELAY_MS to 1200 in feed.ts and run the tests. Then put it back.",
+            "Replace the fixed wait with something that waits for the thing itself: await expect.element(page.getByRole('row').nth(2)).toBeVisible() retries until the third row appears.",
+            "Add a test that the loading message disappears: expect.element(page.getByText('Loading departures…')).not.toBeVisible(). It fails, because display: block in board.css overrides the hidden attribute. Remove that line."
+          ]
+        }
+      ]
     },
     {
       "n": 16,
@@ -439,7 +1034,68 @@
       "title": "Track survey",
       "page": "part3/ch16-track-survey",
       "learn": "Coverage, thresholds, projects, CI reporters and sharding",
-      "porter": "Full coverage, achieved by excluding the hard file"
+      "porter": "Full coverage, achieved by excluding the hard file",
+      "exercises": [
+        {
+          "id": "16.1",
+          "title": "Surveying the fares office",
+          "dir": "exercises/ch16/e01-fares-survey",
+          "edit": [
+            "vite.config.ts",
+            "src/quote.test.ts"
+          ],
+          "check": "checks/ch16/e01-fares-survey.test.ts",
+          "solution": [
+            "vite.config.ts",
+            "src/quote.test.ts"
+          ],
+          "hints": [
+            "Run npx vitest run --coverage. The Uncovered Line #s column lists the lines no test reaches.",
+            "In vite.config.ts, set test.coverage.include to ['src/**/*.ts'], exclude the test files, and set thresholds: { lines: 100, branches: 100 }.",
+            "Every if needs a test that takes it. Coverage only says a line ran: the check also changes quote.ts five ways, so each test needs an exact expected value. 3 miles in the peak is 174; as a return, 313.2 rounds up to 320."
+          ]
+        },
+        {
+          "id": "16.2",
+          "title": "Two kinds of track",
+          "dir": "exercises/ch16/e02-two-kinds-of-track",
+          "edit": [
+            "vite.config.ts",
+            "src/test/no-network.ts"
+          ],
+          "check": "checks/ch16/e02-two-kinds-of-track.test.ts",
+          "solution": [
+            "vite.config.ts",
+            "src/test/no-network.ts"
+          ],
+          "hints": [
+            "test.projects takes a list of projects. Each one is { extends: true, test: { name, include, … } }, and extends: true gives it the settings from the rest of the file.",
+            "The unit project: include ['src/**/*.test.ts'], exclude ['src/**/*.browser.test.ts'], setupFiles ['./src/test/no-network.ts']. The browser project: include ['src/**/*.browser.test.ts'] and the browser section from Chapter 15.",
+            "In no-network.ts: globalThis.fetch = async (input) => { throw new Error(`a unit test tried to use the real network: ${String(input)}`) }"
+          ]
+        },
+        {
+          "id": "16.3",
+          "title": "PORTER's patch: the survey that left out Delay Repay",
+          "dir": "exercises/ch16/e03-porter-survey",
+          "edit": [
+            "vite.config.ts",
+            "src/delay-repay.ts",
+            "src/delay-repay.test.ts"
+          ],
+          "check": "checks/ch16/e03-porter-survey.test.ts",
+          "solution": [
+            "vite.config.ts",
+            "src/delay-repay.ts",
+            "src/delay-repay.test.ts"
+          ],
+          "hints": [
+            "Run npx vitest run --coverage and read the last lines. How many files were surveyed?",
+            "Take delay-repay.ts out of coverage.exclude, and write a test for each band in its comment, at both ends of the band: 14, 15, 29, 30, 59 and 60 minutes.",
+            "The test for exactly 60 minutes fails: the code says minutes > 60. Make it >= 60."
+          ]
+        }
+      ]
     },
     {
       "n": 17,
@@ -447,7 +1103,60 @@
       "title": "Inside the engine",
       "page": "part4/ch17-inside-the-engine",
       "learn": "Plugin anatomy: resolveId, load, transform, virtual modules, a CSV timetable plugin",
-      "porter": "A transform that also rewrites every file in node_modules"
+      "porter": "A transform that also rewrites every file in node_modules",
+      "exercises": [
+        {
+          "id": "17.1",
+          "title": "Reading timetables",
+          "dir": "exercises/ch17/e01-reading-timetables",
+          "edit": [
+            "plugins/csv-timetable.ts"
+          ],
+          "check": "checks/ch17/e01-reading-timetables.test.ts",
+          "solution": [
+            "plugins/csv-timetable.ts"
+          ],
+          "hints": [
+            "Without a plugin, Vite hands the CSV text to the bundler as if it were JavaScript. Your transform has to return JavaScript instead.",
+            "Use the object form: transform: { filter: { id: /\\.csv$/ }, handler(code) { … } }. Split the code into lines, drop the blank ones, and take the first line as the column names.",
+            "For each remaining line, split on commas, trim each value, and build an object keyed by the header. Return { code: `export default ${JSON.stringify(rows)}`, map: null }."
+          ]
+        },
+        {
+          "id": "17.2",
+          "title": "The station list",
+          "dir": "exercises/ch17/e02-station-list",
+          "edit": [
+            "plugins/stations.ts"
+          ],
+          "check": "checks/ch17/e02-station-list.test.ts",
+          "solution": [
+            "plugins/stations.ts"
+          ],
+          "hints": [
+            "Two hooks: resolveId says the import is yours, and load says what is in it.",
+            "resolveId(source) returns '\\0virtual:stations' when source is 'virtual:stations'. load(id) only answers for that resolved id.",
+            "In load, readdirSync(join(root, 'src/timetables')), keep the names ending in .csv, take the part before .csv, sort them, and return `export const stations = ${JSON.stringify(codes)}`."
+          ]
+        },
+        {
+          "id": "17.3",
+          "title": "Station names",
+          "dir": "exercises/ch17/e03-porter-station-names",
+          "edit": [
+            "plugins/station-names.ts"
+          ],
+          "check": "checks/ch17/e03-porter-station-names.test.ts",
+          "solution": [
+            "plugins/station-names.ts"
+          ],
+          "hints": [
+            "Build the site and search dist/ for 'Larkspur Quay'. Which of the places it appears should still say LKQ?",
+            "The transform has no filter and no check of the id, so it rewrites every module: feed.ts too.",
+            "Use the object form with filter: { id: /\\.csv$/ }, and move the loop into handler(code)."
+          ]
+        }
+      ]
     },
     {
       "n": 18,
@@ -455,7 +1164,60 @@
       "title": "Working in the yard",
       "page": "part4/ch18-working-in-the-yard",
       "learn": "configureServer, middleware, transformIndexHtml, hotUpdate",
-      "porter": "Middleware that never calls next()"
+      "porter": "Middleware that never calls next()",
+      "exercises": [
+        {
+          "id": "18.1",
+          "title": "A feed in the yard",
+          "dir": "exercises/ch18/e01-feed-in-the-yard",
+          "edit": [
+            "plugins/feed-stub.ts"
+          ],
+          "check": "checks/ch18/e01-feed-in-the-yard.test.ts",
+          "solution": [
+            "plugins/feed-stub.ts"
+          ],
+          "hints": [
+            "configureServer(server) receives the dev server. server.middlewares.use('/api/departures', fn) runs fn for URLs under that path, with the path taken off req.url.",
+            "req.url is '/LKQ'. Check that it looks like a station code (/^\\/[A-Z]{3}$/); if not, call next(). Read fixtures/departures/LKQ.json if it exists and answer with res.end, Content-Type application/json.",
+            "For a code with no fixture, set res.statusCode = 404 and end with JSON { error: 'No such station: XYZ' }. Add apply: 'serve' so the build leaves the plugin out."
+          ]
+        },
+        {
+          "id": "18.2",
+          "title": "Stamping the page",
+          "dir": "exercises/ch18/e02-stamping-the-page",
+          "edit": [
+            "plugins/edition.ts"
+          ],
+          "check": "checks/ch18/e02-stamping-the-page.test.ts",
+          "solution": [
+            "plugins/edition.ts"
+          ],
+          "hints": [
+            "transformIndexHtml runs on each page, in the dev server and the build.",
+            "Return an array of tag descriptors rather than a changed string: { tag, attrs, injectTo }.",
+            "One meta tag, attrs { name: 'larkspur:edition', content: edition }, and one link, attrs { rel: 'preconnect', href: 'https://feed.larkspur.example' }, both with injectTo: 'head'."
+          ]
+        },
+        {
+          "id": "18.3",
+          "title": "The yard that stopped answering",
+          "dir": "exercises/ch18/e03-porter-no-next",
+          "edit": [
+            "plugins/feed-stub.ts"
+          ],
+          "check": "checks/ch18/e03-porter-no-next.test.ts",
+          "solution": [
+            "plugins/feed-stub.ts"
+          ],
+          "hints": [
+            "Run npm run dev and open the page. Which requests never get an answer?",
+            "A middleware must either answer or call next(). Line 12 returns and does neither.",
+            "Change it to `return next()`, or mount the middleware at '/api/departures' so Connect only calls it for the feed."
+          ]
+        }
+      ]
     },
     {
       "n": 19,
@@ -463,7 +1225,62 @@
       "title": "Fast engines",
       "page": "part4/ch19-fast-engines",
       "learn": "Hook filters, ordering with enforce and apply, Rolldown plugins, caching",
-      "porter": "A filterless hook that runs on every module"
+      "porter": "A filterless hook that runs on every module",
+      "exercises": [
+        {
+          "id": "19.1",
+          "title": "Filters",
+          "dir": "exercises/ch19/e01-filters",
+          "edit": [
+            "plugins/csv-timetable.ts",
+            "plugins/stations.ts"
+          ],
+          "check": "checks/ch19/e01-filters.test.ts",
+          "solution": [
+            "plugins/csv-timetable.ts",
+            "plugins/stations.ts"
+          ],
+          "hints": [
+            "Each hook becomes { filter, handler }. The check counts how many modules each handler is called for.",
+            "For transform and load, the filter matches the resolved id: /\\.csv$/ and /^\\0virtual:stations$/. For resolveId, it matches what was imported: /^virtual:stations$/.",
+            "Once the filter says which modules the hook is for, take out the if that checked the id inside the function."
+          ]
+        },
+        {
+          "id": "19.2",
+          "title": "Order of working",
+          "dir": "exercises/ch19/e02-order-of-working",
+          "edit": [
+            "plugins/json-comments.ts"
+          ],
+          "check": "checks/ch19/e02-order-of-working.test.ts",
+          "solution": [
+            "plugins/json-comments.ts"
+          ],
+          "hints": [
+            "Build the site. Which plugin reports the error, and has yours run yet?",
+            "A plugin with no enforce runs after Vite's core plugins, and the JSON plugin is one of them.",
+            "Add enforce: 'pre' to the plugin object, so the comments are gone before the JSON plugin reads the file."
+          ]
+        },
+        {
+          "id": "19.3",
+          "title": "The edition stamp",
+          "dir": "exercises/ch19/e03-porter-every-module",
+          "edit": [
+            "plugins/edition-stamp.ts"
+          ],
+          "check": "checks/ch19/e03-porter-every-module.test.ts",
+          "solution": [
+            "plugins/edition-stamp.ts"
+          ],
+          "hints": [
+            "How many modules is the transform called for? date-fns alone has hundreds.",
+            "A module whose text does not contain __EDITION__ cannot contain the identifier. A filter can say that.",
+            "Use transform: { filter: { id: /\\.[cm]?[jt]sx?$/, code: '__EDITION__' }, handler(code) { … } } and drop the id check from the function."
+          ]
+        }
+      ]
     },
     {
       "n": 20,
@@ -471,7 +1288,98 @@
       "title": "Audit 2: the timetable plugin",
       "page": "part4/ch20-audit-timetable-plugin",
       "audit": true,
-      "learn": "A plugin to review by method, with five flaws from Parts 1 to 4"
+      "learn": "A plugin to review by method, with five flaws from Parts 1 to 4",
+      "exercises": [
+        {
+          "id": "20.1",
+          "title": "Settings",
+          "dir": "exercises/ch20/timetable-site",
+          "edit": [
+            "plugins/settings.ts"
+          ],
+          "check": "checks/ch20/e01-settings.test.ts",
+          "solution": [
+            "plugins/settings.ts"
+          ],
+          "hints": [
+            "Build the site and search dist/ for fd_live_. Then for your user name.",
+            "loadEnv's third argument is the prefix a variable must start with. Every name starts with ''.",
+            "Read with the prefix 'LARKSPUR_', then keep only LARKSPUR_EDITION and LARKSPUR_HELPLINE by name: the feed token starts with LARKSPUR_ too."
+          ]
+        },
+        {
+          "id": "20.2",
+          "title": "The whole line",
+          "dir": "exercises/ch20/timetable-site",
+          "edit": [
+            "plugins/full-timetable.ts",
+            "src/main.ts"
+          ],
+          "check": "checks/ch20/e02-full-timetable.test.ts",
+          "solution": [
+            "plugins/full-timetable.ts",
+            "src/main.ts"
+          ],
+          "hints": [
+            "Read public/_headers, then the list of files the build wrote. Which file in assets/ breaks the rule's assumption?",
+            "The file needs a fixed name, so it cannot have a hash. Then it must not be in assets/.",
+            "emitFile with fileName: 'timetable.json', and change the link in src/main.ts to ${import.meta.env.BASE_URL}timetable.json."
+          ]
+        },
+        {
+          "id": "20.3",
+          "title": "Quoted names",
+          "dir": "exercises/ch20/timetable-site",
+          "edit": [
+            "plugins/parse-csv.ts",
+            "plugins/parse-csv.test.ts"
+          ],
+          "check": "checks/ch20/e03-quoted-names.test.ts",
+          "solution": [
+            "plugins/parse-csv.ts",
+            "plugins/parse-csv.test.ts"
+          ],
+          "hints": [
+            "Read the snapshot in parse-csv.test.ts as if it were the timetable. Which platform does the 08:45 leave from?",
+            "The parser splits on every comma. Walk the line a character at a time, and keep track of whether you are inside quotes; \"\" inside quotes is one quote mark.",
+            "Once the parser is right, the snapshot test fails: read the new output, then npx vitest run -u. Add a test with toEqual that says what a quoted value reads as, so that PORTER's parser would fail it."
+          ]
+        },
+        {
+          "id": "20.4",
+          "title": "The spreadsheet link",
+          "dir": "exercises/ch20/timetable-site",
+          "edit": [
+            "plugins/csv.ts"
+          ],
+          "check": "checks/ch20/e04-spreadsheet-link.test.ts",
+          "solution": [
+            "plugins/csv.ts"
+          ],
+          "hints": [
+            "Build the site and find what main.ts's spreadsheet variable became.",
+            "The id of the ?url import is src/timetables/LKQ.csv?url. Does /\\.csv/ match it?",
+            "End the pattern with $: filter: { id: /\\.csv$/ }."
+          ]
+        },
+        {
+          "id": "20.5",
+          "title": "The stand-in feed",
+          "dir": "exercises/ch20/timetable-site",
+          "edit": [
+            "plugins/feed-stub.ts"
+          ],
+          "check": "checks/ch20/e05-feed-stub.test.ts",
+          "solution": [
+            "plugins/feed-stub.ts"
+          ],
+          "hints": [
+            "Start the dev server and request /api/departures/SMH. What status and type come back?",
+            "next() passes the request on to Vite, which answers unknown paths with index.html. The comment promises a 404.",
+            "Answer it: res.statusCode = 404 and res.end(JSON.stringify({ error: `No such station: ${code}` })). Check the code is three capital letters first, and call next() if it is not."
+          ]
+        }
+      ]
     },
     {
       "n": 21,
@@ -479,7 +1387,51 @@
       "title": "One timetable",
       "page": "part5/ch21-one-timetable",
       "learn": "Vite+: vp create, dev, build, test, one vite.config.ts, vp migrate",
-      "porter": "A Vite+ project with two copies of Vitest"
+      "porter": "A Vite+ project with two copies of Vitest",
+      "exercises": [
+        {
+          "id": "21.1",
+          "title": "One config",
+          "dir": "exercises/ch21/e01-one-config",
+          "edit": [
+            "vite.config.ts",
+            "package.json"
+          ],
+          "check": "checks/ch21/e01-one-config.test.ts",
+          "solution": [
+            "vite.config.ts",
+            "package.json"
+          ],
+          "hints": [
+            "Run npx vp test and npx vp fmt --check in the exercise folder first. One works already; one does not.",
+            "Import defineConfig from 'vite-plus'. Copy vitest.config.ts's test block into it as it is, and .prettierrc's three settings into a block called fmt.",
+            "Delete vitest.config.ts and .prettierrc. In package.json: dev is vp dev, build is vp build, test is vp test, and format can become check: vp check."
+          ],
+          "remove": [
+            "vitest.config.ts",
+            ".prettierrc"
+          ]
+        },
+        {
+          "id": "21.2",
+          "title": "Two copies of Vitest",
+          "dir": "exercises/ch21/e02-porter-two-vitests",
+          "edit": [
+            "package.json",
+            "src/fares.spec.ts"
+          ],
+          "check": "checks/ch21/e02-porter-two-vitests.test.ts",
+          "solution": [
+            "package.json",
+            "src/fares.spec.ts"
+          ],
+          "hints": [
+            "Run npx vp --version. Which Vitest does vp test use? Which one does npm test use?",
+            "Vite+ brings Vitest with it. The project should not install another, and its scripts should not run the vitest command.",
+            "Remove vitest from devDependencies, pin @vitest/coverage-v8 to the Vitest version vp --version prints, make the scripts vp test and vp test --coverage, and import from 'vite-plus/test'."
+          ]
+        }
+      ]
     },
     {
       "n": 22,
@@ -487,7 +1439,72 @@
       "title": "Inspection",
       "page": "part5/ch22-inspection",
       "learn": "vp check: Oxlint, Oxfmt and type checking, rules and their categories",
-      "porter": "A green check bought with disable comments"
+      "porter": "A green check bought with disable comments",
+      "exercises": [
+        {
+          "id": "22.1",
+          "title": "Warnings are not enough",
+          "dir": "exercises/ch22/e01-strict-check",
+          "edit": [
+            "vite.config.ts",
+            "src/delays.ts",
+            "src/platforms.ts",
+            "src/main.ts"
+          ],
+          "check": "checks/ch22/e01-strict-check.test.ts",
+          "solution": [
+            "vite.config.ts",
+            "src/delays.ts",
+            "src/platforms.ts",
+            "src/main.ts"
+          ],
+          "hints": [
+            "Run npx vp check in the exercise folder. It finds one problem, and passes. Why?",
+            "In the lint block: categories: { correctness: 'error' } makes Oxlint's correctness rules fail the check, and options: { typeAware: true, typeCheck: true } turns type checking on.",
+            "Then fix what it finds: Number.isNaN(minutes) instead of === NaN, and a platform is a string ('1'), so fromPlatform should take a string, and main.ts should pass '1'."
+          ]
+        },
+        {
+          "id": "22.2",
+          "title": "House rules",
+          "dir": "exercises/ch22/e02-house-rules",
+          "edit": [
+            "vite.config.ts",
+            "src/items.ts"
+          ],
+          "check": "checks/ch22/e02-house-rules.test.ts",
+          "solution": [
+            "vite.config.ts",
+            "src/items.ts"
+          ],
+          "hints": [
+            "Rules go in lint.rules, by name: 'error', 'warn' or 'off'. A rule with options is an array: ['error', { … }].",
+            "eqeqeq: 'error', 'no-console': ['error', { allow: ['error', 'warn'] }] and 'typescript/no-explicit-any': 'error'.",
+            "Then src/items.ts: === instead of ==, delete the console.log, and JSON.parse(text) is unknown until Array.isArray says otherwise: return rows as Item[]."
+          ]
+        },
+        {
+          "id": "22.3",
+          "title": "The green check",
+          "dir": "exercises/ch22/e03-porter-disable",
+          "edit": [
+            "vite.config.ts",
+            "src/refunds.ts",
+            "src/totals.ts"
+          ],
+          "check": "checks/ch22/e03-porter-disable.test.ts",
+          "solution": [
+            "vite.config.ts",
+            "src/refunds.ts",
+            "src/totals.ts"
+          ],
+          "hints": [
+            "Delete the /* oxlint-disable */ and the // @ts-ignore, and run npx vp check. Now it has something to say.",
+            "Two bugs: the third branch of refund() repeats the second (it should be 15 minutes), and reduce() without a starting value starts with the first claim, not 0.",
+            "To stop it happening again: 'unicorn/no-abusive-eslint-disable': 'error' and 'typescript/ban-ts-comment': 'error' in rules, and reportUnusedDisableDirectives: 'error' in lint.options."
+          ]
+        }
+      ]
     },
     {
       "n": 23,
@@ -495,7 +1512,60 @@
       "title": "Timetabled work",
       "page": "part5/ch23-timetabled-work",
       "learn": "vp run, Vite Task, cache inputs, dependency-aware scheduling",
-      "porter": "A cached build that ignores the environment variable it depends on"
+      "porter": "A cached build that ignores the environment variable it depends on",
+      "exercises": [
+        {
+          "id": "23.1",
+          "title": "Tasks",
+          "dir": "exercises/ch23/e01-tasks",
+          "edit": [
+            "vite.config.ts"
+          ],
+          "check": "checks/ch23/e01-tasks.test.ts",
+          "solution": [
+            "vite.config.ts"
+          ],
+          "hints": [
+            "A run block has tasks: run: { tasks: { name: … } }. A task can be a command, as a string.",
+            "timetable is 'node scripts/timetable.mjs'. site needs to be an object, to say what it depends on.",
+            "site: { command: 'vp build', dependsOn: ['timetable'] }. Then npx vp run site, twice."
+          ]
+        },
+        {
+          "id": "23.2",
+          "title": "Publish",
+          "dir": "exercises/ch23/e02-publish",
+          "edit": [
+            "vite.config.ts"
+          ],
+          "check": "checks/ch23/e02-publish.test.ts",
+          "solution": [
+            "vite.config.ts"
+          ],
+          "hints": [
+            "Run npx vp run publish twice, and read published.log after each. What did the second run do?",
+            "A task in run.tasks is cached unless it says otherwise. A cache hit replays the output and puts back the files the task wrote.",
+            "Add cache: false to the publish task. Leave the other two as they are."
+          ]
+        },
+        {
+          "id": "23.3",
+          "title": "The winter timetable",
+          "dir": "exercises/ch23/e03-porter-edition",
+          "edit": [
+            "vite.config.ts"
+          ],
+          "check": "checks/ch23/e03-porter-edition.test.ts",
+          "solution": [
+            "vite.config.ts"
+          ],
+          "hints": [
+            "Run LARKSPUR_EDITION=winter npx vp run site, and look for the edition in dist/assets. Then run npx vp build with the same variable.",
+            "A cached task runs with only the environment variables it declares. The rest are removed, so vite.config.ts never sees LARKSPUR_EDITION, and the cache never knows it changed.",
+            "Make site an object: { command: 'vp build', cache: { env: ['LARKSPUR_EDITION'] } }."
+          ]
+        }
+      ]
     },
     {
       "n": 24,
@@ -503,7 +1573,66 @@
       "title": "The network",
       "page": "part5/ch24-the-network",
       "learn": "Monorepos: workspaces, shared packages, running tasks across stations",
-      "porter": "A shared package imported from its source folder"
+      "porter": "A shared package imported from its source folder",
+      "exercises": [
+        {
+          "id": "24.1",
+          "title": "The network",
+          "dir": "exercises/ch24/e01-workspace",
+          "edit": [
+            "vite.config.ts",
+            "apps/site/package.json"
+          ],
+          "check": "checks/ch24/e01-workspace.test.ts",
+          "solution": [
+            "pnpm-workspace.yaml",
+            "apps/site/package.json"
+          ],
+          "hints": [
+            "A workspace is declared at its root. Vite+'s monorepo template uses pnpm, whose file is pnpm-workspace.yaml.",
+            "pnpm-workspace.yaml has a packages: list of folders: '- apps/*' and '- packages/*'.",
+            "The site's package.json needs \"dependencies\": { \"@larkspur/fares\": \"workspace:*\" }. Then npx vp install, and npx vp run -r build."
+          ]
+        },
+        {
+          "id": "24.2",
+          "title": "Ready on a fresh clone",
+          "dir": "exercises/ch24/e02-ready",
+          "edit": [
+            "package.json"
+          ],
+          "check": "checks/ch24/e02-ready.test.ts",
+          "solution": [
+            "package.json"
+          ],
+          "hints": [
+            "Delete packages/fares/dist (or start from a fresh clone) and run npx vp run ready. Which step fails, and what does it need?",
+            "The site's types come from the library's dist/index.d.mts, which only exists after the library is built.",
+            "Build first: \"ready\": \"vp run -r build && vp check && vp run -r test\"."
+          ]
+        },
+        {
+          "id": "24.3",
+          "title": "The shortcut",
+          "dir": "exercises/ch24/e03-porter-shortcut",
+          "edit": [
+            "apps/site/src/main.ts",
+            "apps/site/package.json",
+            "packages/fares/src/index.ts"
+          ],
+          "check": "checks/ch24/e03-porter-shortcut.test.ts",
+          "solution": [
+            "apps/site/src/main.ts",
+            "apps/site/package.json",
+            "packages/fares/src/index.ts"
+          ],
+          "hints": [
+            "Change the site's import to '@larkspur/fares' and run npx vp run ready. What is missing?",
+            "The site needs to depend on the library (workspace:*), and the library's index.ts has to export what the site uses.",
+            "Add export { priceFor } from './price' to packages/fares/src/index.ts."
+          ]
+        }
+      ]
     },
     {
       "n": 25,
@@ -511,7 +1640,60 @@
       "title": "Rolling stock for others",
       "page": "part5/ch25-rolling-stock",
       "learn": "Libraries with vp pack and tsdown: formats, types, the exports map",
-      "porter": "An exports map pointing at a file the build never writes"
+      "porter": "An exports map pointing at a file the build never writes",
+      "exercises": [
+        {
+          "id": "25.1",
+          "title": "Rolling stock",
+          "dir": "exercises/ch25/e01-pack",
+          "edit": [
+            "vite.config.ts"
+          ],
+          "check": "checks/ch25/e01-pack.test.ts",
+          "solution": [
+            "vite.config.ts"
+          ],
+          "hints": [
+            "Run npx vp pack and look at dist/ and package.json. What did it build, and what can another project import?",
+            "The pack block takes format (a list), dts, and exports.",
+            "pack: { format: ['esm', 'cjs'], dts: true, exports: true }. exports: true writes package.json's exports map from what was built."
+          ]
+        },
+        {
+          "id": "25.2",
+          "title": "Dependencies",
+          "dir": "exercises/ch25/e02-dependencies",
+          "edit": [
+            "package.json"
+          ],
+          "check": "checks/ch25/e02-dependencies.test.ts",
+          "solution": [
+            "package.json"
+          ],
+          "hints": [
+            "Run npx vp pack and look at the size of dist/index.mjs, then at the top of it.",
+            "vp pack leaves out the packages a library's users will install for it: its dependencies and peerDependencies. devDependencies are only for building it, so they are bundled.",
+            "Move date-fns from devDependencies to dependencies."
+          ]
+        },
+        {
+          "id": "25.3",
+          "title": "Fares 2.1.0",
+          "dir": "exercises/ch25/e03-porter-exports",
+          "edit": [
+            "vite.config.ts"
+          ],
+          "check": "checks/ch25/e03-porter-exports.test.ts",
+          "solution": [
+            "vite.config.ts"
+          ],
+          "hints": [
+            "Run npx vp pack, then compare the files in dist/ with the paths in package.json.",
+            "vp pack writes .mjs and .cjs, and .d.mts and .d.cts. The map was written by hand, for a different build. Let vp pack write it.",
+            "Add exports: true and publint: true to the pack block. (Fixing the map by hand works too, with publint: true to keep it right.)"
+          ]
+        }
+      ]
     },
     {
       "n": 26,
@@ -519,7 +1701,66 @@
       "title": "Rendering at the station",
       "page": "part6/ch26-rendering-at-the-station",
       "learn": "Server-side rendering: entries, ssrLoadModule, hydration, externals",
-      "porter": "window, read at the top of a module the server imports"
+      "porter": "window, read at the top of a module the server imports",
+      "exercises": [
+        {
+          "id": "26.1",
+          "title": "The board on the server",
+          "dir": "exercises/ch26/e01-board-on-the-server",
+          "edit": [
+            "src/entry-server.ts",
+            "server/page.js"
+          ],
+          "check": "checks/ch26/e01-board-on-the-server.test.ts",
+          "solution": [
+            "src/entry-server.ts",
+            "server/page.js"
+          ],
+          "hints": [
+            "render(url) only needs board.ts: stationFor(url) gives the code, and boardHtml(code) the HTML, or null for a station that does not exist.",
+            "In renderPage: read index.html from server.config.root, then await server.transformIndexHtml(url, html).",
+            "Then const { render } = await server.ssrLoadModule('/src/entry-server.ts'), call render(url), and replace '<!--app-html-->' with its html. Return its status too."
+          ]
+        },
+        {
+          "id": "26.2",
+          "title": "Two builds",
+          "dir": "exercises/ch26/e02-two-builds",
+          "edit": [
+            "vite.config.ts",
+            "server/prod.js"
+          ],
+          "check": "checks/ch26/e02-two-builds.test.ts",
+          "solution": [
+            "vite.config.ts",
+            "server/prod.js"
+          ],
+          "hints": [
+            "Each build is an environment: client and ssr, each with its own build.outDir.",
+            "The ssr environment needs an entry: build.rolldownOptions.input: 'src/entry-server.ts'. builder: {} makes vite build build every environment.",
+            "In prod.js, the template is dist/client/index.html, and render comes from await import(pathToFileURL(join(dist, 'server/entry-server.js')).href)."
+          ]
+        },
+        {
+          "id": "26.3",
+          "title": "The narrow board",
+          "dir": "exercises/ch26/e03-porter-window",
+          "edit": [
+            "src/board.ts",
+            "src/board.css"
+          ],
+          "check": "checks/ch26/e03-porter-window.test.ts",
+          "solution": [
+            "src/board.ts",
+            "src/board.css"
+          ],
+          "hints": [
+            "Run the check, or npm run dev, and read the error. Which line of board.ts runs when the module is imported?",
+            "The server cannot know how wide the screen is, so it should send every column. Something in the browser has to hide one.",
+            "Delete line 4, always draw the platform cells, give them class=\"platform\", and add @media (max-width: 600px) { .platform { display: none } } to board.css."
+          ]
+        }
+      ]
     },
     {
       "n": 27,
@@ -527,7 +1768,62 @@
       "title": "Many gauges",
       "page": "part6/ch27-many-gauges",
       "learn": "The Environment API: client, SSR and edge environments, module runners",
-      "porter": "Server code that leaks into the client environment"
+      "porter": "Server code that leaks into the client environment",
+      "exercises": [
+        {
+          "id": "27.1",
+          "title": "One module, two answers",
+          "dir": "exercises/ch27/e01-one-module-two-answers",
+          "edit": [
+            "plugins/feed.ts"
+          ],
+          "check": "checks/ch27/e01-one-module-two-answers.test.ts",
+          "solution": [
+            "plugins/feed.ts"
+          ],
+          "hints": [
+            "load is called once for each environment. this.environment.config.consumer is 'server' or 'client'.",
+            "For the server, return code that imports readFile from 'node:fs/promises' and reads `${folder}/${code}.json`; put the folder in with JSON.stringify(fixtures).",
+            "For the client, return code whose departures(code) fetches '/api/departures/' + code, throws if !response.ok, and returns response.json()."
+          ]
+        },
+        {
+          "id": "27.2",
+          "title": "An edge gauge",
+          "dir": "exercises/ch27/e02-edge-gauge",
+          "edit": [
+            "vite.config.ts"
+          ],
+          "check": "checks/ch27/e02-edge-gauge.test.ts",
+          "solution": [
+            "vite.config.ts"
+          ],
+          "hints": [
+            "Add a third key under environments, edge, next to client and ssr.",
+            "Give it consumer: 'server', build.outDir 'dist/edge' and build.rolldownOptions.input 'src/entry-edge.ts'.",
+            "Add resolve: { noExternal: true } so that date-fns is bundled, and define: { __RUNTIME__: JSON.stringify('edge') }."
+          ]
+        },
+        {
+          "id": "27.3",
+          "title": "The fare table",
+          "dir": "exercises/ch27/e03-porter-fares",
+          "edit": [
+            "src/main.ts",
+            "plugins/server-only.ts"
+          ],
+          "check": "checks/ch27/e03-porter-fares.test.ts",
+          "solution": [
+            "src/main.ts",
+            "plugins/server-only.ts"
+          ],
+          "hints": [
+            "Build the site and read the warning. Then search dist/ for LARK-STAFF.",
+            "The page should fetch('/api/fares'), which the dev server already answers. import type { Fare } is safe: types are removed.",
+            "The plugin needs applyToEnvironment (consumer 'client'), enforce: 'pre' so that Vite's resolver does not answer first, and a resolveId filter /\\.server(\\.[cm]?[jt]s)?$/ whose handler calls this.error(...) with the importer."
+          ]
+        }
+      ]
     },
     {
       "n": 28,
@@ -535,7 +1831,64 @@
       "title": "The volunteers' handbook",
       "page": "part6/ch28-volunteers-handbook",
       "learn": "VitePress: Markdown, Vue in Markdown, data loaders, themes. This book is one.",
-      "porter": "A data loader that reads files it does not watch"
+      "porter": "A data loader that reads files it does not watch",
+      "exercises": [
+        {
+          "id": "28.1",
+          "title": "The handbook",
+          "dir": "exercises/ch28/e01-the-handbook",
+          "edit": [
+            ".vitepress/config.ts",
+            "safety.md"
+          ],
+          "check": "checks/ch28/e01-the-handbook.test.ts",
+          "solution": [
+            ".vitepress/config.ts",
+            "safety.md"
+          ],
+          "hints": [
+            "Run npx vitepress build in the exercise folder and read the error first.",
+            "safety.md links to ./signal. The page is signals.md.",
+            "In the config: title, base: '/handbook/', and themeConfig.sidebar with one group { text: 'Handbook', items: [{ text, link }, …] }."
+          ]
+        },
+        {
+          "id": "28.2",
+          "title": "Signals on the page",
+          "dir": "exercises/ch28/e02-signals-on-the-page",
+          "edit": [
+            ".vitepress/theme/components/SignalAspect.vue",
+            ".vitepress/theme/index.ts"
+          ],
+          "check": "checks/ch28/e02-signals-on-the-page.test.ts",
+          "solution": [
+            ".vitepress/theme/components/SignalAspect.vue",
+            ".vitepress/theme/index.ts"
+          ],
+          "hints": [
+            "The component takes one prop, aspect, and draws a <p> with two classes, a lamp <span>, and a name from a lookup table.",
+            "<p :class=\"['aspect', `aspect-${aspect}`]\"><span class=\"lamp\"></span> {{ NAMES[aspect] }}</p>, with the lamp coloured in <style scoped>.",
+            "In theme/index.ts, export { extends: DefaultTheme, enhanceApp({ app }) { app.component('SignalAspect', SignalAspect) } }."
+          ]
+        },
+        {
+          "id": "28.3",
+          "title": "The rota",
+          "dir": "exercises/ch28/e03-porter-rota",
+          "edit": [
+            "rota.data.ts"
+          ],
+          "check": "checks/ch28/e03-porter-rota.test.ts",
+          "solution": [
+            "rota.data.ts"
+          ],
+          "hints": [
+            "Run npx vitepress dev, open /rota, and change a file in rota/. Does the page change?",
+            "VitePress caches a loader's data until a file it watches changes. This loader watches nothing.",
+            "Add watch: ['./rota/*.json'], and use the paths VitePress passes to load(watchedFiles) instead of listing the folder."
+          ]
+        }
+      ]
     },
     {
       "n": 29,
@@ -543,7 +1896,66 @@
       "title": "Frameworks on the line",
       "page": "part6/ch29-frameworks",
       "learn": "Vue, React and Svelte plugins, and what meta-frameworks add on top of Vite",
-      "porter": "Two copies of the same framework in one bundle"
+      "porter": "Two copies of the same framework in one bundle",
+      "exercises": [
+        {
+          "id": "29.1",
+          "title": "A Vue board",
+          "dir": "exercises/ch29/e01-vue-board",
+          "edit": [
+            "vite.config.ts",
+            "src/DepartureBoard.vue"
+          ],
+          "check": "checks/ch29/e01-vue-board.test.ts",
+          "solution": [
+            "vite.config.ts",
+            "src/DepartureBoard.vue"
+          ],
+          "hints": [
+            "Add vue() from '@vitejs/plugin-vue' to the plugins.",
+            "withDefaults(defineProps<…>(), { limit: 4 }), then a computed that sorts a copy ([...props.departures]) by time and slices it to the limit.",
+            "In the template: a p.board-empty with v-if when there are no departures, otherwise a table.board with a tr v-for over the computed list."
+          ]
+        },
+        {
+          "id": "29.2",
+          "title": "A React board",
+          "dir": "exercises/ch29/e02-react-board",
+          "edit": [
+            "vite.config.ts",
+            "src/DepartureBoard.tsx"
+          ],
+          "check": "checks/ch29/e02-react-board.test.ts",
+          "solution": [
+            "vite.config.ts",
+            "src/DepartureBoard.tsx"
+          ],
+          "hints": [
+            "Add react() from '@vitejs/plugin-react' to the plugins: that is what gives the dev server Fast Refresh.",
+            "Return <p className=\"board-empty\"> when departures is empty.",
+            "Otherwise sort a copy, [...departures].sort(…), slice it to limit, and map it to <tr key={train.time}> rows inside <table className=\"board\"><tbody>."
+          ]
+        },
+        {
+          "id": "29.3",
+          "title": "Next trains",
+          "dir": "exercises/ch29/e03-porter-next-trains",
+          "edit": [
+            "packages/next-trains/vite.config.ts",
+            "packages/next-trains/package.json"
+          ],
+          "check": "checks/ch29/e03-porter-next-trains.test.ts",
+          "solution": [
+            "packages/next-trains/vite.config.ts",
+            "packages/next-trains/package.json"
+          ],
+          "hints": [
+            "Run npm run build:widget and look at the size of packages/next-trains/dist/index.js. What is in it?",
+            "Library mode bundles every import unless it is external. React should come from the site.",
+            "Add build.rolldownOptions.external: [/^react($|\\/)/], and move react from dependencies to peerDependencies."
+          ]
+        }
+      ]
     },
     {
       "n": 30,
@@ -551,7 +1963,62 @@
       "title": "Timing the run",
       "page": "part7/ch30-timing-the-run",
       "learn": "Profiling the dev server and the build, debug logs, warm-up, bundle analysis",
-      "porter": "A speed-up nobody measured"
+      "porter": "A speed-up nobody measured",
+      "exercises": [
+        {
+          "id": "30.1",
+          "title": "Warm-up",
+          "dir": "exercises/ch30/e01-warmup",
+          "edit": [
+            "vite.config.ts"
+          ],
+          "check": "checks/ch30/e01-warmup.test.ts",
+          "solution": [
+            "vite.config.ts"
+          ],
+          "hints": [
+            "Run npx vite --debug transform in the exercise folder, open the page, and press Plan a journey. Which files are transformed, and when?",
+            "server.warmup.clientFiles lists files for the dev server to transform as soon as it starts. Their static imports are warmed with them.",
+            "server: { warmup: { clientFiles: ['./src/planner/index.ts'] } }. Not './src/**/*.ts', which warms the archive too."
+          ]
+        },
+        {
+          "id": "30.2",
+          "title": "The heaviest wagon",
+          "dir": "exercises/ch30/e02-heaviest-wagon",
+          "edit": [
+            "vite.config.ts",
+            "src/main.ts"
+          ],
+          "check": "checks/ch30/e02-heaviest-wagon.test.ts",
+          "solution": [
+            "vite.config.ts",
+            "src/main.ts"
+          ],
+          "hints": [
+            "Run npx vite build and look at the size of the script. Then add the analyzer and read dist/analyze-data.md.",
+            "export default defineConfig(({ mode }) => ({ … })) lets the config depend on the mode. Put bundleAnalyzerPlugin({ format: 'md' }) in build.rolldownOptions.plugins only when mode === 'analyze'.",
+            "The report shows line.geo.json. Import it inside the click handler: const { default: line } = await import('./map/line.geo.json')."
+          ]
+        },
+        {
+          "id": "30.3",
+          "title": "The fast build",
+          "dir": "exercises/ch30/e03-porter-minify",
+          "edit": [
+            "vite.config.ts"
+          ],
+          "check": "checks/ch30/e03-porter-minify.test.ts",
+          "solution": [
+            "vite.config.ts"
+          ],
+          "hints": [
+            "Build it twice, with and without minify: false, and compare the time Vite reports (built in …) and the size of the script.",
+            "Oxc's minifier takes milliseconds. Turning it off saves almost nothing, and every screen downloads the difference, every time it starts.",
+            "Delete minify: false. reportCompressedSize: false can stay: computing gzip sizes is real work, and nothing is shipped differently."
+          ]
+        }
+      ]
     },
     {
       "n": 31,
@@ -559,7 +2026,60 @@
       "title": "New rolling stock",
       "page": "part7/ch31-new-rolling-stock",
       "learn": "Upgrading: changelogs, deprecations, migration guides and codemods",
-      "porter": "PORTER's speciality: configuration from three major versions ago"
+      "porter": "PORTER's speciality: configuration from three major versions ago",
+      "exercises": [
+        {
+          "id": "31.1",
+          "title": "Read the warnings",
+          "dir": "exercises/ch31/e01-warnings",
+          "edit": [
+            "vite.config.ts"
+          ],
+          "check": "checks/ch31/e01-warnings.test.ts",
+          "solution": [
+            "vite.config.ts"
+          ],
+          "hints": [
+            "Run npx vite build and read every line before the file sizes. Each warning names the option to use instead.",
+            "browserField: false becomes a resolve.mainFields list without 'browser'. optimizeDeps.esbuildOptions becomes optimizeDeps.rolldownOptions, where define lives under transform. polyfillModulePreload becomes modulePreload.polyfill.",
+            "resolve: { mainFields: ['module', 'jsnext:main', 'jsnext'] }, optimizeDeps: { rolldownOptions: { transform: { define: { global: 'globalThis' } } } }, build: { modulePreload: { polyfill: false } }."
+          ]
+        },
+        {
+          "id": "31.2",
+          "title": "Cleared between tests",
+          "dir": "exercises/ch31/e02-cleared",
+          "edit": [
+            "src/announce.test.ts"
+          ],
+          "check": "checks/ch31/e02-cleared.test.ts",
+          "solution": [
+            "src/announce.test.ts"
+          ],
+          "hints": [
+            "Run npx vitest run in the exercise folder. How many times has speak been called when the second test starts?",
+            "Vitest 5 clears every mock's calls before each test (clearMocks: true). The tests were counting calls made by the tests before them.",
+            "Make a new const speak = vi.fn() inside each test, and count only that test's calls: 2, 2 and 1. Setting clearMocks: false would only hide the problem."
+          ]
+        },
+        {
+          "id": "31.3",
+          "title": "Three major versions",
+          "dir": "exercises/ch31/e03-porter-drop",
+          "edit": [
+            "vite.config.ts"
+          ],
+          "check": "checks/ch31/e03-porter-drop.test.ts",
+          "solution": [
+            "vite.config.ts"
+          ],
+          "hints": [
+            "Build it and search dist/assets for console.log. Then run npx vp lint --type-aware --type-check vite.config.ts.",
+            "Vite 8 transforms and minifies with Oxc and bundles with Rolldown. The esbuild block is not passed to anything that drops console calls.",
+            "Remove the esbuild block and add build.rolldownOptions: { treeshake: { manualPureFunctions: ['console.log'] } }."
+          ]
+        }
+      ]
     },
     {
       "n": 32,
@@ -567,7 +2087,116 @@
       "title": "Audit 3: the whole line",
       "page": "part7/ch32-audit-whole-line",
       "audit": true,
-      "learn": "The railway's monorepo, reviewed tools first, with six flaws from the whole course"
+      "learn": "The railway's monorepo, reviewed tools first, with six flaws from the whole course",
+      "exercises": [
+        {
+          "id": "32.1",
+          "title": "The poster",
+          "dir": "exercises/ch32/larkspur-line",
+          "edit": [
+            "apps/site/src/poster.ts"
+          ],
+          "check": "checks/ch32/e01-poster.test.ts",
+          "solution": [
+            "apps/site/src/poster.ts"
+          ],
+          "hints": [
+            "Build the site and open dist/index.html through npx vp preview. Which image is missing, and what address does the page ask for?",
+            "A path in a string is invisible to Vite: nothing copies the file into the build. Import the file, and use the URL the import gives you.",
+            "import posterUrl from './assets/opening-day.svg', then img.src = posterUrl."
+          ]
+        },
+        {
+          "id": "32.2",
+          "title": "The countdown",
+          "dir": "exercises/ch32/larkspur-line",
+          "edit": [
+            "apps/site/vite.config.ts"
+          ],
+          "check": "checks/ch32/e02-opening-day.test.ts",
+          "solution": [
+            "apps/site/vite.config.ts"
+          ],
+          "hints": [
+            "Build the site and search the script for new Date. What does the countdown compute from?",
+            "A define value is pasted into the code as it is. '2027-03-14' is the expression 2027 - 3 - 14.",
+            "__OPENING_DAY__: JSON.stringify('2027-03-14')."
+          ]
+        },
+        {
+          "id": "32.3",
+          "title": "The planner",
+          "dir": "exercises/ch32/larkspur-line",
+          "edit": [
+            "apps/site/src/header.ts",
+            "apps/site/src/planner.ts"
+          ],
+          "check": "checks/ch32/e03-planner.test.ts",
+          "solution": [
+            "apps/site/src/header.ts",
+            "apps/site/src/planner.ts",
+            "apps/site/src/labels.ts"
+          ],
+          "hints": [
+            "Read everything npx vp build prints, in apps/site. One line is not a file size.",
+            "header.ts imports one constant from planner.ts, so planner.ts, and the timetable it imports, are in the entry chunk. The dynamic import in main.ts moves nothing.",
+            "Move PLANNER_LABEL into a small module of its own, such as src/labels.ts, and import it from there in header.ts."
+          ]
+        },
+        {
+          "id": "32.4",
+          "title": "Fares",
+          "dir": "exercises/ch32/larkspur-line",
+          "edit": [
+            "packages/fares/src/price.ts",
+            "packages/fares/src/price.test.ts"
+          ],
+          "check": "checks/ch32/e04-fares.test.ts",
+          "solution": [
+            "packages/fares/src/price.ts",
+            "packages/fares/src/price.test.ts"
+          ],
+          "hints": [
+            "Read the comment above priceFor, then the condition for children, then the test called 'a 16-year-old'. Which of the three is right?",
+            "The comment says under 16. The code says 16 or under, and the test's expected value was copied from what the code returned.",
+            "if (passenger.age < 16), and test both ends of the rule: 15 pays 180, and 16 pays 360."
+          ]
+        },
+        {
+          "id": "32.5",
+          "title": "The preview banner",
+          "dir": "exercises/ch32/larkspur-line",
+          "edit": [
+            "apps/site/plugins/preview-banner.ts"
+          ],
+          "check": "checks/ch32/e05-banner.test.ts",
+          "solution": [
+            "apps/site/plugins/preview-banner.ts"
+          ],
+          "hints": [
+            "Build the site and read dist/index.html. Then read the comment at the top of plugins/preview-banner.ts.",
+            "A plugin runs in the dev server and in the build unless it says otherwise.",
+            "Add apply: 'serve' to the plugin object."
+          ]
+        },
+        {
+          "id": "32.6",
+          "title": "The senior fare",
+          "dir": "exercises/ch32/larkspur-line",
+          "edit": [
+            "apps/site/src/fare-panel.ts"
+          ],
+          "check": "checks/ch32/e06-railcard.test.ts",
+          "solution": [
+            "apps/site/src/fare-panel.ts"
+          ],
+          "hints": [
+            "Search the site for @ts-. What would TypeScript say about that line without the comment?",
+            "The library's Railcard type is right. The site asks for a railcard that does not exist, and the library returns NaN for it: the page says £NaN.",
+            "railcard: 'senior', and delete the @ts-expect-error line. Consider adding typescript/ban-ts-comment to the root config's rules."
+          ]
+        }
+      ]
     },
     {
       "n": 33,
@@ -575,7 +2204,64 @@
       "title": "Capstone: an unfamiliar codebase",
       "page": "part7/ch33-capstone",
       "audit": true,
-      "learn": "Another railway's generated project, assessed end to end, with a written verdict"
+      "learn": "Another railway's generated project, assessed end to end, with a written verdict",
+      "exercises": [
+        {
+          "id": "33.1",
+          "title": "Ready on a fresh clone",
+          "dir": "exercises/ch33/fernhaven-board",
+          "edit": [
+            "vite.config.ts",
+            "src/render.test.ts"
+          ],
+          "check": "checks/ch33/e01-ready.test.ts",
+          "solution": [
+            "vite.config.ts",
+            "src/render.test.ts"
+          ],
+          "hints": [
+            "Run npm run ready in the exercise folder (it is npx vitest run, then npx vite build). Read the first error of each.",
+            "One test needs a DOM, and has none. The build's config was written for a Vite before 8: Chapter 7 says what replaced it.",
+            "// @vitest-environment jsdom at the top of src/render.test.ts. In vite.config.ts, replace rollupOptions.output.manualChunks with rolldownOptions.output.codeSplitting: { groups: [{ name: 'vendor', test: /node_modules[\\\\/]date-fns/ }] }."
+          ]
+        },
+        {
+          "id": "33.2",
+          "title": "The reported bug",
+          "dir": "exercises/ch33/fernhaven-board",
+          "edit": [
+            "src/board.ts",
+            "src/board.test.ts"
+          ],
+          "check": "checks/ch33/e02-reported-bug.test.ts",
+          "solution": [
+            "src/board.ts",
+            "src/board.test.ts"
+          ],
+          "hints": [
+            "Fernhaven's report: at nine in the morning, the 10:15 was shown above the 9:05. Write a test with those times first, and watch it fail.",
+            "The feed sends \"9:05\", not \"09:05\", and sortDepartures compares the times as text, character by character.",
+            "Turn each time into minutes after midnight and compare those numbers, or use localeCompare with { numeric: true }."
+          ]
+        },
+        {
+          "id": "33.3",
+          "title": "The verdict",
+          "dir": "exercises/ch33/fernhaven-board",
+          "edit": [
+            "VERDICT.md"
+          ],
+          "check": "checks/ch33/e03-verdict.test.ts",
+          "solution": [
+            "VERDICT.md"
+          ],
+          "hints": [
+            "Go through the passes from Audit 3: run the tools, then ask what the passenger gets. Build the board and search dist/ for anything from .env.",
+            "Every VITE_ variable is in the script every visitor downloads. Read the comment above VITE_FEED_KEY in .env.",
+            "Under Must fix: the published feed key (.env:4, src/feed.ts:6), and that it has to be replaced. Then the two fixes you made, and what else you would ask for. The model verdict is in the chapter."
+          ]
+        }
+      ]
     }
   ]
 }

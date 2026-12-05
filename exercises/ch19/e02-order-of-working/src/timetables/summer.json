@@ -1,0 +1,10 @@
+{
+  // The summer timetable, from 1 June. Edie keeps notes in it.
+  "edition": "2027.2",
+  "departures": [
+    { "time": "07:15", "to": "BBJ" }, // the commuter train
+    { "time": "10:15", "to": "BBJ" },
+    /* Saturdays only, until the platform works are done */
+    { "time": "13:30", "to": "LKQ" }
+  ]
+}

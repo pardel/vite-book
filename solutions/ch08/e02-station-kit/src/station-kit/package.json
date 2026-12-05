@@ -1,0 +1,7 @@
+{
+  "name": "@larkspur/station-kit",
+  "private": true,
+  "type": "module",
+  "main": "./index.ts",
+  "sideEffects": false
+}

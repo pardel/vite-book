@@ -1,0 +1,11 @@
+import { expect, test } from 'vitest'
+import { page } from 'vitest/browser'
+import { mountBoard } from './board'
+
+test('the loading message goes once the departures are shown', async () => {
+  await mountBoard(document.body)
+  const loading = document.querySelector('.loading') as HTMLElement
+  expect(loading.hidden).toBe(true)
+  expect(getComputedStyle(loading).display).toBe('none')
+  await expect.element(page.getByRole('row').nth(2)).toBeVisible()
+})

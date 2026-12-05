@@ -1,0 +1,9 @@
+.loading {
+  font-style: italic;
+  color: #5b6b62;
+}
+
+.board {
+  border-collapse: collapse;
+  width: 100%;
+}

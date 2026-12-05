@@ -17,7 +17,7 @@ How the course fits together, and how to add to it without breaking it.
 1. Write the exercise folder, starting from a copy of a similar one. Keep it small: one idea, a few files.
 2. Write the check. Test what Vite **produces**, not what the learner typed: build output, dev-server output, hot-update behaviour. Read source only for things that cannot be seen any other way (for example, "the base comes from `BASE_URL`, not a hard-coded string").
 3. Write the solution files.
-4. Add the exercise to the manifest: `id`, `title`, `dir`, `edit` (the files the learner should open, most important first), `check`, and three `hints` that go from a nudge to the answer.
+4. Add the exercise to the manifest: `id`, `title`, `dir`, `edit` (the files the learner should open, most important first), `check`, and three `hints` that go from a nudge to the answer. When several exercises share one folder, as in an audit, give each a `solution` list of its own solution files, so that `npm run solution` for one finding does not print the fixes for the others. A solution that deletes files (a config merged into another) lists them in `remove`: `npm run verify` deletes them from the solved copy, and `npm run solution` tells the learner to.
 5. Run `npm run verify`. Every check file must fail against the exercises and pass with the solutions copied over them.
 
 ### The check helpers
@@ -32,6 +32,16 @@ How the course fits together, and how to add to it without breaking it.
 | `withHotRunner(dir, fn)` | Runs modules through a dev server with HMR, in Node. `save(file)` resolves to `'update'` or `'full-reload'`. |
 | `fakePage()` | Just enough `document` for page modules to run under `withHotRunner`. |
 | `signal(condition, message)` | An assertion with a plain-English message and no diff. Use it whenever the value is a whole file. |
+
+Part 5's checks run Vite+ from the command line, with the helpers in `checks/support/control.ts`:
+
+| Helper | Use |
+|---|---|
+| `controlCopy(dir)` | A copy of an exercise in `.signal/runs/`, with an empty `.git` folder (Oxlint and Oxfmt skip git-ignored files, and `.signal/` is ignored), and its `workspace:*` dependencies linked. |
+| `vp(dir, args, env)` | Runs `vp` there, without the variables that switch it to its shorter output for AI agents, and with `node_modules/.bin` on the `PATH` for scripts that call `vp`. |
+| `put(copy, file, text)` | Adds a file to a copy: a mutant that the learner's config must reject. Write mutants formatted the project's way, and run `check --no-fmt`, so that only the rule under test can fail them. |
+
+`checks/support/stock.ts` uses a built library from another folder, by its package name, as its users would.
 
 Write failure messages that say what is wrong in the learner's terms ("the bundle still asks for a URL under /src/"), never only what was expected. Do not print bundles: some exercises put secrets in them on purpose.
 

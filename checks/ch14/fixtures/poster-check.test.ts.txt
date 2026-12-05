@@ -1,0 +1,13 @@
+import { expect, test } from 'vitest'
+import { printPoster } from './poster'
+
+test('the poster lists departures in the order they leave', () => {
+  const poster = printPoster('Gullwing Cove', [
+    { time: '12:00', destination: 'Larkspur Quay' },
+    { time: '8:05', destination: 'Larkspur Quay' },
+    { time: '23:59', destination: 'Larkspur Quay' },
+    { time: '0:30', destination: 'Larkspur Quay' },
+  ])
+  const times = poster.split('\n').slice(2).map((line) => line.trim().split(' ')[0])
+  expect(times).toEqual(['0:30', '8:05', '12:00', '23:59'])
+})

@@ -1,0 +1,5 @@
+<!-- How the ticket office's server renders the booking page, for reference.
+     It reads dist/.vite/manifest.json and fills in the two file names. -->
+<form id="booking">…</form>
+<link rel="stylesheet" href="/{{ manifest['src/main.ts'].css[0] }}">
+<script type="module" src="/{{ manifest['src/main.ts'].file }}"></script>
