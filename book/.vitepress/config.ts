@@ -76,19 +76,18 @@ export default defineConfig({
   themeConfig: {
     siteTitle: 'Northern Heights',
     logo: { src: '/favicon.svg', alt: '' },
-    siteTitle: 'The Northern Heights Line',
     nav: [
       { text: 'Timetable', link: '/timetable' },
       { text: 'Setup', link: '/setup' },
       { text: 'Logbook', link: '/appendix/logbook' },
+      { text: 'pardel.dev', link: 'https://www.pardel.dev' },
     ],
     sidebar: sidebar(),
     outline: { level: [2, 2], label: 'This session' },
-    socialLinks: [{ icon: 'github', link: 'https://github.com/pardel/vite-book' }],
     search: { provider: 'local' },
     docFooter: { prev: 'Previous stop', next: 'Next stop' },
     footer: {
-      message: 'The Northern Heights Line, its stations, people and PORTER are invented. Vite, Vitest, Rolldown, Oxc and Vite+ are real, and so are the commands.',
+      message: 'The Northern Heights Line and its stations are real, and closed in 1954. Its reopening, the trust, its people and PORTER are invented. Vite, Vitest, Rolldown, Oxc and Vite+ are real, and so are the commands.',
     },
   },
   vite: {
