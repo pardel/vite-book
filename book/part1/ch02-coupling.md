@@ -101,8 +101,8 @@ Your editor needs to know about the alias too, or it will underline the import. 
 Vite can import more than JavaScript. A JSON file becomes a module. This is what the dev server sends for a small JSON file:
 
 ```js
-export const name = "Larkspur Line";
-export const opened = 1871;
+export const name = "Northern Heights Line";
+export const opened = 1867;
 export const staff = {"wilf":"07700 900123"};
 export default {
   name,

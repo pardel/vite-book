@@ -13,19 +13,19 @@ describe('1.1 Departure line', () => {
   })
 
   test('formatDeparture builds the line from the example', () => {
-    const line = formatDeparture({ time: '10:42', destination: 'Saltmarsh Halt', platform: 2 }, '10:35')
-    expect(line).toBe('10:42  Saltmarsh Halt    P2  in 7 min')
+    const line = formatDeparture({ time: '10:42', destination: 'Stroud Green', platform: 2 }, '10:35')
+    expect(line).toBe('10:42  Stroud Green    P2  in 7 min')
   })
 
   test('the destination always takes exactly 16 characters', () => {
-    const short = formatDeparture({ time: '11:00', destination: 'Fernhaven', platform: 1 }, '10:00')
-    expect(short).toBe('11:00  Fernhaven         P1  in 60 min')
-    const long = formatDeparture({ time: '11:00', destination: 'Brackenbridge Junction', platform: 3 }, '10:00')
-    expect(long, 'a long name is cut to 15 characters and an ellipsis').toBe('11:00  Brackenbridge J…  P3  in 60 min')
+    const short = formatDeparture({ time: '11:00', destination: 'Highgate', platform: 1 }, '10:00')
+    expect(short).toBe('11:00  Highgate         P1  in 60 min')
+    const long = formatDeparture({ time: '11:00', destination: 'Alexandra Palace', platform: 3 }, '10:00')
+    expect(long, 'a long name is cut to 15 characters and an ellipsis').toBe('11:00  Alexandra Palace J…  P3  in 60 min')
   })
 
   test('the status says Due, then Departed', () => {
-    const at = (now: string) => formatDeparture({ time: '10:42', destination: 'Gullwing Cove', platform: 1 }, now)
+    const at = (now: string) => formatDeparture({ time: '10:42', destination: 'Crouch End', platform: 1 }, now)
     expect(at('10:40'), 'two minutes to go').toMatch(/in 2 min$/)
     expect(at('10:41'), 'one minute to go').toMatch(/  Due$/)
     expect(at('10:42'), 'leaving now').toMatch(/  Due$/)

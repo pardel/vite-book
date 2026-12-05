@@ -5,7 +5,7 @@ chapter: 1
 # First light
 
 ::: mission
-The departure boards at Larkspur Quay are dark. By the end of this session one of them shows today's trains, the website has a second page, and you know why the site PORTER set up never gets past "Loading".
+The departure boards at Finsbury Park are dark. By the end of this session one of them shows today's trains, the website has a second page, and you know why the site PORTER set up never gets past "Loading".
 
 **You will learn:** what Vite is, why `index.html` sits at the top of a project, what the dev server does with each request, how a build differs, and where configuration goes.
 
@@ -41,11 +41,11 @@ In a Vite project, `index.html` lives at the top of the project, not tucked away
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Larkspur Quay · Departures</title>
+    <title>Finsbury Park · Departures</title>
   </head>
   <body>
     <main class="board">
-      <h1>Larkspur Quay <span>Departures</span></h1>
+      <h1>Finsbury Park <span>Departures</span></h1>
       <pre id="departures">The board is warming up…</pre>
     </main>
     <script type="module" src="/src/main.ts"></script>
@@ -277,7 +277,7 @@ For the first one, `npm run yard 1.1` shows the board in your browser. Leave it 
 I have modernised the website's front page while you were busy. It loads instantly in the dev server, and `vite build` completes successfully, as you can see: `✓ built in 80ms`. I recommend we deploy it at once.
 :::
 
-Edie deployed it. Ten minutes later she rang you from the booking hall at Larkspur Quay: the website says "Loading the Larkspur Line…" and nothing else, on every phone she has tried. On PORTER's screen, in the dev server, it looks perfect.
+Edie deployed it. Ten minutes later she rang you from the booking hall at Finsbury Park: the website says "Loading the Northern Heights Line…" and nothing else, on every phone she has tried. On PORTER's screen, in the dev server, it looks perfect.
 
 Here is PORTER's `index.html`. One line is wrong.
 
@@ -289,11 +289,11 @@ Here is PORTER's `index.html`. One line is wrong.
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Larkspur Line</title>
+    <title>Northern Heights Line</title>
     <script src="/src/main.ts" defer></script>
   </head>
   <body>
-    <main id="app">Loading the Larkspur Line…</main>
+    <main id="app">Loading the Northern Heights Line…</main>
   </body>
 </html>
 ```

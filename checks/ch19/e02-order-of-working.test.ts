@@ -5,9 +5,9 @@ const dir = exercise('ch19/e02-order-of-working')
 const SUMMER = {
   edition: '2027.2',
   departures: [
-    { time: '07:15', to: 'BBJ' },
-    { time: '10:15', to: 'BBJ' },
-    { time: '13:30', to: 'LKQ' },
+    { time: '07:15', to: 'APL' },
+    { time: '10:15', to: 'APL' },
+    { time: '13:30', to: 'FPK' },
   ],
 }
 

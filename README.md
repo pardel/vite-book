@@ -1,8 +1,10 @@
-# The Larkspur Line
+# The Northern Heights Line
 
 A hands-on course in **Vite**, **Vitest** and **Vite+** for programmers who want to use their build tools with understanding and, just as much, to judge tooling code they did not write.
 
-The Larkspur Line is a nineteen-mile coastal railway reopening after forty years. You are its first web engineer. You build its departure boards, website and ticket office one short session at a time, and you review the patches written by PORTER, the railway's well-read and slightly out-of-date AI assistant. PORTER's code always builds. It is not always right.
+The Northern Heights Line is a north London railway, closed to passengers in 1954 and, in this story, reopening after seventy years. You are its first web engineer. You build its departure boards, website and ticket office one short session at a time, and you review the patches written by PORTER, the railway's well-read and slightly out-of-date AI assistant. PORTER's code always builds. It is not always right.
+
+The line is real: the Northern Heights ran from Finsbury Park through Highgate to Alexandra Palace, and its track is now the Parkland Walk. Everything else is invented: the trust, its people, the reopening, and the line's distances, fares and timetables.
 
 **Read the book:** <https://pardel.github.io/vite-book/>
 

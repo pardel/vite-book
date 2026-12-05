@@ -345,7 +345,7 @@ export async function withStationServer<T>(dir: string, fn: (served: Served) => 
   const { mkdtempSync } = await import('node:fs')
   const { tmpdir } = await import('node:os')
   const { pathToFileURL } = await import('node:url')
-  const dist = mkdtempSync(join(tmpdir(), 'larkspur-dist-'))
+  const dist = mkdtempSync(join(tmpdir(), 'northern-heights-dist-'))
   try {
     const build = await buildExercise(dir, { write: true, config: { build: { outDir: dist, emptyOutDir: true } } })
     if (build.error) throw new Error(`The build failed: ${build.error}`)

@@ -13,7 +13,7 @@ describe('17.2 The station list', () => {
       }
     })
     signal(!('error' in mod), `importing virtual:stations failed: ${'error' in mod ? mod.error : ''}. The plugin needs a resolveId hook and a load hook`)
-    expect((mod as { stations?: unknown }).stations, 'stations').toEqual(['BBJ', 'LKQ', 'SMH'])
+    expect((mod as { stations?: unknown }).stations, 'stations').toEqual(['APL', 'FPK', 'SGR'])
   })
 
   test('the virtual module has an id that starts with \\0', async () => {
@@ -25,6 +25,6 @@ describe('17.2 The station list', () => {
   test('the site builds, with the station list in it', async () => {
     const result = await buildExercise(dir)
     signal(!result.error, `vite build failed: ${result.error}`)
-    signal(/"BBJ",\s*"LKQ",\s*"SMH"|`BBJ`,\s*`LKQ`,\s*`SMH`|'BBJ',\s*'LKQ',\s*'SMH'/.test(result.js()), 'the built page does not contain the three station codes in order')
+    signal(/"APL",\s*"FPK",\s*"SGR"|`APL`,\s*`FPK`,\s*`SGR`|'APL',\s*'FPK',\s*'SGR'/.test(result.js()), 'the built page does not contain the three station codes in order')
   })
 })

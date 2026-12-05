@@ -8,9 +8,9 @@ describe('20.5 The stand-in feed', () => {
   test('a station with a fixture gets its departures', async () => {
     await withDevServer(dir, (server) =>
       onPort(server, async (get) => {
-        const lkq = await get('/api/departures/LKQ')
-        signal(lkq.status === 200 && lkq.type.includes('application/json'), `GET /api/departures/LKQ answered ${lkq.status || 'nothing'} ${lkq.type}`)
-        expect(JSON.parse(lkq.body)[0].to).toBe('Brackenbridge Junction')
+        const lkq = await get('/api/departures/FPK')
+        signal(lkq.status === 200 && lkq.type.includes('application/json'), `GET /api/departures/FPK answered ${lkq.status || 'nothing'} ${lkq.type}`)
+        expect(JSON.parse(lkq.body)[0].to).toBe('Alexandra Palace')
       }),
     )
   })
@@ -18,10 +18,10 @@ describe('20.5 The stand-in feed', () => {
   test('a station without one is a 404, as the real feed answers', async () => {
     await withDevServer(dir, (server) =>
       onPort(server, async (get) => {
-        const smh = await get('/api/departures/SMH')
+        const smh = await get('/api/departures/SGR')
         signal(
           smh.status === 404,
-          `GET /api/departures/SMH answered ${smh.status || 'nothing'}${smh.type ? `, ${smh.type}` : ''}, not 404: next() hands it to Vite, which answers unknown paths with index.html`,
+          `GET /api/departures/SGR answered ${smh.status || 'nothing'}${smh.type ? `, ${smh.type}` : ''}, not 404: next() hands it to Vite, which answers unknown paths with index.html`,
         )
         signal(smh.type.includes('application/json'), `the 404 should be JSON, as the feed's are, not ${smh.type || 'nothing'}`)
       }),

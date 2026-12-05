@@ -11,7 +11,7 @@ const ID = 'virtual:stations'
 export function stationList(): Plugin {
   let folder = ''
   return {
-    name: 'larkspur:stations',
+    name: 'northern-heights:stations',
     configResolved(config) {
       folder = join(config.root, 'src/timetables')
     },

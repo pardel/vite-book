@@ -2,8 +2,8 @@ import { describe, expect, test } from 'vitest'
 import { singleFare } from './fares'
 
 describe('singleFare', () => {
-  test('Larkspur Quay to Brackenbridge Junction is £4.44', () => {
-    expect(singleFare('LKQ', 'BBJ')).toBe(444)
+  test('Finsbury Park to Alexandra Palace is £4.44', () => {
+    expect(singleFare('FPK', 'APL')).toBe(444)
   })
 
   test.todo('costs the same in either direction')

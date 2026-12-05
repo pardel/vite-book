@@ -34,7 +34,7 @@ describe('26.2 Two builds', () => {
     const { renderProductionPage } = await fresh<{ renderProductionPage: (dist: string, url: string) => Promise<Page> }>(dir, 'server/prod.js')
     const home = await renderProductionPage(dist, '/')
     signal(home.status === 200, `renderProductionPage(dist, '/') returned status ${home.status}`)
-    signal(app(home.html).includes('Departures from Larkspur Quay'), 'the production page has no board inside <main id="app">')
+    signal(app(home.html).includes('Departures from Finsbury Park'), 'the production page has no board inside <main id="app">')
     signal(/\/assets\/[\w-]+\.js/.test(home.html), 'the production page should load the hashed script from /assets/: use dist/client/index.html as the template')
     signal(!home.html.includes('/@vite/client'), 'the production page has the dev server\'s client in it')
     const xyz = await renderProductionPage(dist, '/XYZ')

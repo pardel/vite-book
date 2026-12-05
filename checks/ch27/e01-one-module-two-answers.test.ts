@@ -9,16 +9,16 @@ describe('27.1 One module, two answers', () => {
       const feed = await server.environments.ssr.runner.import('virtual:feed')
       let trains
       try {
-        trains = await feed.departures('LKQ')
+        trains = await feed.departures('FPK')
       } catch (error) {
-        signal(false, `departures('LKQ') failed in the ssr environment: ${error instanceof Error ? error.message : error}`)
+        signal(false, `departures('FPK') failed in the ssr environment: ${error instanceof Error ? error.message : error}`)
       }
-      expect(trains, "departures('LKQ') on the server").toEqual([
-        { time: '07:15', to: 'Brackenbridge Junction', expected: '07:22' },
-        { time: '08:45', to: 'Saltmarsh Halt', expected: '08:45' },
+      expect(trains, "departures('FPK') on the server").toEqual([
+        { time: '07:15', to: 'Alexandra Palace', expected: '07:22' },
+        { time: '08:45', to: 'Stroud Green', expected: '08:45' },
       ])
       const { render } = await server.environments.ssr.runner.import('/src/entry-server.ts')
-      signal((await render()).includes('07:15 to Brackenbridge Junction'), 'the server-rendered board has no departures')
+      signal((await render()).includes('07:15 to Alexandra Palace'), 'the server-rendered board has no departures')
     })
   })
 

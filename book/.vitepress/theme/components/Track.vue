@@ -15,14 +15,14 @@ const done = computed(() => isDone(id.value))
 </script>
 
 <template>
-  <label v-if="exercise" class="lk-track" :class="{ 'is-done': done }">
+  <label v-if="exercise" class="nh-track" :class="{ 'is-done': done }">
     <input type="checkbox" :checked="done" @change="setDone(id, ($event.target as HTMLInputElement).checked)" />
-    <span class="lk-track-lamp" aria-hidden="true" />
-    <span class="lk-track-text">
+    <span class="nh-track-lamp" aria-hidden="true" />
+    <span class="nh-track-text">
       <strong>{{ exercise.id }} {{ exercise.title }}</strong>
-      <span class="lk-track-file"><code>{{ exercise.dir }}/{{ exercise.edit[0] }}</code></span>
-      <span class="lk-track-run"><code>npm run check {{ exercise.id }}</code> &middot; tick when it is green</span>
+      <span class="nh-track-file"><code>{{ exercise.dir }}/{{ exercise.edit[0] }}</code></span>
+      <span class="nh-track-run"><code>npm run check {{ exercise.id }}</code> &middot; tick when it is green</span>
     </span>
   </label>
-  <p v-else class="lk-feedback is-wrong">Unknown exercise {{ ex }}</p>
+  <p v-else class="nh-feedback is-wrong">Unknown exercise {{ ex }}</p>
 </template>

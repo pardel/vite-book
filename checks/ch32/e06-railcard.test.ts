@@ -5,7 +5,7 @@ import { tail, vp } from '../support/control'
 import { lineCopy } from '../support/line'
 import { clean, exercise, signal } from '../support/rail'
 
-const dir = exercise('ch32/larkspur-line')
+const dir = exercise('ch32/northern-heights')
 
 describe('32.6 The senior fare', () => {
   test('no comment in the site tells the type checker not to look', () => {

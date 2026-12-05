@@ -255,7 +255,7 @@ jobs:
 The coverage job has been failing at 61% against a 95% threshold since we added Delay Repay. `delay-repay.ts` is legacy code, carried over from the old booking system, and hard to test, so I have excluded it from the coverage survey. Coverage is now 100% and the build is green.
 :::
 
-In March, the Larkspur Line received a letter from the rail regulator. Over the winter, 214 passengers whose trains were exactly an hour late had claimed Delay Repay, and every one had been paid half their fare instead of all of it.
+In March, the Northern Heights Line received a letter from the rail regulator. Over the winter, 214 passengers whose trains were exactly an hour late had claimed Delay Repay, and every one had been paid half their fare instead of all of it.
 
 Here is the config PORTER changed. One line is wrong.
 

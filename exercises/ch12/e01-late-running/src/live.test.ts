@@ -3,7 +3,7 @@ import { CancelledError, minutesLate } from './live'
 
 describe('minutesLate', () => {
   test('the 07:15 is seven minutes late', async () => {
-    expect(await minutesLate('07:15 LKQ')).toBe(7)
+    expect(await minutesLate('07:15 FPK')).toBe(7)
   })
 
   test.todo('an early train is on time')

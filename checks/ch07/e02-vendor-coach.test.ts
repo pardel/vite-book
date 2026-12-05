@@ -18,7 +18,7 @@ describe('7.2 The vendor coach', () => {
   test('the timetable code is not in the vendor chunk, and date-fns is not in the app chunk', async () => {
     const out = await buildExercise(dir)
     const [vendor] = out.names(/^assets\/vendor-[\w-]+\.js$/)
-    signal(!out.file(vendor ?? '').includes('Saltmarsh Halt'), 'the timetable is in the vendor chunk, so it will change every week')
+    signal(!out.file(vendor ?? '').includes('Stroud Green'), 'the timetable is in the vendor chunk, so it will change every week')
     const others = out.names(/\.js$/).filter((name) => name !== vendor)
     const mixed = others.filter((name) => out.file(name).includes(DATE_FNS))
     expect(mixed, 'chunks other than vendor that contain date-fns').toEqual([])
@@ -27,7 +27,7 @@ describe('7.2 The vendor coach', () => {
   test('changing the timetable leaves the vendor chunk with the same name', async () => {
     const before = await buildExercise(dir)
     const after = await buildExercise(dir, {
-      config: { plugins: [{ name: 'edit-timetable', transform: (code, id) => (id.endsWith('timetable.ts') ? code.replace('Saltmarsh Halt', 'Gullwing Cove') : undefined) }] },
+      config: { plugins: [{ name: 'edit-timetable', transform: (code, id) => (id.endsWith('timetable.ts') ? code.replace('Stroud Green', 'Crouch End') : undefined) }] },
     })
     const vendor = (out: typeof before) => out.names(/^assets\/vendor-[\w-]+\.js$/)[0]
     signal(vendor(before), 'there is no vendor chunk')

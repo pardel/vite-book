@@ -7,7 +7,7 @@ beforeEach(async () => {
 })
 
 test('the sign for the next train', async () => {
-  drawSign(document.body, { platform: 2, time: '07:15', destination: 'Brackenbridge Junction' })
+  drawSign(document.body, { platform: 2, time: '07:15', destination: 'Alexandra Palace' })
   // Wait for the sign's font, or the photograph may be taken before it arrives.
   await document.fonts.ready
   const sign = page.getByRole('region', { name: 'Platform 2' })
@@ -16,7 +16,7 @@ test('the sign for the next train', async () => {
 })
 
 test('the sign for a cancelled train', async () => {
-  drawSign(document.body, { platform: 1, time: '11:45', destination: 'Brackenbridge Junction', cancelled: true })
+  drawSign(document.body, { platform: 1, time: '11:45', destination: 'Alexandra Palace', cancelled: true })
   await document.fonts.ready
   await expect(page.getByRole('region', { name: 'Platform 1' })).toMatchScreenshot('cancelled')
 })

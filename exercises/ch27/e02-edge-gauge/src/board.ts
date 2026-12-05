@@ -1,8 +1,8 @@
 import { DEPARTURES, NAMES } from './departures'
 
-/** The station a page is for: / is Larkspur Quay, /BBJ is Brackenbridge Junction. */
+/** The station a page is for: / is Finsbury Park, /APL is Alexandra Palace. */
 export function stationFor(path: string): string {
-  return path.replace(/^\//, '').split(/[/?#]/)[0].toUpperCase() || 'LKQ'
+  return path.replace(/^\//, '').split(/[/?#]/)[0].toUpperCase() || 'FPK'
 }
 
 /** The departure board for a station, as HTML, or null if there is no such station. */

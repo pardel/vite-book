@@ -233,7 +233,7 @@ Here is PORTER's `package.json`. The problem is in more than one line.
 
 ```json:line-numbers
 {
-  "name": "larkspur-fares",
+  "name": "northern-heights-fares",
   "private": true,
   "type": "module",
   "scripts": {

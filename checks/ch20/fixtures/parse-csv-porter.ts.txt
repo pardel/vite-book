@@ -4,7 +4,7 @@
  * - the first line names the columns;
  * - blank lines are skipped, and every value is trimmed;
  * - a value with a comma in it is written in double quotes:
- *   "Saltmarsh Halt, for the ferry".
+ *   "Alexandra Palace, for the exhibition".
  */
 export function parseCsv(text: string): Record<string, string>[] {
   const [header, ...lines] = text.split(/\r?\n/).filter((line) => line.trim() !== '')

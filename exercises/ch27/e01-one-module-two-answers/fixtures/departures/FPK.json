@@ -1,0 +1,4 @@
+[
+  { "time": "07:15", "to": "Alexandra Palace", "expected": "07:22" },
+  { "time": "08:45", "to": "Stroud Green", "expected": "08:45" }
+]

@@ -1,7 +1,7 @@
 // Fares for the whole line. The ticket office uses the full table; the
 // website only formats single fares.
 
-const stations = ['Larkspur Quay', 'Saltmarsh Halt', 'Gullwing Cove', 'Fernhaven', 'Upper Larkspur', 'Brackenbridge Junction']
+const stations = ['Finsbury Park', 'Stroud Green', 'Crouch End', 'Highgate', 'Muswell Hill', 'Alexandra Palace']
 const miles = [0, 3.5, 7.25, 11, 15.5, 19]
 const concessions = ['Adult', 'Child (5 to 15)', 'Senior Railcard', 'Family Railcard', 'Volunteer pass']
 

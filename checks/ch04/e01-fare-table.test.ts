@@ -21,7 +21,7 @@ describe('4.1 The fare table', () => {
       await hot.save('src/fares.ts')
       const table = page.element('#fares')!
       expect(table.writes, 'times the fare table was drawn').toBe(2)
-      signal(table.innerHTML.includes('Brackenbridge Junction'), 'the redrawn table should list the fares')
+      signal(table.innerHTML.includes('Alexandra Palace'), 'the redrawn table should list the fares')
       expect(
         page.queries,
         'main.ts ran again from the top. Accept the update to ./fares and redraw the table, instead of re-running the whole page',

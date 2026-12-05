@@ -2,16 +2,18 @@
 title: Welcome to the line
 ---
 
-<div class="lk-hero">
-<div class="lk-hero-text">
-<p class="lk-hero-eyebrow">A course in 33 short sessions</p>
-<p class="lk-hero-title">The Larkspur Line</p>
-<p class="lk-hero-tag">Learn Vite, Vitest and Vite+ by reopening a railway, and by reviewing the code its assistant writes.</p>
+<div class="nh-hero">
+<div class="nh-hero-text">
+<p class="nh-hero-eyebrow">A course in 33 short sessions</p>
+<p class="nh-hero-title">The Northern Heights Line</p>
+<p class="nh-hero-tag">Learn Vite, Vitest and Vite+ by reopening a railway, and by reviewing the code its assistant writes.</p>
 </div>
-<img src="/hero.svg" alt="A blue train crossing a stone viaduct above the sea at dawn, with larkspur flowers in the foreground">
+<img src="/hero.svg" alt="A blue train crossing a brick viaduct above the rooftops of north London at dawn, with Alexandra Palace and its mast on the hill beyond">
 </div>
 
-The **Larkspur Line** ran nineteen miles along the coast, from the harbour at Larkspur Quay to the main line at Brackenbridge Junction. It closed in 1983. A trust of volunteers has spent eleven years putting the track back, and the line reopens to passengers in the spring.
+The **Northern Heights Line** climbed out of Finsbury Park, through Stroud Green and Crouch End to Highgate, and on across the hills of north London to Muswell Hill and Alexandra Palace. Steam trains worked it for over eighty years. In the 1930s it was to become part of the Underground, but the war stopped the work, and the last passenger train ran in 1954. The track became a footpath, the Parkland Walk.
+
+In this story, a trust of volunteers has spent eleven years putting the track back, and the line reopens to passengers in the spring.
 
 The trust has a general manager, Edie Marsh, a retired signalman called Wilf who knows every rule in the book, and two hundred volunteers. It has never had a web engineer. You are the first.
 
@@ -20,7 +22,7 @@ There is a lot to build: departure boards for six stations, a website with the t
 You will not be working alone.
 
 ::: porter
-Good morning. I am PORTER, the Passenger Operations, Rostering, Timetables and Enquiries Robot. I have read every manual this railway has printed since 1871, and a great deal about JavaScript. I have taken the liberty of setting up the website while you were travelling. It builds without errors.
+Good morning. I am PORTER, the Passenger Operations, Rostering, Timetables and Enquiries Robot. I have read every manual this railway has printed since 1867, and a great deal about JavaScript. I have taken the liberty of setting up the website while you were travelling. It builds without errors.
 :::
 
 PORTER is quick, polite and tireless. It learned from an enormous archive, and the archive is not all recent. Its code always builds. It is not always right, and it is often written for tools as they were three or four years ago. Your name goes on every change PORTER makes, so you will learn to read its work the way Wilf reads a signalling diagram: line by line, asking what each part actually does.

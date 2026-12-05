@@ -23,7 +23,7 @@ const say = vi.fn()
 announce(rows, say)
 
 expect(say).toHaveBeenCalledTimes(1)
-expect(say).toHaveBeenCalledWith('The 07:15 to Brackenbridge Junction is delayed by 7 minutes.')
+expect(say).toHaveBeenCalledWith('The 07:15 to Alexandra Palace is delayed by 7 minutes.')
 ```
 
 The announcer was written to take `say` as an argument, which is what made it easy to test: the test passes a stand-in, and the platform passes the real public address system. When you can arrange code like that, do: it needs no tools beyond `vi.fn()`.
@@ -77,8 +77,8 @@ vi.mock('./live', async (importOriginal) => ({
 }))
 
 test('shows a cancelled train as cancelled', async () => {
-  vi.mocked(minutesLate).mockRejectedValueOnce(new CancelledError('11:45 LKQ is cancelled'))
-  expect(await boardRows(['11:45 LKQ'])).toEqual([{ service: '11:45 LKQ', status: 'Cancelled' }])
+  vi.mocked(minutesLate).mockRejectedValueOnce(new CancelledError('11:45 FPK is cancelled'))
+  expect(await boardRows(['11:45 FPK'])).toEqual([{ service: '11:45 FPK', status: 'Cancelled' }])
 })
 ```
 
@@ -132,9 +132,9 @@ The test file already replaces the feed. Write the four tests. The check runs th
 Sometimes the thing to replace is a method on an object that already exists, such as `fetch` on `globalThis`, or `Date.now`. `vi.spyOn` wraps it in place:
 
 ```ts
-const fetch = vi.spyOn(globalThis, 'fetch').mockResolvedValue(Response.json([{ to: 'BBJ', price: 300 }]))
-await faresFrom('GWC')
-expect(fetch).toHaveBeenCalledWith('https://tickets.larkspurline.org.uk/api/fares?from=GWC')
+const fetch = vi.spyOn(globalThis, 'fetch').mockResolvedValue(Response.json([{ to: 'APL', price: 300 }]))
+await faresFrom('CRE')
+expect(fetch).toHaveBeenCalledWith('https://tickets.northern-heights.example/api/fares?from=CRE')
 ```
 
 Without a `mock…` call, a spy calls the real method and records the call. With one, it replaces it.
@@ -201,21 +201,21 @@ import { expect, test, vi } from 'vitest'
 import { PRINTED_FARES } from './printed-fares'
 import { faresFrom } from './tickets'
 
-const TODAY = [{ to: 'BBJ', price: 300 }]
+const TODAY = [{ to: 'APL', price: 300 }]
 
 test('falls back to the printed fares when the ticketing site is down', async () => {
   vi.spyOn(globalThis, 'fetch').mockRejectedValue(new TypeError('fetch failed'))
-  expect(await faresFrom('GWC')).toEqual(PRINTED_FARES.GWC)
+  expect(await faresFrom('CRE')).toEqual(PRINTED_FARES.CRE)
 })
 
 test("shows today's fares from the ticketing site", async () => {
   vi.mocked(fetch).mockResolvedValueOnce(Response.json(TODAY))
-  expect(await faresFrom('GWC')).toEqual(TODAY)
+  expect(await faresFrom('CRE')).toEqual(TODAY)
 })
 
 test('asks the ticketing site for the right station', async () => {
-  await faresFrom('SMH')
-  expect(fetch).toHaveBeenCalledWith('https://tickets.larkspurline.org.uk/api/fares?from=SMH')
+  await faresFrom('SGR')
+  expect(fetch).toHaveBeenCalledWith('https://tickets.northern-heights.example/api/fares?from=SGR')
 })
 ```
 
@@ -241,8 +241,8 @@ Each test should create the stand-ins it uses, and the project should put spies 
 ```ts
 test('asks the ticketing site for the right station', async () => {
   const fetch = vi.spyOn(globalThis, 'fetch').mockResolvedValue(Response.json(TODAY))
-  await faresFrom('SMH')
-  expect(fetch).toHaveBeenCalledWith('https://tickets.larkspurline.org.uk/api/fares?from=SMH')
+  await faresFrom('SGR')
+  expect(fetch).toHaveBeenCalledWith('https://tickets.northern-heights.example/api/fares?from=SGR')
 })
 ```
 

@@ -16,7 +16,7 @@ describe('23.1 Tasks', () => {
     signal(run.code === 0, `vp run site failed:\n${tail(run)}`)
     signal(existsSync(join(c, 'dist/index.html')), 'vp run site did not build the site into dist/')
     signal(existsSync(join(c, 'dist/timetable.json')), 'dist/ has no timetable.json: the timetable task must run before the build, which copies public/')
-    signal(timetable().LKQ?.length === 2, 'dist/timetable.json does not have the two departures from LKQ')
+    signal(timetable().FPK?.length === 2, 'dist/timetable.json does not have the two departures from FPK')
   })
 
   test('the second run replays both tasks from the cache', () => {
@@ -34,9 +34,9 @@ describe('23.1 Tasks', () => {
   })
 
   test('a changed CSV file runs both tasks again', () => {
-    writeFileSync(join(c, 'data/LKQ.csv'), 'time,to,platform\n09:12,Bramble Junction,1\n09:40,Saltmarsh Halt,2\n10:05,Bramble Junction,1\n')
+    writeFileSync(join(c, 'data/FPK.csv'), 'time,to,platform\n09:12,Cranley Gardens,1\n09:40,Stroud Green,2\n10:05,Cranley Gardens,1\n')
     const run = vp(c, ['run', 'site'])
-    signal(/cache miss: 'data\/LKQ\.csv' modified/.test(run.output), `after data/LKQ.csv changed, the timetable task should run again:\n${tail(run)}`)
-    signal(timetable().LKQ?.length === 3, 'the built timetable.json does not have the new departure')
+    signal(/cache miss: 'data\/FPK\.csv' modified/.test(run.output), `after data/FPK.csv changed, the timetable task should run again:\n${tail(run)}`)
+    signal(timetable().FPK?.length === 3, 'the built timetable.json does not have the new departure')
   })
 })

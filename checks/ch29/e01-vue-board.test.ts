@@ -25,7 +25,7 @@ describe('29.1 A Vue board', () => {
   test('the board shows the first four trains, earliest first', async () => {
     const html = await draw({ departures: DEPARTURES })
     signal(/<table class="board"/.test(html), `the board has no <table class="board">: ${html.slice(0, 120)}`)
-    expect(rows(html), 'the rows of the board').toEqual(['|07:15|Brackenbridge Junction|2|', '|08:45|Saltmarsh Halt|1|', '|10:15|Gullwing Cove|2|', '|11:45|Brackenbridge Junction|2|'])
+    expect(rows(html), 'the rows of the board').toEqual(['|07:15|Alexandra Palace|2|', '|08:45|Stroud Green|1|', '|10:15|Crouch End|2|', '|11:45|Alexandra Palace|2|'])
   })
 
   test('limit says how many', async () => {

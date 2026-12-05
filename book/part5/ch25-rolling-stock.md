@@ -5,7 +5,7 @@ chapter: 25
 # Rolling stock for others
 
 ::: mission
-Two neighbouring railways sell Larkspur tickets, and both want the fares library: Fernhaven, whose ticket machines run an old Node program that uses `require()`, and Saltmarsh, whose new site is TypeScript and ES modules. A library on npm is rolling stock that runs on other people's lines. It has to fit their track, and arrive with everything it needs, and nothing it does not.
+Two neighbouring railways sell Northern Heights tickets, and both want the fares library: Edgware, whose ticket machines run an old Node program that uses `require()`, and High Barnet, whose new site is TypeScript and ES modules. A library on npm is rolling stock that runs on other people's lines. It has to fit their track, and arrive with everything it needs, and nothing it does not.
 
 **You will learn:** how building a library differs from building an app, what `vp pack` builds, ES modules and CommonJS, type declarations, what a `package.json` `exports` map is, which dependencies a library bundles, and how to check a package before it is published.
 
@@ -40,7 +40,7 @@ Out of the box, `vp pack` builds `src/index.ts` into `dist/`, as an ES module, f
 
 ## Formats
 
-**ES modules** (`import` and `export`) are JavaScript's own module system, and what every current tool and runtime uses. **CommonJS** (`require()` and `module.exports`) is Node's older one, and plenty of code still uses it, Fernhaven's ticket machines included.
+**ES modules** (`import` and `export`) are JavaScript's own module system, and what every current tool and runtime uses. **CommonJS** (`require()` and `module.exports`) is Node's older one, and plenty of code still uses it, Edgware's ticket machines included.
 
 ```ts
 pack: {
@@ -66,7 +66,7 @@ pack: {
 
 ## The exports map
 
-A user writes `import { priceFor } from '@larkspur/fares'`. The package's `package.json` says which file that is, in its **`exports`** map:
+A user writes `import { priceFor } from '@northern-heights/fares'`. The package's `package.json` says which file that is, in its **`exports`** map:
 
 ```json
 {
@@ -83,9 +83,9 @@ A user writes `import { priceFor } from '@larkspur/fares'`. The package's `packa
 }
 ```
 
-- **`"."`** is the package itself. Other keys are **subpaths**, such as `@larkspur/fares/zones`.
+- **`"."`** is the package itself. Other keys are **subpaths**, such as `@northern-heights/fares/zones`.
 - **`import`** and **`require`** are **conditions**: which file to use, depending on how it was asked for. Others include `types`, `browser`, `node` and `default`.
-- **Anything not in the map cannot be imported.** `@larkspur/fares/dist/zones.mjs` fails, because the map does not list it, which is how a library keeps its internals private. That is what blocked the deep import in Chapter 24.
+- **Anything not in the map cannot be imported.** `@northern-heights/fares/dist/zones.mjs` fails, because the map does not list it, which is how a library keeps its internals private. That is what blocked the deep import in Chapter 24.
 - **`main`, `module` and `types`** are older fields, for tools that do not read `exports`.
 
 The map names files, by hand, that a build writes. Every path in it has to match the build, exactly, and nothing checks that by default. `exports: true` in the `pack` block writes the map from what was built, every time.
@@ -152,13 +152,13 @@ A library lists `react` in `devDependencies` and in `peerDependencies`. What doe
 I have moved the fares library from Vite's library mode to `vp pack`, which is faster and writes better type declarations. The `package.json` is unchanged, so nothing changes for the railways that use it. The build passes, and I have published 2.1.0.
 :::
 
-Saltmarsh upgraded the next morning, and their site would not start:
+High Barnet upgraded the next morning, and their site would not start:
 
 ```text
-Error [ERR_MODULE_NOT_FOUND]: Cannot find module '…/node_modules/@larkspur/fares/dist/index.js'
+Error [ERR_MODULE_NOT_FOUND]: Cannot find module '…/node_modules/@northern-heights/fares/dist/index.js'
 ```
 
-Their type check had failed too: `Could not find a declaration file for module '@larkspur/fares'`. Fernhaven, who use `require()`, noticed nothing.
+Their type check had failed too: `Could not find a declaration file for module '@northern-heights/fares'`. Edgware, who use `require()`, noticed nothing.
 
 Here is the `package.json` PORTER kept.
 
@@ -166,9 +166,9 @@ Here is the `package.json` PORTER kept.
 
 ```json:line-numbers
 {
-  "name": "@larkspur/fares",
+  "name": "@northern-heights/fares",
   "version": "2.1.0",
-  "description": "Fares for the Larkspur Line and its neighbours.",
+  "description": "Fares for the Northern Heights Line and its neighbours.",
   "files": [
     "dist"
   ],
@@ -194,7 +194,7 @@ Here is the `package.json` PORTER kept.
 
 - **`import`** (line 14) points at `index.js`, which does not exist: every ES module user fails to start.
 - **`types`** (lines 10 and 13) points at `index.d.ts`, which does not exist, so TypeScript finds no types for the package. With `strict`, that is an error. Without it, the package is silently `any`, and every check on the library's arguments stops.
-- **`require`** (line 15) happens to be right, because the old build also called its CommonJS file `index.cjs`. That is why Fernhaven noticed nothing.
+- **`require`** (line 15) happens to be right, because the old build also called its CommonJS file `index.cjs`. That is why Edgware noticed nothing.
 
 And nothing failed before publishing, because nothing looked. `vp pack` builds what its config says, and does not read the map:
 

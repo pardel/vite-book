@@ -48,7 +48,7 @@ onMounted(() => {
     }
     return { html, correct, why }
   })
-  list.classList.add('lk-quiz-source')
+  list.classList.add('nh-quiz-source')
 })
 
 function choose(index: number) {
@@ -80,22 +80,22 @@ const feedback = computed(() => {
 </script>
 
 <template>
-  <div class="lk-quiz" :class="{ 'is-solved': solved }">
-    <p class="lk-quiz-label">Checkpoint</p>
-    <div ref="body" class="lk-quiz-body"><slot /></div>
-    <div v-if="options.length" class="lk-quiz-options">
+  <div class="nh-quiz" :class="{ 'is-solved': solved }">
+    <p class="nh-quiz-label">Checkpoint</p>
+    <div ref="body" class="nh-quiz-body"><slot /></div>
+    <div v-if="options.length" class="nh-quiz-options">
       <button
         v-for="(option, i) in options"
         :key="i"
         type="button"
-        class="lk-quiz-option"
+        class="nh-quiz-option"
         :class="{ 'is-right': solved && option.correct, 'is-wrong': wrong.has(i) && !solved }"
         :disabled="solved"
         @click="choose(i)"
         v-html="option.html"
       />
     </div>
-    <div v-if="feedback" class="lk-feedback" :class="`is-${feedback.kind}`" role="status">
+    <div v-if="feedback" class="nh-feedback" :class="`is-${feedback.kind}`" role="status">
       <strong>{{ feedback.kind === 'right' ? 'Correct.' : 'Not quite.' }}</strong>
       <span v-html="' ' + feedback.html" />
     </div>

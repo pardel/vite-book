@@ -13,10 +13,10 @@ import type { Plugin } from 'vite'
  */
 export function feedStub(fixtures: string): Plugin {
   return {
-    name: 'larkspur:feed-stub',
+    name: 'northern-heights:feed-stub',
     apply: 'serve',
     configureServer(server) {
-      // Mounted at a path, so req.url is what comes after it: "/LKQ".
+      // Mounted at a path, so req.url is what comes after it: "/FPK".
       server.middlewares.use('/api/departures', (req, res, next) => {
         const code = (req.url ?? '').replace(/^\//, '').split('?')[0]
         if (!/^[A-Z]{3}$/.test(code)) return next()

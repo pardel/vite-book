@@ -8,7 +8,7 @@ export default defineConfig({
     // The widget is published from packages/next-trains. Here, use the
     // build in that folder: run `npm run build:widget` first.
     alias: {
-      '@larkspur/next-trains': fileURLToPath(new URL('./packages/next-trains/dist/index.js', import.meta.url)),
+      '@northern-heights/next-trains': fileURLToPath(new URL('./packages/next-trains/dist/index.js', import.meta.url)),
     },
   },
 })

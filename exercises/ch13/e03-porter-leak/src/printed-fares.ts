@@ -6,12 +6,12 @@ export interface Fare {
 }
 
 export const PRINTED_FARES: Record<string, Fare[]> = {
-  GWC: [
-    { to: 'LKQ', price: 264 },
-    { to: 'BBJ', price: 318 },
+  CRE: [
+    { to: 'FPK', price: 264 },
+    { to: 'APL', price: 318 },
   ],
-  SMH: [
-    { to: 'LKQ', price: 192 },
-    { to: 'BBJ', price: 390 },
+  SGR: [
+    { to: 'FPK', price: 192 },
+    { to: 'APL', price: 390 },
   ],
 }

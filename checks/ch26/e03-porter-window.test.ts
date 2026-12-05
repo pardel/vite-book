@@ -13,7 +13,7 @@ describe('26.3 The narrow board', () => {
       } catch (error) {
         signal(false, `the server could not render the page: ${error instanceof Error ? error.message : error}`)
       }
-      signal(app(result!.html).includes('Departures from Larkspur Quay'), 'the server-rendered page has no board')
+      signal(app(result!.html).includes('Departures from Finsbury Park'), 'the server-rendered page has no board')
     })
   })
 

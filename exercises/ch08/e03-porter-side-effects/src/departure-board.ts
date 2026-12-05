@@ -4,7 +4,7 @@
 class DepartureBoard extends HTMLElement {
   connectedCallback(): void {
     const station = this.getAttribute('station') ?? ''
-    this.innerHTML = `<h1>${station}</h1><ol><li>11:17 Brackenbridge Junction</li><li>11:22 Larkspur Quay</li></ol>`
+    this.innerHTML = `<h1>${station}</h1><ol><li>11:17 Alexandra Palace</li><li>11:22 Finsbury Park</li></ol>`
   }
 }
 

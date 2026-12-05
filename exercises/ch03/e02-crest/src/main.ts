@@ -4,6 +4,6 @@ import './style.css'
 const crest = ''
 
 document.querySelector('#masthead')!.innerHTML = `
-  <img src="${crest}" alt="The crest of the Larkspur Line Trust" width="100" height="120">
-  <h1>The Larkspur Line</h1>
+  <img src="${crest}" alt="The crest of the Northern Heights Line Trust" width="100" height="120">
+  <h1>The Northern Heights Line</h1>
 `

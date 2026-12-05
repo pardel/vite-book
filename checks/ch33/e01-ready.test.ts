@@ -1,7 +1,7 @@
 import { describe, test } from 'vitest'
 import { buildExercise, exercise, runTests, signal } from '../support/rail'
 
-const dir = exercise('ch33/fernhaven-board')
+const dir = exercise('ch33/edgware-board')
 
 // A message from date-fns's format(), which survives minification.
 const DATE_FNS = 'Invalid time value'

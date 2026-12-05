@@ -13,17 +13,17 @@ const inPart = computed(() => manifest.chapters.filter((c) => c.part === chapter
 </script>
 
 <template>
-  <header v-if="chapter && part" class="lk-sign" :data-part="part.n">
-    <div class="lk-sign-board">
-      <p class="lk-sign-eyebrow">Part {{ part.n }}: {{ part.title }}</p>
-      <p class="lk-sign-name">{{ chapter.title }}</p>
+  <header v-if="chapter && part" class="nh-sign" :data-part="part.n">
+    <div class="nh-sign-board">
+      <p class="nh-sign-eyebrow">Part {{ part.n }}: {{ part.title }}</p>
+      <p class="nh-sign-name">{{ chapter.title }}</p>
     </div>
-    <ol class="lk-sign-line" :aria-label="`Chapters in part ${part.n}`">
+    <ol class="nh-sign-line" :aria-label="`Chapters in part ${part.n}`">
       <li v-for="c in inPart" :key="c.n" :class="{ 'is-here': c.n === chapter.n, 'is-past': c.n < chapter.n }">
-        <span class="lk-sign-dot" />
-        <span class="lk-sign-stop">{{ c.n }}</span>
+        <span class="nh-sign-dot" />
+        <span class="nh-sign-stop">{{ c.n }}</span>
       </li>
     </ol>
-    <p class="lk-sign-foot">Stop {{ chapter.n }} of {{ manifest.chapters.length }}, about 40 minutes</p>
+    <p class="nh-sign-foot">Stop {{ chapter.n }} of {{ manifest.chapters.length }}, about 40 minutes</p>
   </header>
 </template>

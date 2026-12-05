@@ -5,7 +5,7 @@ chapter: 15
 # Real track
 
 ::: mission
-jsdom is a good model of a page, but it is not a page. It has no layout and no pixels, and nothing in it is ever hidden by a stylesheet. Some of the Larkspur Line's faults live exactly there: a column that disappears on phones, a sign drawn in the wrong colour, a "Loading…" message that never goes away. This chapter runs tests on real track, in Chromium, driven by Playwright.
+jsdom is a good model of a page, but it is not a page. It has no layout and no pixels, and nothing in it is ever hidden by a stylesheet. Some of the Northern Heights Line's faults live exactly there: a column that disappears on phones, a sign drawn in the wrong colour, a "Loading…" message that never goes away. This chapter runs tests on real track, in Chromium, driven by Playwright.
 
 **You will learn:** how to turn on Vitest's browser mode, how locators and `expect.element` find things and wait for them, how to test at a phone's width, and how to compare screenshots of what the page draws.
 
@@ -201,7 +201,7 @@ Photograph the sign in both tests. Run the tests once and look at the two pictur
 I have added a browser test for the station board. The board shows the departures once the signalling feed has answered, which takes about 300 milliseconds, so the test waits a full second to be safe and then counts the rows. It passes every time on my machine.
 :::
 
-The build server failed PORTER's test once on Tuesday and twice on Thursday, and passed it on the rerun each time. The team started calling it "the flaky one" and rerunning without reading. Meanwhile at Saltmarsh Halt, passengers reported that the board said **Loading departures…** all day, above a full list of departures, and two of them had gone to ask the booking office whether the trains were running.
+The build server failed PORTER's test once on Tuesday and twice on Thursday, and passed it on the rerun each time. The team started calling it "the flaky one" and rerunning without reading. Meanwhile at Stroud Green, passengers reported that the board said **Loading departures…** all day, above a full list of departures, and two of them had gone to ask the booking office whether the trains were running.
 
 Here is PORTER's test. One line is wrong.
 
@@ -249,7 +249,7 @@ test('says it is loading until the feed answers', async () => {
 })
 ```
 
-It fails. `board.ts` sets `loading.hidden = true`, which is right, but `board.css` says `.loading { display: block }`, and a stylesheet rule beats the browser's own rule for `[hidden]`. The attribute is set, and the message stays on screen. jsdom would report the attribute and pass. Only a real browser shows what Saltmarsh Halt saw. Remove `display: block`: a paragraph is a block already.
+It fails. `board.ts` sets `loading.hidden = true`, which is right, but `board.css` says `.loading { display: block }`, and a stylesheet rule beats the browser's own rule for `[hidden]`. The attribute is set, and the message stays on screen. jsdom would report the attribute and pass. Only a real browser shows what Stroud Green saw. Remove `display: block`: a paragraph is a block already.
 
 </div>
 </Review>

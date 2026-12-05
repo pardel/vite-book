@@ -10,7 +10,7 @@ declare module 'virtual:stations' {
   export const stations: string[]
 }
 
-declare module 'virtual:larkspur-settings' {
+declare module 'virtual:northern-heights-settings' {
   const settings: Record<string, string>
   export default settings
 }

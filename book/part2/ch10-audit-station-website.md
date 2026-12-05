@@ -246,7 +246,7 @@ A review ends with a decision and a reason. Before you open the one below, write
 3. **The departure board is empty on every page** (`package.json` line 5).
 4. **The notices page is empty** (`notices.ts` line 5).
 5. **The route map is a broken image** (`home.ts` line 9).
-6. **The front page downloads the planner and its date library** (`home.ts` line 3). Not visible on a fast connection; very visible at Gullwing Cove.
+6. **The front page downloads the planner and its date library** (`home.ts` line 3). Not visible on a fast connection; very visible at Crouch End.
 
 *Also raised, not blocking:*
 

@@ -10,10 +10,10 @@ export interface Row {
  * which speaks one announcement on the public address system.
  *
  * - Nothing is said about a train that is on time.
- * - A late train: "The 07:15 to Brackenbridge Junction is delayed by 7 minutes."
+ * - A late train: "The 07:15 to Alexandra Palace is delayed by 7 minutes."
  *   (and "by 1 minute", not "1 minutes").
  * - A cancelled train: "We are sorry to announce that the 11:45 to
- *   Brackenbridge Junction has been cancelled."
+ *   Alexandra Palace has been cancelled."
  * - Each announcement is made once.
  */
 export function announce(rows: Row[], say: (text: string) => void): void {

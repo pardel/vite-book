@@ -1,4 +1,4 @@
-import { priceFor } from '@larkspur/fares'
+import { priceFor } from '@northern-heights/fares'
 
 const app = document.querySelector('#app')!
-app.textContent = `Larkspur Quay to Gullwing Cove: £${(priceFor('LKQ', 'GWC') / 100).toFixed(2)}`
+app.textContent = `Finsbury Park to Crouch End: £${(priceFor('FPK', 'CRE') / 100).toFixed(2)}`

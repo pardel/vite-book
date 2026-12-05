@@ -17,9 +17,9 @@ describe('20.2 The whole line', () => {
   test('the whole line is still published at a fixed address', async () => {
     const out = await buildExercise(dir)
     const file = out.names(/(^|\/)timetable\.json$/)[0]
-    signal(file, 'the build no longer writes timetable.json: the station screens and the ferry company fetch it by name')
+    signal(file, 'the build no longer writes timetable.json: the station screens and the events office at Alexandra Palace fetch it by name')
     const timetable = JSON.parse(out.file(file))
-    expect(Object.keys(timetable).sort(), 'the stations in timetable.json').toEqual(['BBJ', 'LKQ', 'SMH'])
+    expect(Object.keys(timetable).sort(), 'the stations in timetable.json').toEqual(['APL', 'FPK', 'SGR'])
   })
 
   test("the page's link points at it", async () => {

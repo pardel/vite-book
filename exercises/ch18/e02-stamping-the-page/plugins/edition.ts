@@ -6,14 +6,14 @@ import type { Plugin } from 'vite'
  *
  * In the <head> of every page, in the dev server and in the build:
  *
- *   <meta name="larkspur:edition" content="2027.1">
- *   <link rel="preconnect" href="https://feed.larkspur.example">
+ *   <meta name="northern-heights:edition" content="2027.1">
+ *   <link rel="preconnect" href="https://feed.northern-heights.example">
  *
  * (The second one lets the browser start connecting to the live feed while
  * the page is still loading.)
  */
 export function edition(name: string): Plugin {
   return {
-    name: 'larkspur:edition',
+    name: 'northern-heights:edition',
   }
 }

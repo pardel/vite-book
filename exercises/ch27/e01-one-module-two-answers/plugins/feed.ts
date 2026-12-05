@@ -18,7 +18,7 @@ import type { Plugin } from 'vite'
 export function feed(folder: string): Plugin {
   let fixtures = ''
   return {
-    name: 'larkspur:feed',
+    name: 'northern-heights:feed',
     configResolved(config) {
       fixtures = resolve(config.root, folder)
     },

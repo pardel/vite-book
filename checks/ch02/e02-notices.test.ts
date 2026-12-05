@@ -14,7 +14,7 @@ describe('2.2 Notices', () => {
     const [latest] = loadNotices()
     expect(latest.title, 'the title, without the "# "').toBe('The first timetable is published')
     expect(latest.body, 'the body, trimmed').toBe(
-      'Trains will run every ninety minutes from Larkspur Quay to Brackenbridge Junction, with the first departure at 07:15.',
+      'Trains will run every ninety minutes from Finsbury Park to Alexandra Palace, with the first departure at 07:15.',
     )
   })
 
@@ -28,6 +28,6 @@ describe('2.2 Notices', () => {
   test('the build bundles the notices into the page', async () => {
     const out = await buildExercise(dir)
     expect(out.error).toBeUndefined()
-    signal(out.js().includes('Engineering works at Saltmarsh Halt'), 'the notices should be in the bundled JavaScript')
+    signal(out.js().includes('Engineering works at Stroud Green'), 'the notices should be in the bundled JavaScript')
   })
 })

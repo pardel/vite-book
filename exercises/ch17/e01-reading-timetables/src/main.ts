@@ -1,7 +1,7 @@
-import departures from './timetables/LKQ.csv'
+import departures from './timetables/FPK.csv'
 
 const app = document.querySelector('#app')!
-app.innerHTML = `<h1>Departures from Larkspur Quay</h1>`
+app.innerHTML = `<h1>Departures from Finsbury Park</h1>`
 const list = document.createElement('ul')
 for (const row of departures) {
   const item = document.createElement('li')

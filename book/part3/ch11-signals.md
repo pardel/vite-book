@@ -31,8 +31,8 @@ import { describe, expect, test } from 'vitest'
 import { singleFare } from './fares'
 
 describe('singleFare', () => {
-  test('Larkspur Quay to Brackenbridge Junction is £4.44', () => {
-    expect(singleFare('LKQ', 'BBJ')).toBe(444)
+  test('Finsbury Park to Alexandra Palace is £4.44', () => {
+    expect(singleFare('FPK', 'APL')).toBe(444)
   })
 
   test.todo('costs the same in either direction')
@@ -93,12 +93,12 @@ The rules for fares are in the comment above `singleFare`:
  */
 ```
 
-For each rule, ask: if someone broke this rule, which test would fail? Then choose inputs where breaking it changes the answer. Larkspur Quay to Brackenbridge Junction is 17.75 miles; part of a mile counts as a mile, so 18 miles, 444p. If `Math.ceil` became `Math.floor`, it would be 426p, and the test above fails. That rule is covered. If the child rule lost its rounding, nothing above would notice.
+For each rule, ask: if someone broke this rule, which test would fail? Then choose inputs where breaking it changes the answer. Finsbury Park to Alexandra Palace is 17.75 miles; part of a mile counts as a mile, so 18 miles, 444p. If `Math.ceil` became `Math.floor`, it would be 426p, and the test above fails. That rule is covered. If the child rule lost its rounding, nothing above would notice.
 
 Errors need a matcher of their own. `toThrow` needs a **function** to call, so that it can catch what is thrown:
 
 ```ts
-expect(() => singleFare('LKQ', 'XYZ')).toThrow(RangeError)
+expect(() => singleFare('FPK', 'XYZ')).toThrow(RangeError)
 ```
 
 Without the arrow, `singleFare` runs before `expect` is called, throws, and the test fails with the error instead of checking it.
@@ -183,7 +183,7 @@ undefined
  ❯ src/departures.test.ts:16:55
      14|
      15|   test('finds the next train across ten o’clock', () => {
-     16|     expect(nextDeparture(FROM_LARKSPUR_QUAY, '9:30')).toBe('10:15')
+     16|     expect(nextDeparture(FROM_FINSBURY_PARK, '9:30')).toBe('10:15')
        |                                                       ^
      17|   })
 ```
@@ -246,9 +246,9 @@ Do not copy the alias into the second file. Two copies of a setting are correct 
 
 <Quiz id="q-11-2">
 
-The project's `.env` has `VITE_TICKETS_API_URL=https://tickets.larkspurline.org.uk/api`. A test prints `import.meta.env.VITE_TICKETS_API_URL`. What does it print?
+The project's `.env` has `VITE_TICKETS_API_URL=https://tickets.northern-heights.example/api`. A test prints `import.meta.env.VITE_TICKETS_API_URL`. What does it print?
 
-- [x] `https://tickets.larkspurline.org.uk/api`
+- [x] `https://tickets.northern-heights.example/api`
   - Vitest loads `.env` files the way the dev server does, for the mode `test`. A `.env.test` file, if there were one, would override it, which is a good place for a test address.
 - [ ] `undefined`, because `.env` is only read by the dev server and the build
   - Tests go through the same pipeline, `.env` included.
@@ -289,7 +289,7 @@ Here are the ticket office's files after PORTER's migration. One line is wrong.
 <Review id="r-11" flaw="9" nudge="Jest's last run reported 9 tests. Which files did Vitest run?">
 
 ```text:line-numbers
-larkspur-tickets/
+northern-heights-tickets/
 ├── package.json
 ├── vite.config.ts
 └── src/

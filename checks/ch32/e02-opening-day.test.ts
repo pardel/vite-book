@@ -2,7 +2,7 @@ import { describe, test } from 'vitest'
 import { buildSite, lineCopy } from '../support/line'
 import { clean, exercise, signal } from '../support/rail'
 
-const dir = exercise('ch32/larkspur-line')
+const dir = exercise('ch32/northern-heights')
 
 describe('32.2 The countdown', () => {
   test('the countdown counts to 14 March 2027', () => {

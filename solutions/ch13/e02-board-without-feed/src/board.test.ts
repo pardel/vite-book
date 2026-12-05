@@ -13,17 +13,17 @@ vi.mock('./live', async (importOriginal) => ({
 describe('boardRows', () => {
   test('shows a train that is running late', async () => {
     vi.mocked(minutesLate).mockResolvedValueOnce(7)
-    expect(await boardRows(['07:15 LKQ'])).toEqual([{ service: '07:15 LKQ', status: '7 min late' }])
+    expect(await boardRows(['07:15 FPK'])).toEqual([{ service: '07:15 FPK', status: '7 min late' }])
   })
 
   test('shows a train 0 minutes late as on time', async () => {
     vi.mocked(minutesLate).mockResolvedValueOnce(0)
-    expect(await boardRows(['10:15 LKQ'])).toEqual([{ service: '10:15 LKQ', status: 'On time' }])
+    expect(await boardRows(['10:15 FPK'])).toEqual([{ service: '10:15 FPK', status: 'On time' }])
   })
 
   test('shows a cancelled train as cancelled', async () => {
-    vi.mocked(minutesLate).mockRejectedValueOnce(new CancelledError('11:45 LKQ is cancelled'))
-    expect(await boardRows(['11:45 LKQ'])).toEqual([{ service: '11:45 LKQ', status: 'Cancelled' }])
+    vi.mocked(minutesLate).mockRejectedValueOnce(new CancelledError('11:45 FPK is cancelled'))
+    expect(await boardRows(['11:45 FPK'])).toEqual([{ service: '11:45 FPK', status: 'Cancelled' }])
   })
 
   test('fails when the feed fails for any other reason', async () => {
@@ -33,9 +33,9 @@ describe('boardRows', () => {
 
   test('asks the feed once for each service, in order', async () => {
     vi.mocked(minutesLate).mockResolvedValueOnce(7).mockResolvedValueOnce(1)
-    const rows = await boardRows(['07:15 LKQ', '08:45 LKQ'])
+    const rows = await boardRows(['07:15 FPK', '08:45 FPK'])
     expect(rows.map((row) => row.status)).toEqual(['7 min late', '1 min late'])
     expect(minutesLate).toHaveBeenCalledTimes(2)
-    expect(vi.mocked(minutesLate).mock.calls).toEqual([['07:15 LKQ'], ['08:45 LKQ']])
+    expect(vi.mocked(minutesLate).mock.calls).toEqual([['07:15 FPK'], ['08:45 FPK']])
   })
 })

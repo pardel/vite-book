@@ -1,5 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 460" role="img" aria-labelledby="t">
-  <title id="t">A blue train crossing a stone viaduct above the sea at dawn, with larkspur flowers in the foreground</title>
+  <title id="t">A blue train crossing a brick viaduct above the rooftops of north London at dawn, with Alexandra Palace and its mast on the hill beyond</title>
   <defs>
     <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
       <stop offset="0" stop-color="#f3d9b0"/>
@@ -11,32 +11,30 @@
       <stop offset="0.35" stop-color="#ffe3a6" stop-opacity="0.9"/>
       <stop offset="1" stop-color="#ffd48a" stop-opacity="0"/>
     </radialGradient>
-    <linearGradient id="sea" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0" stop-color="#8fa3cf"/>
-      <stop offset="1" stop-color="#5f72ad"/>
+    <linearGradient id="valley" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#c3cdb2"/>
+      <stop offset="1" stop-color="#93a983"/>
     </linearGradient>
+    <pattern id="terrace" width="44" height="36" patternUnits="userSpaceOnUse">
+      <rect x="2" y="14" width="40" height="22" fill="#e2d0b6"/>
+      <path d="M0 15 L22 3 L44 15 Z" fill="#a49aab"/>
+      <rect x="31" y="3" width="5" height="8" fill="#a49aab"/>
+      <rect x="9" y="20" width="7" height="8" fill="#f6e3bd"/>
+      <rect x="27" y="20" width="7" height="8" fill="#f6e3bd"/>
+    </pattern>
     <linearGradient id="carriage" x1="0" y1="0" x2="0" y2="1">
       <stop offset="0" stop-color="#4b59b8"/>
       <stop offset="1" stop-color="#323d8a"/>
     </linearGradient>
-    <g id="spike">
-      <path d="M0 0 C 2 -40 -2 -90 1 -150" stroke="#4f6b45" stroke-width="3" fill="none"/>
-      <circle cx="1" cy="-150" r="5" fill="#7f8de0"/>
-      <circle cx="-6" cy="-138" r="7" fill="#5a67c8"/>
-      <circle cx="8" cy="-130" r="7" fill="#6c79d6"/>
-      <circle cx="-7" cy="-118" r="8" fill="#4a57b5"/>
-      <circle cx="9" cy="-108" r="8" fill="#5f6dcf"/>
-      <circle cx="-8" cy="-96" r="9" fill="#3f4ca7"/>
-      <circle cx="9" cy="-84" r="9" fill="#5562bd"/>
-      <circle cx="-7" cy="-71" r="9" fill="#4552b0"/>
-      <circle cx="8" cy="-60" r="8" fill="#6371cf"/>
-      <circle cx="-4" cy="-122" r="2.5" fill="#f4efe3"/>
-      <circle cx="6" cy="-100" r="2.5" fill="#f4efe3"/>
-      <circle cx="-5" cy="-78" r="2.5" fill="#f4efe3"/>
-      <path d="M0 -40 q -16 -6 -22 -18 M1 -30 q 15 -4 22 -16" stroke="#4f6b45" stroke-width="3" fill="none"/>
+    <g id="tree">
+      <path d="M-3 0 L-2 -70 L2 -70 L3 0 Z" fill="#5b4a3c"/>
+      <circle cx="0" cy="-150" r="30" fill="#5d7f4e"/>
+      <circle cx="-22" cy="-118" r="32" fill="#4f6f43"/>
+      <circle cx="22" cy="-112" r="30" fill="#628553"/>
+      <circle cx="0" cy="-90" r="30" fill="#486840"/>
     </g>
     <g id="arch">
-      <path d="M0 0 h70 v-6 h-6 a29 29 0 0 0 -58 0 h-6 z" fill="#6d6a74"/>
+      <path d="M0 -36 h70 v36 h-6 a29 29 0 0 0 -58 0 h-6 z" fill="#8c5d4f"/>
     </g>
   </defs>
 
@@ -44,50 +42,49 @@
   <circle cx="930" cy="200" r="180" fill="url(#sun)"/>
   <circle cx="930" cy="200" r="46" fill="#fff4d6"/>
 
-  <!-- distant headland -->
-  <path d="M560 250 C 640 210 720 205 800 222 C 880 238 960 236 1040 214 C 1100 198 1160 206 1200 220 L1200 262 L560 262 Z" fill="#b9bfd8"/>
-  <!-- sea -->
-  <rect x="0" y="258" width="1200" height="202" fill="url(#sea)"/>
-  <g stroke="#ffeac0" stroke-linecap="round" opacity="0.75">
-    <path d="M840 276 h170" stroke-width="3"/>
-    <path d="M870 292 h110" stroke-width="3"/>
-    <path d="M900 308 h60" stroke-width="3"/>
-    <path d="M610 300 h70" stroke-width="2" opacity="0.6"/>
-    <path d="M1060 318 h90" stroke-width="2" opacity="0.6"/>
+  <!-- the hill beyond, with Alexandra Palace and its mast -->
+  <path d="M520 254 C 620 236 720 232 820 236 C 900 238 960 214 1030 196 C 1090 182 1150 186 1200 196 L1200 262 L520 262 Z" fill="#b7c0cf"/>
+  <g fill="#a2a6bd">
+    <rect x="1018" y="168" width="150" height="24"/>
+    <rect x="1014" y="156" width="16" height="36"/>
+    <rect x="1156" y="156" width="16" height="36"/>
+    <path d="M1066 168 a27 27 0 0 1 54 0 Z"/>
   </g>
+  <circle cx="1093" cy="160" r="8" fill="#c7cad9"/>
+  <g stroke="#9296b0" stroke-width="2" fill="none">
+    <path d="M1015 156 L1022 92 L1029 156"/>
+    <path d="M1018 130 h8 M1019 112 h6 M1016 146 h11"/>
+    <path d="M1022 92 v-14"/>
+  </g>
+  <!-- the valley, with the terraces of Crouch End and Stroud Green -->
+  <rect x="0" y="258" width="1200" height="202" fill="url(#valley)"/>
+  <rect x="330" y="324" width="760" height="136" fill="url(#terrace)" opacity="0.6"/>
 
-  <!-- the cliff on the left, carrying the line -->
+  <!-- the embankment on the left, carrying the line -->
   <path d="M0 210 C 120 196 230 200 330 214 L 380 222 L 380 460 L 0 460 Z" fill="#7f9a6b"/>
   <path d="M0 238 C 140 228 260 234 380 246 L 380 460 L 0 460 Z" fill="#6c8a5c"/>
-  <!-- the cliff on the right -->
+  <!-- the bank on the right -->
   <path d="M1000 300 C 1060 286 1130 284 1200 290 L1200 460 L 960 460 Z" fill="#6c8a5c"/>
 
   <!-- viaduct -->
-  <rect x="370" y="236" width="660" height="16" fill="#5d5a66"/>
-  <rect x="370" y="232" width="660" height="5" fill="#45434d"/>
+  <rect x="370" y="236" width="660" height="16" fill="#7a4c40"/>
+  <rect x="370" y="232" width="660" height="5" fill="#5a372f"/>
   <g transform="translate(372 322)">
     <use href="#arch" x="0"/><use href="#arch" x="70"/><use href="#arch" x="140"/><use href="#arch" x="210"/>
     <use href="#arch" x="280"/><use href="#arch" x="350"/><use href="#arch" x="420"/><use href="#arch" x="490"/>
     <use href="#arch" x="560"/>
   </g>
-  <g fill="#6d6a74">
+  <g fill="#8c5d4f">
     <rect x="372" y="252" width="656" height="34"/>
   </g>
-  <g fill="#5f5c68">
+  <g fill="#7d5044">
     <rect x="372" y="316" width="14" height="144"/><rect x="436" y="316" width="12" height="144"/>
     <rect x="506" y="316" width="12" height="144"/><rect x="576" y="316" width="12" height="144"/>
     <rect x="646" y="316" width="12" height="144"/><rect x="716" y="316" width="12" height="144"/>
     <rect x="786" y="316" width="12" height="144"/><rect x="856" y="316" width="12" height="144"/>
     <rect x="926" y="316" width="12" height="144"/><rect x="996" y="316" width="16" height="144"/>
   </g>
-  <g fill="#8fa3cf" opacity="0.9">
-    <path d="M386 460 v-110 a25 25 0 0 1 50 0 v110 z"/><path d="M448 460 v-110 a29 29 0 0 1 58 0 v110 z"/>
-    <path d="M518 460 v-110 a29 29 0 0 1 58 0 v110 z"/><path d="M588 460 v-110 a29 29 0 0 1 58 0 v110 z"/>
-    <path d="M658 460 v-110 a29 29 0 0 1 58 0 v110 z"/><path d="M728 460 v-110 a29 29 0 0 1 58 0 v110 z"/>
-    <path d="M798 460 v-110 a29 29 0 0 1 58 0 v110 z"/><path d="M868 460 v-110 a29 29 0 0 1 58 0 v110 z"/>
-    <path d="M938 460 v-110 a29 29 0 0 1 58 0 v110 z"/>
-  </g>
-  <path d="M372 286 h656" stroke="#55525d" stroke-width="3"/>
+  <path d="M372 286 h656" stroke="#6a4238" stroke-width="3"/>
 
   <!-- the train -->
   <g transform="translate(560 186)">
@@ -121,14 +118,14 @@
     </g>
   </g>
 
-  <!-- larkspur in the foreground -->
+  <!-- the trees of the Parkland Walk in the foreground -->
   <g>
-    <use href="#spike" transform="translate(70 470) scale(1.25)"/>
-    <use href="#spike" transform="translate(118 468) scale(0.95)"/>
-    <use href="#spike" transform="translate(30 472) scale(0.8)"/>
-    <use href="#spike" transform="translate(1110 472) scale(1.15)"/>
-    <use href="#spike" transform="translate(1160 470) scale(0.85)"/>
-    <use href="#spike" transform="translate(1066 474) scale(0.7)"/>
+    <use href="#tree" transform="translate(70 470) scale(1.25)"/>
+    <use href="#tree" transform="translate(118 468) scale(0.95)"/>
+    <use href="#tree" transform="translate(30 472) scale(0.8)"/>
+    <use href="#tree" transform="translate(1110 472) scale(1.15)"/>
+    <use href="#tree" transform="translate(1160 470) scale(0.85)"/>
+    <use href="#tree" transform="translate(1066 474) scale(0.7)"/>
   </g>
   <!-- birds -->
   <g stroke="#4a4f66" stroke-width="2.4" fill="none" stroke-linecap="round">

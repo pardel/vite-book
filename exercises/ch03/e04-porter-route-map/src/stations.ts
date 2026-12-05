@@ -1,8 +1,8 @@
 export const stations = [
-  { code: 'LKQ', name: 'Larkspur Quay' },
-  { code: 'SMH', name: 'Saltmarsh Halt' },
-  { code: 'GWC', name: 'Gullwing Cove' },
-  { code: 'FHV', name: 'Fernhaven' },
-  { code: 'ULK', name: 'Upper Larkspur' },
-  { code: 'BBJ', name: 'Brackenbridge Junction' },
+  { code: 'FPK', name: 'Finsbury Park' },
+  { code: 'SGR', name: 'Stroud Green' },
+  { code: 'CRE', name: 'Crouch End' },
+  { code: 'HGT', name: 'Highgate' },
+  { code: 'MSH', name: 'Muswell Hill' },
+  { code: 'APL', name: 'Alexandra Palace' },
 ]

@@ -1,1 +1,1 @@
-{ "name": "larkspur-timetable-widget", "private": true, "type": "module", "scripts": { "dev": "vite", "build": "vite build" } }
+{ "name": "northern-heights-timetable-widget", "private": true, "type": "module", "scripts": { "dev": "vite", "build": "vite build" } }

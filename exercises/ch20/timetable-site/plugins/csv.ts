@@ -4,13 +4,13 @@ import { parseCsv } from './parse-csv.ts'
 /**
  * Timetables are kept as CSV, exported from the office spreadsheet.
  *
- *   import departures from './timetables/LKQ.csv'
+ *   import departures from './timetables/FPK.csv'
  *
  * gives an array with one object per row, keyed by the column names.
  */
 export function csvTimetables(): Plugin {
   return {
-    name: 'larkspur:csv',
+    name: 'northern-heights:csv',
     transform: {
       filter: { id: /\.csv/ },
       handler(code) {

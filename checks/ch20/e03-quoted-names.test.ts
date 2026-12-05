@@ -10,12 +10,12 @@ const porter = readFileSync(join(import.meta.dirname, 'fixtures/parse-csv-porter
 describe('20.3 Quoted names', () => {
   test('a value in quotes keeps its commas', async () => {
     const { parseCsv } = await import(pathToFileURL(join(dir, 'plugins/parse-csv.ts')).href + `?t=${Date.now()}`)
-    const rows = parseCsv(readFileSync(join(dir, 'src/timetables/LKQ.csv'), 'utf8'))
-    expect(rows[1], 'the 08:45 from Larkspur Quay').toEqual({
+    const rows = parseCsv(readFileSync(join(dir, 'src/timetables/FPK.csv'), 'utf8'))
+    expect(rows[1], 'the 08:45 from Finsbury Park').toEqual({
       time: '08:45',
-      to: 'Saltmarsh Halt, for the ferry',
+      to: 'Alexandra Palace, for the exhibition',
       platform: '1',
-      note: 'Connects with the 09:30 sailing',
+      note: 'The exhibition opens at 09:30',
     })
     expect(rows[3].note, 'the note on the 11:45').toBe('Saturdays only, from April')
   })

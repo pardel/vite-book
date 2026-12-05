@@ -46,14 +46,14 @@ function box(name: string, title?: (params: string) => string) {
     openRender: (tokens: { info: string }[], index: number) => {
       const params = tokens[index].info.trim().slice(name.length).trim()
       const heading = title ? title(params) : ''
-      return `<div class="lk-box lk-${name}">${heading}\n`
+      return `<div class="nh-box nh-${name}">${heading}\n`
     },
     closeRender: () => '</div>\n',
   }
 }
 
 export default defineConfig({
-  title: 'The Larkspur Line',
+  title: 'The Northern Heights Line',
   description: 'Learn Vite, Vitest and Vite+ by reopening a railway.',
   lang: 'en-GB',
   // Published at https://pardel.github.io/vite-book/
@@ -67,15 +67,16 @@ export default defineConfig({
   markdown: {
     theme: { light: 'github-light', dark: 'github-dark' },
     config(md) {
-      md.use(container, box('porter', () => '<div class="lk-porter-avatar" aria-hidden="true"></div><p class="lk-box-title">PORTER</p>'))
-      md.use(container, box('mission', () => '<p class="lk-box-title">Today’s run</p>'))
-      md.use(container, box('compare', (p) => `<p class="lk-box-title">${p || 'If you have used…'}</p>`))
-      md.use(container, box('logbook', (p) => `<p class="lk-box-title">${p || 'For your logbook'}</p>`))
+      md.use(container, box('porter', () => '<div class="nh-porter-avatar" aria-hidden="true"></div><p class="nh-box-title">PORTER</p>'))
+      md.use(container, box('mission', () => '<p class="nh-box-title">Today’s run</p>'))
+      md.use(container, box('compare', (p) => `<p class="nh-box-title">${p || 'If you have used…'}</p>`))
+      md.use(container, box('logbook', (p) => `<p class="nh-box-title">${p || 'For your logbook'}</p>`))
     },
   },
   themeConfig: {
+    siteTitle: 'Northern Heights',
     logo: { src: '/favicon.svg', alt: '' },
-    siteTitle: 'The Larkspur Line',
+    siteTitle: 'The Northern Heights Line',
     nav: [
       { text: 'Timetable', link: '/timetable' },
       { text: 'Setup', link: '/setup' },
@@ -87,7 +88,7 @@ export default defineConfig({
     search: { provider: 'local' },
     docFooter: { prev: 'Previous stop', next: 'Next stop' },
     footer: {
-      message: 'The Larkspur Line, its stations, people and PORTER are invented. Vite, Vitest, Rolldown, Oxc and Vite+ are real, and so are the commands.',
+      message: 'The Northern Heights Line, its stations, people and PORTER are invented. Vite, Vitest, Rolldown, Oxc and Vite+ are real, and so are the commands.',
     },
   },
   vite: {

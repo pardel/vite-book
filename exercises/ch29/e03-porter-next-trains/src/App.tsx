@@ -1,8 +1,8 @@
-import { NextTrains } from '@larkspur/next-trains'
+import { NextTrains } from '@northern-heights/next-trains'
 import { useState } from 'react'
 
 export function App() {
-  const [station] = useState('Larkspur Quay')
+  const [station] = useState('Finsbury Park')
   return (
     <>
       <h1>{station}</h1>

@@ -2,7 +2,7 @@ import { STATIONS } from '@line/stations'
 
 /** The heading printed on every timetable. */
 export function heading(): string {
-  return `Larkspur Line timetable, ${__EDITION__} edition`
+  return `Northern Heights Line timetable, ${__EDITION__} edition`
 }
 
 /** The full name for a station code. */

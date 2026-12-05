@@ -1,6 +1,6 @@
 import { format } from 'date-fns'
 import { stations } from 'virtual:stations'
-import departures from './timetables/LKQ.csv'
+import departures from './timetables/FPK.csv'
 
 const app = document.querySelector('#app')!
 app.innerHTML = `<h1>Timetables</h1><p>Printed ${format(new Date(), 'd MMMM yyyy')}</p>`

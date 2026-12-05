@@ -1,5 +1,5 @@
 {
-  "name": "@larkspur/next-trains",
+  "name": "@northern-heights/next-trains",
   "version": "1.2.0",
   "description": "The next trains from a station, as a React component, for every page on the railway's sites.",
   "type": "module",

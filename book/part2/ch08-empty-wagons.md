@@ -20,7 +20,7 @@ It works because ES modules are static (Chapter 2). The bundler can see every `i
 
 ```ts
 // stations.ts
-export const STATIONS = ['Larkspur Quay', 'Saltmarsh Halt']
+export const STATIONS = ['Finsbury Park', 'Stroud Green']
 export function unusedHelper() { return 'nobody calls this' }
 ```
 
@@ -100,7 +100,7 @@ A pure annotation is a promise about one call. A package can make a promise abou
 
 ```json
 {
-  "name": "@larkspur/station-kit",
+  "name": "@northern-heights/station-kit",
   "sideEffects": false
 }
 ```
@@ -160,7 +160,7 @@ The station codes page uses `stationName`, and ships every icon and the sign let
 I noticed that the platform display's `package.json` did not declare `sideEffects`. Adding `"sideEffects": false` is a recommended best practice: it allows the bundler to tree-shake more aggressively and produces a smaller bundle. The bundle is now 240 bytes smaller.
 :::
 
-The bundle was smaller. On Monday morning, every platform display at Upper Larkspur showed the time it was last updated, and nothing else.
+The bundle was smaller. On Monday morning, every platform display at Muswell Hill showed the time it was last updated, and nothing else.
 
 Here is PORTER's `package.json`. One line is wrong.
 
@@ -168,7 +168,7 @@ Here is PORTER's `package.json`. One line is wrong.
 
 ```json:line-numbers
 {
-  "name": "larkspur-platform-display",
+  "name": "northern-heights-platform-display",
   "private": true,
   "type": "module",
   "sideEffects": false

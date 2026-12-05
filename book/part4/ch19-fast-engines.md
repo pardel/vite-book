@@ -124,7 +124,7 @@ What Vite cannot cache is work your plugin does **outside** its hooks' results. 
 export function stationList(root: string): Plugin {
   let cached: string | undefined
   return {
-    name: 'larkspur:station-list',
+    name: 'northern-heights:station-list',
     load: {
       filter: { id: /^\0virtual:stations$/ },
       handler() {
@@ -155,7 +155,7 @@ Here is PORTER's hook. One line is the problem.
 ```ts:line-numbers
 export function editionStamp(edition: string): Plugin {
   return {
-    name: 'larkspur:edition-stamp',
+    name: 'northern-heights:edition-stamp',
     transform(code, id) {
       if (!/\.[cm]?[jt]sx?$/.test(id)) return
       const found = editionIdentifiers(this.parse(code))

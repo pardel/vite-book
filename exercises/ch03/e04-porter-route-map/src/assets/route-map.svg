@@ -1,5 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 220" role="img" aria-labelledby="t">
-<title id="t">Route map of the Larkspur Line, from Larkspur Quay to Brackenbridge Junction</title>
+<title id="t">Route map of the Northern Heights Line, from Finsbury Park to Alexandra Palace</title>
 <rect width="640" height="220" fill="#f3efe2"/>
 <path d="M0 150 L0 156.0 L20 160.0 L40 162.5 L60 162.7 L80 160.5 L100 156.1 L120 150.7 L140 145.4 L160 141.5 L180 139.7 L200 140.3 L220 142.9 L240 146.4 L260 149.7 L280 151.7 L300 151.8 L320 150.0 L340 146.9 L360 143.5 L380 140.9 L400 140.3 L420 141.9 L440 145.7 L460 150.9 L480 156.4 L500 160.7 L520 163.0 L540 162.8 L560 160.3 L580 156.2 L600 151.8 L620 148.2 L640 146.4 L640 220 L0 220 Z" fill="#bcd3ee"/>
 <path d="M10 172 q4 -4 8 0 q4 4 8 0 q4 -4 8 0 q4 4 8 0 q4 -4 8 0 q4 4 8 0 q4 -4 8 0 q4 4 8 0 q4 -4 8 0 q4 4 8 0 q4 -4 8 0 q4 4 8 0 q4 -4 8 0 q4 4 8 0 q4 -4 8 0 q4 4 8 0 q4 -4 8 0 q4 4 8 0 q4 -4 8 0 q4 4 8 0 q4 -4 8 0 q4 4 8 0 q4 -4 8 0 q4 4 8 0 q4 -4 8 0 q4 4 8 0 q4 -4 8 0 q4 4 8 0 q4 -4 8 0 q4 4 8 0 q4 -4 8 0 q4 4 8 0 q4 -4 8 0 q4 4 8 0 q4 -4 8 0 q4 4 8 0 q4 -4 8 0 q4 4 8 0 q4 -4 8 0 q4 4 8 0 q4 -4 8 0 q4 4 8 0 q4 -4 8 0 q4 4 8 0 q4 -4 8 0 q4 4 8 0 q4 -4 8 0 q4 4 8 0 q4 -4 8 0 q4 4 8 0 q4 -4 8 0 q4 4 8 0 q4 -4 8 0 q4 4 8 0 q4 -4 8 0 q4 4 8 0 q4 -4 8 0 q4 4 8 0 q4 -4 8 0 q4 4 8 0 q4 -4 8 0 q4 4 8 0 q4 -4 8 0 q4 4 8 0 q4 -4 8 0 q4 4 8 0 q4 -4 8 0 q4 4 8 0 q4 -4 8 0 q4 4 8 0 q4 -4 8 0 q4 4 8 0 q4 -4 8 0 q4 4 8 0 q4 -4 8 0 q4 4 8 0 q4 -4 8 0 q4 4 8 0 q4 -4 8 0 q4 4 8 0" fill="none" stroke="#8fb0dc" stroke-width="1.5" stroke-linecap="round"/>
@@ -8,22 +8,22 @@
 <path d="M85.0 120.0 L171.6 108.1 L264.4 82.7 L357.1 91.2 L468.4 98.1 L555.0 130.0" fill="none" stroke="#3d4a9e" stroke-width="7" stroke-linejoin="round" stroke-linecap="round"/>
 <path d="M85.0 120.0 L171.6 108.1 L264.4 82.7 L357.1 91.2 L468.4 98.1 L555.0 130.0" fill="none" stroke="#f3efe2" stroke-width="1.5" stroke-dasharray="6 6"/>
 <circle cx="85.0" cy="120.0" r="9" fill="#fff" stroke="#3d4a9e" stroke-width="3"/>
-<text x="85.0" y="104.0" text-anchor="middle" font-family="Helvetica, Arial, sans-serif" font-size="12" font-weight="700" fill="#1d2140">Larkspur Quay</text>
-<text x="85.0" y="144.0" text-anchor="middle" font-family="Helvetica, Arial, sans-serif" font-size="9" fill="#5a5f7a">LKQ · 0 mi</text>
+<text x="85.0" y="104.0" text-anchor="middle" font-family="Helvetica, Arial, sans-serif" font-size="12" font-weight="700" fill="#1d2140">Finsbury Park</text>
+<text x="85.0" y="144.0" text-anchor="middle" font-family="Helvetica, Arial, sans-serif" font-size="9" fill="#5a5f7a">FPK · 0 mi</text>
 <circle cx="171.6" cy="108.1" r="6" fill="#fff" stroke="#3d4a9e" stroke-width="3"/>
-<text x="171.6" y="92.1" text-anchor="middle" font-family="Helvetica, Arial, sans-serif" font-size="12" font-weight="400" fill="#1d2140">Saltmarsh Halt</text>
-<text x="171.6" y="132.1" text-anchor="middle" font-family="Helvetica, Arial, sans-serif" font-size="9" fill="#5a5f7a">SMH · 3.5 mi</text>
+<text x="171.6" y="92.1" text-anchor="middle" font-family="Helvetica, Arial, sans-serif" font-size="12" font-weight="400" fill="#1d2140">Stroud Green</text>
+<text x="171.6" y="132.1" text-anchor="middle" font-family="Helvetica, Arial, sans-serif" font-size="9" fill="#5a5f7a">SGR · 3.5 mi</text>
 <circle cx="264.4" cy="82.7" r="6" fill="#fff" stroke="#3d4a9e" stroke-width="3"/>
-<text x="264.4" y="66.7" text-anchor="middle" font-family="Helvetica, Arial, sans-serif" font-size="12" font-weight="400" fill="#1d2140">Gullwing Cove</text>
-<text x="264.4" y="106.7" text-anchor="middle" font-family="Helvetica, Arial, sans-serif" font-size="9" fill="#5a5f7a">GWC · 7.25 mi</text>
+<text x="264.4" y="66.7" text-anchor="middle" font-family="Helvetica, Arial, sans-serif" font-size="12" font-weight="400" fill="#1d2140">Crouch End</text>
+<text x="264.4" y="106.7" text-anchor="middle" font-family="Helvetica, Arial, sans-serif" font-size="9" fill="#5a5f7a">CRE · 7.25 mi</text>
 <circle cx="357.1" cy="91.2" r="6" fill="#fff" stroke="#3d4a9e" stroke-width="3"/>
-<text x="357.1" y="75.2" text-anchor="middle" font-family="Helvetica, Arial, sans-serif" font-size="12" font-weight="400" fill="#1d2140">Fernhaven</text>
-<text x="357.1" y="115.2" text-anchor="middle" font-family="Helvetica, Arial, sans-serif" font-size="9" fill="#5a5f7a">FHV · 11 mi</text>
+<text x="357.1" y="75.2" text-anchor="middle" font-family="Helvetica, Arial, sans-serif" font-size="12" font-weight="400" fill="#1d2140">Highgate</text>
+<text x="357.1" y="115.2" text-anchor="middle" font-family="Helvetica, Arial, sans-serif" font-size="9" fill="#5a5f7a">HGT · 11 mi</text>
 <circle cx="468.4" cy="98.1" r="6" fill="#fff" stroke="#3d4a9e" stroke-width="3"/>
-<text x="468.4" y="82.1" text-anchor="middle" font-family="Helvetica, Arial, sans-serif" font-size="12" font-weight="400" fill="#1d2140">Upper Larkspur</text>
-<text x="468.4" y="122.1" text-anchor="middle" font-family="Helvetica, Arial, sans-serif" font-size="9" fill="#5a5f7a">ULK · 15.5 mi</text>
+<text x="468.4" y="82.1" text-anchor="middle" font-family="Helvetica, Arial, sans-serif" font-size="12" font-weight="400" fill="#1d2140">Muswell Hill</text>
+<text x="468.4" y="122.1" text-anchor="middle" font-family="Helvetica, Arial, sans-serif" font-size="9" fill="#5a5f7a">MSH · 15.5 mi</text>
 <circle cx="555.0" cy="130.0" r="9" fill="#fff" stroke="#3d4a9e" stroke-width="3"/>
-<text x="555.0" y="156.0" text-anchor="middle" font-family="Helvetica, Arial, sans-serif" font-size="12" font-weight="700" fill="#1d2140">Brackenbridge Junction</text>
-<text x="555.0" y="169.0" text-anchor="middle" font-family="Helvetica, Arial, sans-serif" font-size="9" fill="#5a5f7a">BBJ · 19 mi</text>
-<text x="620" y="22" text-anchor="end" font-family="Georgia, serif" font-size="11" fill="#5a5f7a">The Larkspur Line, 19 miles</text>
+<text x="555.0" y="156.0" text-anchor="middle" font-family="Helvetica, Arial, sans-serif" font-size="12" font-weight="700" fill="#1d2140">Alexandra Palace</text>
+<text x="555.0" y="169.0" text-anchor="middle" font-family="Helvetica, Arial, sans-serif" font-size="9" fill="#5a5f7a">APL · 19 mi</text>
+<text x="620" y="22" text-anchor="end" font-family="Georgia, serif" font-size="11" fill="#5a5f7a">The Northern Heights Line, 19 miles</text>
 </svg>

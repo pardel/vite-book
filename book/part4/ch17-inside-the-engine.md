@@ -21,7 +21,7 @@ import type { Plugin } from 'vite'
 
 export function csvTimetable(): Plugin {
   return {
-    name: 'larkspur:csv-timetable',
+    name: 'northern-heights:csv-timetable',
     // hooks go here
   }
 }
@@ -37,7 +37,7 @@ export default defineConfig({
 })
 ```
 
-The name appears in error messages and warnings, so make it say whose plugin it is. A prefix such as `larkspur:` is the convention.
+The name appears in error messages and warnings, so make it say whose plugin it is. A prefix such as `northern-heights:` is the convention.
 
 Vite's own features are plugins too. In a Vite 8 project, CSS, JSON, TypeScript, `import.meta.glob`, assets and `define` are each handled by a built-in plugin, and they all use the same hooks yours will.
 
@@ -47,9 +47,9 @@ Vite's plugin interface is Rollup's, extended. Vite 8 builds with Rolldown, whic
 
 ## From an import to a module
 
-When Vite meets `import departures from './timetables/LKQ.csv'`, three questions are asked, each one a hook. Vite asks every plugin in turn, and the first one to give an answer wins (except `transform`, where every plugin gets a turn):
+When Vite meets `import departures from './timetables/FPK.csv'`, three questions are asked, each one a hook. Vite asks every plugin in turn, and the first one to give an answer wins (except `transform`, where every plugin gets a turn):
 
-1. **`resolveId(source, importer)`**: what does `'./timetables/LKQ.csv'` refer to? The answer is an **id**, usually an absolute file path.
+1. **`resolveId(source, importer)`**: what does `'./timetables/FPK.csv'` refer to? The answer is an **id**, usually an absolute file path.
 2. **`load(id)`**: what is in it? Usually the file's text, read from disk.
 3. **`transform(code, id)`**: turn that text into JavaScript. Each plugin's `transform` receives the code the previous one returned.
 
@@ -57,9 +57,9 @@ Vite's built-in plugins already answer the first two for a file on disk. Nothing
 
 ```text
 [PARSE_ERROR] Expected a semicolon or an implicit semicolon after a statement, but found none
-   ╭─[ src/timetables/LKQ.csv:2:3 ]
+   ╭─[ src/timetables/FPK.csv:2:3 ]
    │
- 2 │ 07:15, Brackenbridge Junction ,2
+ 2 │ 07:15, Alexandra Palace ,2
 ```
 
 A `transform` hook is the fix:
@@ -67,7 +67,7 @@ A `transform` hook is the fix:
 ```ts
 export function csvTimetable(): Plugin {
   return {
-    name: 'larkspur:csv-timetable',
+    name: 'northern-heights:csv-timetable',
     transform: {
       filter: { id: /\.csv$/ },
       handler(code, id) {
@@ -126,7 +126,7 @@ export function stationList(root: string): Plugin {
   const id = 'virtual:stations'
   const resolved = '\0' + id
   return {
-    name: 'larkspur:station-list',
+    name: 'northern-heights:station-list',
     resolveId(source) {
       if (source === id) return resolved
     },
@@ -173,31 +173,31 @@ Write `resolveId` and `load` in `plugins/stations.ts`. The station codes come fr
 ## Patch review: station names
 
 ::: porter
-The timetables are written with station codes (BBJ, SMH), but passengers read names. I have added a small plugin that replaces each code with the station's name. It is a single `transform` hook, eight lines long, and the timetable page now says "Brackenbridge Junction" everywhere it used to say "BBJ".
+The timetables are written with station codes (APL, SGR), but passengers read names. I have added a small plugin that replaces each code with the station's name. It is a single `transform` hook, eight lines long, and the timetable page now says "Alexandra Palace" everywhere it used to say "APL".
 :::
 
-The timetable page looked right. The live departures link at the top of it did not work: it pointed to `https://feed.larkspur.example/departures/Larkspur Quay`, and the feed answered 404 to every passenger who clicked it, all weekend.
+The timetable page looked right. The live departures link at the top of it did not work: it pointed to `https://feed.northern-heights.example/departures/Finsbury Park`, and the feed answered 404 to every passenger who clicked it, all weekend.
 
 Here is PORTER's plugin. One line is wrong.
 
-<Review id="r-17" flaw="16" nudge="Which modules does this hook run on? Which of them contain the text LKQ?">
+<Review id="r-17" flaw="16" nudge="Which modules does this hook run on? Which of them contain the text FPK?">
 
 ```ts:line-numbers
 import type { Plugin } from 'vite'
 
 const NAMES: Record<string, string> = {
-  LKQ: 'Larkspur Quay',
-  SMH: 'Saltmarsh Halt',
-  GWC: 'Gullwing Cove',
-  FHV: 'Fernhaven',
-  ULK: 'Upper Larkspur',
-  BBJ: 'Brackenbridge Junction',
+  FPK: 'Finsbury Park',
+  SGR: 'Stroud Green',
+  CRE: 'Crouch End',
+  HGT: 'Highgate',
+  MSH: 'Muswell Hill',
+  APL: 'Alexandra Palace',
 }
 
 /** Timetables are written with station codes. Passengers read names. */
 export function stationNames(): Plugin {
   return {
-    name: 'larkspur:station-names',
+    name: 'northern-heights:station-names',
     transform(code) {
       for (const [short, name] of Object.entries(NAMES)) {
         code = code.replaceAll(short, name)
@@ -212,7 +212,7 @@ export function stationNames(): Plugin {
 
 **Line 16: a `transform` with no filter, and no check of the id, runs on every module.** Not only the timetables. Every TypeScript file in `src/`, every CSS file, every dependency in `node_modules`, and Vite's own helper modules. Each one has its codes replaced, wherever they appear and whatever they mean.
 
-In `feed.ts`, `const HOME = 'LKQ'` became `const HOME = 'Larkspur Quay'`, and the feed URL was built from it. Any file that mentions a code is changed: an API parameter, a CSS class, a lookup key, a test fixture. It also changes import paths. Had the timetable been saved as `LKQ.csv`, the import of `./timetables/LKQ.csv` would have become `./timetables/Larkspur Quay.csv`, and the build would have failed, which would at least have been noticed.
+In `feed.ts`, `const HOME = 'FPK'` became `const HOME = 'Finsbury Park'`, and the feed URL was built from it. Any file that mentions a code is changed: an API parameter, a CSS class, a lookup key, a test fixture. It also changes import paths. Had the timetable been saved as `FPK.csv`, the import of `./timetables/FPK.csv` would have become `./timetables/Finsbury Park.csv`, and the build would have failed, which would at least have been noticed.
 
 Say which modules the hook is for:
 
@@ -247,7 +247,7 @@ npm run check 17.3
 
 ::: logbook
 <!-- #region logbook -->
-- **A plugin is an object with a `name` and hooks.** Name it after its owner: `larkspur:csv-timetable`.
+- **A plugin is an object with a `name` and hooks.** Name it after its owner: `northern-heights:csv-timetable`.
 - **`resolveId` finds a module, `load` reads it, `transform` changes it.** Every plugin's `transform` gets a turn, in order.
 - **Every `transform` should say which modules it is for**, with a `filter`, or at least a check of `id`. Without one, it runs on everything, `node_modules` included.
 - **A virtual module's resolved id starts with `\0`**, so that other plugins leave it alone.

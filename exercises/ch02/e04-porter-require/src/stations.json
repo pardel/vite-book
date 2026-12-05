@@ -1,8 +1,8 @@
 [
-  { "code": "LKQ", "name": "Larkspur Quay", "miles": 0 },
-  { "code": "SMH", "name": "Saltmarsh Halt", "miles": 3.5 },
-  { "code": "GWC", "name": "Gullwing Cove", "miles": 7.25 },
-  { "code": "FHV", "name": "Fernhaven", "miles": 11 },
-  { "code": "ULK", "name": "Upper Larkspur", "miles": 15.5 },
-  { "code": "BBJ", "name": "Brackenbridge Junction", "miles": 19 }
+  { "code": "FPK", "name": "Finsbury Park", "miles": 0 },
+  { "code": "SGR", "name": "Stroud Green", "miles": 3.5 },
+  { "code": "CRE", "name": "Crouch End", "miles": 7.25 },
+  { "code": "HGT", "name": "Highgate", "miles": 11 },
+  { "code": "MSH", "name": "Muswell Hill", "miles": 15.5 },
+  { "code": "APL", "name": "Alexandra Palace", "miles": 19 }
 ]

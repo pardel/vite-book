@@ -2,7 +2,7 @@ import { beforeEach, describe, expect, test } from 'vitest'
 import { screen, within } from '@testing-library/dom'
 import { drawBoard } from './board-view'
 
-const BBJ = 'Brackenbridge Junction'
+const APL = 'Alexandra Palace'
 
 describe('drawBoard', () => {
   beforeEach(() => {
@@ -10,9 +10,9 @@ describe('drawBoard', () => {
   })
 
   test('draws one row for each departure', () => {
-    drawBoard(document.body, 'Larkspur Quay', [
-      { time: '07:15', destination: BBJ, status: 'On time' },
-      { time: '08:45', destination: BBJ, status: '7 min late' },
+    drawBoard(document.body, 'Finsbury Park', [
+      { time: '07:15', destination: APL, status: 'On time' },
+      { time: '08:45', destination: APL, status: '7 min late' },
     ])
     const table = screen.getByRole('table')
     // A header row, and two departures.

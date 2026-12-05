@@ -45,7 +45,7 @@ npm run signals
 ```
 
 ```text
-  LARKSPUR LINE · SIGNAL BOX
+  NORTHERN HEIGHTS · SIGNAL BOX
 
   Part 1 The shunting yard
     1  First light                 ● ● ● ●  0/4

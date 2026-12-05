@@ -1,7 +1,7 @@
 {
-  "name": "@larkspur/fares",
+  "name": "@northern-heights/fares",
   "version": "2.1.0",
-  "description": "Fares for the Larkspur Line and its neighbours.",
+  "description": "Fares for the Northern Heights Line and its neighbours.",
   "files": [
     "dist"
   ],

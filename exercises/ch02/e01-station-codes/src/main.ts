@@ -4,7 +4,7 @@
 import { format } from 'date-fns'
 import { stationName } from '@stations/codes'
 
-document.querySelector('#station')!.textContent = stationName('LKQ')
+document.querySelector('#station')!.textContent = stationName('FPK')
 
 const clock = document.querySelector('#clock')!
 const tick = () => (clock.textContent = format(new Date(), 'HH:mm:ss'))

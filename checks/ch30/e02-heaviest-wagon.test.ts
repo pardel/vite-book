@@ -24,6 +24,6 @@ describe('30.2 The heaviest wagon', () => {
     const size = out.file(entry).length
     signal(size > 0, 'cannot find the home page script in dist/index.html')
     signal(size < 10_000, `the home page's script is ${(size / 1000).toFixed(0)} kB: something only the map needs is in it`)
-    signal(out.js().includes('Larkspur Line, surveyed 1961'), 'the surveyed track is not in the build at all: the map still needs it, when it is opened')
+    signal(out.js().includes('Northern Heights Line, surveyed 1953'), 'the surveyed track is not in the build at all: the map still needs it, when it is opened')
   })
 })

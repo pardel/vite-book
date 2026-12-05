@@ -1,12 +1,12 @@
 import { MILEPOSTS, singleFare } from './fares'
 
 const NAMES: Record<string, string> = {
-  LKQ: 'Larkspur Quay',
-  SMH: 'Saltmarsh Halt',
-  GWC: 'Gullwing Cove',
-  FHV: 'Fernhaven',
-  ULK: 'Upper Larkspur',
-  BBJ: 'Brackenbridge Junction',
+  FPK: 'Finsbury Park',
+  SGR: 'Stroud Green',
+  CRE: 'Crouch End',
+  HGT: 'Highgate',
+  MSH: 'Muswell Hill',
+  APL: 'Alexandra Palace',
 }
 
 /**

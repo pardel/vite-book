@@ -29,9 +29,9 @@ describe('27.2 An edge gauge', () => {
 
   test('the edge function answers requests, and says where it ran', async () => {
     const edge = await fresh<{ default: { fetch(r: Request): Promise<Response> } }>(dir, 'dist/edge/entry-edge.js')
-    const response = await edge.default.fetch(new Request('https://larkspur.example/BBJ'))
+    const response = await edge.default.fetch(new Request('https://northern-heights.example/APL'))
     const html = await response.text()
-    signal(response.status === 200 && html.includes('Departures from Brackenbridge Junction'), 'the edge function did not answer /BBJ with the board')
+    signal(response.status === 200 && html.includes('Departures from Alexandra Palace'), 'the edge function did not answer /APL with the board')
     signal(html.includes('by the edge server'), `the edge function says "${html.match(/by the \w+ server/)?.[0] ?? html.slice(-60)}": define __RUNTIME__ as "edge" in that environment`)
   })
 

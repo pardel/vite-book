@@ -27,7 +27,7 @@ function editionIdentifiers(node: unknown, found: Node[] = []): Node[] {
  */
 export function editionStamp(edition: string): Plugin {
   return {
-    name: 'larkspur:edition-stamp',
+    name: 'northern-heights:edition-stamp',
     transform: {
       // Only modules that mention __EDITION__ at all are worth parsing.
       filter: { id: /\.[cm]?[jt]sx?$/, code: '__EDITION__' },
