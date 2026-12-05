@@ -16,7 +16,7 @@ Each row is an idiom PORTER reaches for, what to write in its place, and what ha
 | `import.meta.globEager('./notices/*.md')` | `import.meta.glob('./notices/*.md', { eager: true })` | Left in the bundle as written. Builds, then throws when it runs. ([Chapter 2](/part1/ch02-coupling)) |
 | `import.meta.glob('./notices/*.md', { as: 'raw' })` | `{ query: '?raw', import: 'default' }` | The old option is ignored, so each file is imported as JavaScript. Builds, then fails when it runs. ([Chapter 2](/part1/ch02-coupling)) |
 | `<img src="/src/assets/route-map.svg">` in a string | `import routeMap from './assets/route-map.svg'` | Works in the dev server. A broken image in production, with no warning. ([Chapter 3](/part1/ch03-luggage)) |
-| `'/larkspur/timetable.pdf'` | `` `${import.meta.env.BASE_URL}timetable.pdf` `` | Works until the base changes. ([Chapter 3](/part1/ch03-luggage)) |
+| `'/northern-heights/timetable.pdf'` | `` `${import.meta.env.BASE_URL}timetable.pdf` `` | Works until the base changes. ([Chapter 3](/part1/ch03-luggage)) |
 | `module.hot.accept()` | `import.meta.hot.accept()`, inside `if (import.meta.hot)` | `module` is not defined in the browser. ([Chapter 4](/part1/ch04-changing-carriages)) |
 | `const hot = import.meta.hot; hot.accept()` | `import.meta.hot.accept()`, written out in full | Every save reloads the page, without an error. ([Chapter 4](/part1/ch04-changing-carriages)) |
 | `setInterval(…)` in a self-accepting module | Keep the handle and clear it in `import.meta.hot.dispose` | One more interval every save. ([Chapter 4](/part1/ch04-changing-carriages)) |
@@ -68,7 +68,7 @@ Each row is an idiom PORTER reaches for, what to write in its place, and what ha
 | A `vi.spyOn` in the first test that later tests rely on | A stand-in in every test that needs one, and `restoreMocks: true` | The tests pass together and fail alone, or in another order. ([Chapter 13](/part3/ch13-dummy-loads)) |
 | A `vi.mock` factory that uses a variable from the file | The answer set inside each test, or `vi.hoisted(() => …)` | `Cannot access '…' before initialization`: the factory is hoisted above the variable. ([Chapter 13](/part3/ch13-dummy-loads)) |
 | `document.querySelector('td:nth-child(2)')` | `screen.getByRole('cell', { name: … })`, `getByLabelText`, `getByText` | The test breaks when a column is added, and never notices a missing label. ([Chapter 14](/part3/ch14-inspection-photographs)) |
-| `input.value = 'Fernhaven'` to fill in a form | `await user.selectOptions(…)`, `await user.type(…)` from `user-event` | The page's own event handlers never run. ([Chapter 14](/part3/ch14-inspection-photographs)) |
+| `input.value = 'Highgate'` to fill in a form | `await user.selectOptions(…)`, `await user.type(…)` from `user-event` | The page's own event handlers never run. ([Chapter 14](/part3/ch14-inspection-photographs)) |
 | `vitest -u` when a snapshot fails | Read the diff first: fix the code if the change is a bug | The bug is written into the snapshot, and the test checks that it stays. ([Chapter 14](/part3/ch14-inspection-photographs)) |
 | `await new Promise((r) => setTimeout(r, 1000))` before an assertion | `await expect.element(locator).toBeVisible()` | Too short on a slow machine, too long on a fast one: a test that fails at random. ([Chapter 15](/part3/ch15-real-track)) |
 | `coverage.exclude: ['src/delay-repay.ts']` because it is hard to test | Tests for it, or a lower threshold with a comment saying why | The report says 100% of a codebase that no longer includes the risky file. ([Chapter 16](/part3/ch16-track-survey)) |
@@ -85,7 +85,7 @@ Each row is an idiom PORTER reaches for, what to write in its place, and what ha
 | A plugin that turns a file into JavaScript, with no `enforce` | `enforce: 'pre'` | Vite's own plugin reads the file first, and fails on it. ([Chapter 19](/part4/ch19-fast-engines)) |
 | `this.parse(code)` in a hook with no filter | `filter: { id: …, code: 'the text you are looking for' }` | Every module in the build is parsed, to change two. ([Chapter 19](/part4/ch19-fast-engines)) |
 | `loadEnv(mode, root, '')`, exported to the page | The public settings, picked by name | The build machine's whole environment, and every secret in `.env`, is in the bundle. ([Chapter 20](/part4/ch20-audit-timetable-plugin)) |
-| `filter: { id: /\.csv/ }` | `/\.csv$/` | `LKQ.csv?url` and `?raw` are transformed too, and come out wrong. ([Chapter 20](/part4/ch20-audit-timetable-plugin)) |
+| `filter: { id: /\.csv/ }` | `/\.csv$/` | `FPK.csv?url` and `?raw` are transformed too, and come out wrong. ([Chapter 20](/part4/ch20-audit-timetable-plugin)) |
 | `emitFile({ fileName: 'assets/timetable.json' })` | `name: 'timetable.json'` for a hash, or a fixed name outside `assets/` | A file with no hash is cached for a year as if it had one. ([Chapter 20](/part4/ch20-audit-timetable-plugin)) |
 
 ## Across environments and frameworks
@@ -105,9 +105,9 @@ Each row is an idiom PORTER reaches for, what to write in its place, and what ha
 | `vitest.config.ts` left after `vp migrate` | Its settings in the `test` block of `vite.config.ts`, and the file deleted | `vp test` reads it, and ignores the `test` block. ([Chapter 21](/part5/ch21-one-timetable)) |
 | `lint: {}`, trusting the defaults | `categories: { correctness: 'error' }` and `options: { typeAware: true, typeCheck: true }` | Correctness findings are warnings, types are not checked, and `vp check` passes. ([Chapter 22](/part5/ch22-inspection)) |
 | `/* oxlint-disable */`, `// @ts-ignore` | Fix the code, or disable one rule on one line, with a reason | A green check on a bug the tools had found. ([Chapter 22](/part5/ch22-inspection)) |
-| A cached task that reads an undeclared environment variable | `cache: { env: ['LARKSPUR_EDITION'] }` | The task never sees the variable, and a change to it is a cache hit. ([Chapter 23](/part5/ch23-timetabled-work)) |
+| A cached task that reads an undeclared environment variable | `cache: { env: ['NORTHERN_HEIGHTS_EDITION'] }` | The task never sees the variable, and a change to it is a cache hit. ([Chapter 23](/part5/ch23-timetabled-work)) |
 | A cached `publish` or `deploy` task | `cache: false` | The second run replays the first one's output, and publishes nothing. ([Chapter 23](/part5/ch23-timetabled-work)) |
 | `"ready": "vp check && vp run -r build"` | Build the libraries first: `vp run -r build && vp check` | A fresh clone cannot find the library's types: `TS2307`. ([Chapter 24](/part5/ch24-the-network)) |
-| `import … from '../../../packages/fares/src/price'` | `import … from '@larkspur/fares'`, with `"workspace:*"` | The app passes while the package as published is broken. ([Chapter 24](/part5/ch24-the-network)) |
+| `import … from '../../../packages/fares/src/price'` | `import … from '@northern-heights/fares'`, with `"workspace:*"` | The app passes while the package as published is broken. ([Chapter 24](/part5/ch24-the-network)) |
 | A runtime dependency in `devDependencies` | `dependencies`, or `peerDependencies` for a framework | `vp pack` copies the whole package into the library. ([Chapter 25](/part5/ch25-rolling-stock)) |
 | An `exports` map written by hand | `pack: { exports: true, publint: true }` | The map names files the build does not write, and only the users find out. ([Chapter 25](/part5/ch25-rolling-stock)) |

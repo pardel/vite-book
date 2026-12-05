@@ -126,7 +126,7 @@ A framework draws components. A **meta-framework** builds whole sites from them,
 
 They add much the same things, and you have met the parts:
 
-- **Routing from files**: `pages/stations/[code].vue` is the page for `/stations/LKQ`. A virtual module (Chapter 17) lists the routes, made from the folder.
+- **Routing from files**: `pages/stations/[code].vue` is the page for `/stations/FPK`. A virtual module (Chapter 17) lists the routes, made from the folder.
 - **Server rendering and hydration** (Chapter 26), set up for you, with **data loading** on the server before the page is drawn.
 - **Server code beside page code**: functions marked as server-only, which never reach the browser (Chapter 27's problem, solved by convention and a plugin).
 - **Deployment adapters**: the same app built for Node, for static hosting, or for an edge platform, each a different set of environments (Chapter 27).
@@ -149,10 +149,10 @@ A Vue app works in the dev server. After an upgrade, the build fails with `Faile
 ## Patch review: next trains
 
 ::: porter
-The supplier wanted a widget for the next trains that every site on the railway can use, so I have made `@larkspur/next-trains` a package of its own, built with Vite's library mode. It is self-contained: it bundles everything it needs, including React, so it works the same whatever version of React a site has. It renders correctly in its own demo page.
+The supplier wanted a widget for the next trains that every site on the railway can use, so I have made `@northern-heights/next-trains` a package of its own, built with Vite's library mode. It is self-contained: it bundles everything it needs, including React, so it works the same whatever version of React a site has. It renders correctly in its own demo page.
 :::
 
-The station screen at Larkspur Quay showed a white page from the morning the widget was installed. The browser's console said:
+The station screen at Finsbury Park showed a white page from the morning the widget was installed. The browser's console said:
 
 ```text
 Invalid hook call. Hooks can only be called inside of the body of a function component.

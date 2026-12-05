@@ -1,11 +1,11 @@
-// Fares on the Larkspur Line. Mileposts are measured from Larkspur Quay.
+// Fares on the Northern Heights Line. Mileposts are measured from Finsbury Park.
 export const MILEPOSTS: Record<string, number> = {
-  LKQ: 0, // Larkspur Quay
-  SMH: 3.5, // Saltmarsh Halt
-  GWC: 7.25, // Gullwing Cove
-  FHV: 11, // Fernhaven
-  ULK: 14.5, // Upper Larkspur
-  BBJ: 17.75, // Brackenbridge Junction
+  FPK: 0, // Finsbury Park
+  SGR: 3.5, // Stroud Green
+  CRE: 7.25, // Crouch End
+  HGT: 11, // Highgate
+  MSH: 14.5, // Muswell Hill
+  APL: 17.75, // Alexandra Palace
 }
 
 export interface FareOptions {

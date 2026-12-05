@@ -1,7 +1,7 @@
 // Station name boards, in the trust's lettering.
 import { stationName } from './names'
 
-const lettering = 'font-family: "Larkspur Gill", sans-serif; letter-spacing: 0.08em'
+const lettering = 'font-family: "Heights Gill", sans-serif; letter-spacing: 0.08em'
 
 export const SIGN_STYLE = makeStyle()
 

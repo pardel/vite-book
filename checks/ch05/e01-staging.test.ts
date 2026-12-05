@@ -2,8 +2,8 @@ import { describe, expect, test } from 'vitest'
 import { buildExercise, exercise, signal } from '../support/rail'
 
 const dir = exercise('ch05/e01-staging')
-const LIVE = 'https://tickets.larkspurline.org.uk/api'
-const STAGING = 'https://staging.tickets.larkspurline.org.uk/api'
+const LIVE = 'https://tickets.northern-heights.example/api'
+const STAGING = 'https://staging.tickets.northern-heights.example/api'
 const BANNER = 'Tickets bought here are not real'
 
 describe('5.1 Staging', () => {

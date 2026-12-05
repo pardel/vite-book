@@ -8,7 +8,7 @@
     It draws a <table class="board"> with a <tbody> holding one row per train,
     earliest first (times are "HH:MM"), at most `limit` of them:
   
-      <tr><td>07:15</td><td>Brackenbridge Junction</td><td>2</td></tr>
+      <tr><td>07:15</td><td>Alexandra Palace</td><td>2</td></tr>
   
     With no departures at all, it draws <p class="board-empty">No more trains today</p>
     and no table.

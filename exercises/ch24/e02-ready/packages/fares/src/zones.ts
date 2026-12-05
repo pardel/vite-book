@@ -1,4 +1,4 @@
-const ZONES: Record<string, number> = { LKQ: 1, BBJ: 1, SMH: 2, GWC: 3, FHV: 3 }
+const ZONES: Record<string, number> = { FPK: 1, APL: 1, SGR: 2, CRE: 3, HGT: 3 }
 
 /** The fare zone a station is in. */
 export function zoneOf(code: string): number {

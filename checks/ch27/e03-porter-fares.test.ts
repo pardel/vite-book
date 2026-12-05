@@ -24,7 +24,7 @@ describe('27.3 The fare table', () => {
   test('the server can still use fares.server.ts', async () => {
     await withDevServer(dir, async (server) => {
       const fares = await server.environments.ssr.runner.import('/src/fares.server.ts')
-      expect(fares.priceFor('LKQ-BBJ', 'single'), 'a single from LKQ to BBJ, on the server').toBe(4.2)
+      expect(fares.priceFor('FPK-APL', 'single'), 'a single from FPK to APL, on the server').toBe(4.2)
     })
   })
 

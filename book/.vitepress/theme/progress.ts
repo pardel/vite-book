@@ -3,7 +3,7 @@
 import { reactive } from 'vue'
 import { inBrowser } from 'vitepress'
 
-const KEY = 'larkspur-line:v1'
+const KEY = 'northern-heights:v1'
 
 interface Saved {
   done: Record<string, true>

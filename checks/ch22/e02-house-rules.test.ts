@@ -20,7 +20,7 @@ function checkWith(code: string) {
 
 describe('22.2 House rules', () => {
   test('== fails the check', () => {
-    const run = checkWith("export const isQuay = (code: string): boolean => code == 'LKQ'\n")
+    const run = checkWith("export const isQuay = (code: string): boolean => code == 'FPK'\n")
     signal(run.code !== 0 && run.output.includes('eqeqeq'), `a file that compares with == passes vp check: turn on eqeqeq as an error:\n${tail(run)}`)
   })
 

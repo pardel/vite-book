@@ -1,9 +1,9 @@
 import type { Plugin } from 'vite'
 
-/** import departures from './timetables/LKQ.csv' gives one object per row. */
+/** import departures from './timetables/FPK.csv' gives one object per row. */
 export function csvTimetable(): Plugin {
   return {
-    name: 'larkspur:csv-timetable',
+    name: 'northern-heights:csv-timetable',
     transform(code, id) {
       if (!id.endsWith('.csv')) return
       const [header, ...lines] = code.split(/\r?\n/).filter((line) => line.trim() !== '')

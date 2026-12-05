@@ -1,6 +1,6 @@
 import { drawMap, type Line } from './map/draw'
 
-document.querySelector('#next')!.textContent = 'Next train: 09:12 to Bramble Junction'
+document.querySelector('#next')!.textContent = 'Next train: 09:12 to Cranley Gardens'
 
 document.querySelector('#show-map')!.addEventListener('click', async () => {
   const canvas = document.querySelector<HTMLCanvasElement>('#map')!

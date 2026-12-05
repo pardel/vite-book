@@ -8,7 +8,7 @@ import type { Plugin } from 'vite'
  *   import { stations } from 'virtual:stations'
  *
  * `stations` is the code of every station with a timetable in
- * src/timetables (LKQ.csv gives 'LKQ'), in alphabetical order. Adding a
+ * src/timetables (FPK.csv gives 'FPK'), in alphabetical order. Adding a
  * timetable adds a station, with no list to keep up to date by hand.
  */
 export function stationList(root: string): Plugin {
@@ -17,7 +17,7 @@ export function stationList(root: string): Plugin {
   // The \0 tells other plugins this is not a file, so they leave it alone.
   const resolved = '\0' + id
   return {
-    name: 'larkspur:station-list',
+    name: 'northern-heights:station-list',
     resolveId(source) {
       if (source === id) return resolved
     },

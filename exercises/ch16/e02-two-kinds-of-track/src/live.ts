@@ -1,4 +1,4 @@
-const FEED = 'https://feed.larkspur.example'
+const FEED = 'https://feed.northern-heights.example'
 
 /** Asks the signalling feed how many minutes late a service is running. */
 export async function minutesLate(service: string): Promise<number> {

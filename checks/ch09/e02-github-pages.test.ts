@@ -5,11 +5,11 @@ const dir = exercise('ch09/e02-github-pages')
 const workflow = () => source(dir, '.github/workflows/pages.yml').replace(/^\s*#.*$/gm, '')
 
 describe('9.2 GitHub Pages', () => {
-  test('the built page loads its script from /larkspur-line/', async () => {
+  test('the built page loads its script from /northern-heights/', async () => {
     const out = await buildExercise(dir)
     expect(out.error).toBeUndefined()
     const src = out.file('index.html').match(/<script type="module"[^>]*src="([^"]+)"/)?.[1] ?? ''
-    expect(src, 'the script URL in dist/index.html').toMatch(/^\/larkspur-line\/assets\//)
+    expect(src, 'the script URL in dist/index.html').toMatch(/^\/northern-heights\/assets\//)
   })
 
   test('the workflow uploads the built site', () => {

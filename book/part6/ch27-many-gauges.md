@@ -122,7 +122,7 @@ Cannot access "node:fs.readFileSync" in client code.
 TypeError: … is not a function
 ```
 
-And a volunteer found that two of the staff discount codes had been posted on a forum for rail enthusiasts, with the note "found in the Larkspur Line's JavaScript".
+And a volunteer found that two of the staff discount codes had been posted on a forum for rail enthusiasts, with the note "found in the Northern Heights Line's JavaScript".
 
 Here are PORTER's two files. One line is wrong.
 
@@ -177,7 +177,7 @@ Then make the name mean something. A plugin that fails the client build when a `
 ```ts
 export function serverOnly(): Plugin {
   return {
-    name: 'larkspur:server-only',
+    name: 'northern-heights:server-only',
     applyToEnvironment: (environment) => environment.config.consumer === 'client',
     enforce: 'pre',
     resolveId: {

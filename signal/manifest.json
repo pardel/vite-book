@@ -226,9 +226,9 @@
           ],
           "check": "checks/ch03/e03-poster-link.test.ts",
           "hints": [
-            "Two separate problems: the site lives under /larkspur/, and the PDF must keep the exact name the posters print. Build it and look at dist/ to see both.",
+            "Two separate problems: the site lives under /northern-heights/, and the PDF must keep the exact name the posters print. Build it and look at dist/ to see both.",
             "The base option tells Vite where the site will live. Files in public/ are copied to the output as they are, with no hash, and are never imported.",
-            "base: '/larkspur/' in the config; move the PDF to public/timetable.pdf; link.href = `${import.meta.env.BASE_URL}timetable.pdf`."
+            "base: '/northern-heights/' in the config; move the PDF to public/timetable.pdf; link.href = `${import.meta.env.BASE_URL}timetable.pdf`."
           ]
         },
         {
@@ -318,7 +318,7 @@
           "hints": [
             "`vite build --mode staging` loads .env, then .env.staging on top of it. The second file does not exist yet.",
             "import.meta.env.MODE is the mode, as a string the build replaces. A test like `if (import.meta.env.MODE === 'staging')` becomes `if (false)` in a production build, and the code inside it is removed.",
-            "Create .env.staging with VITE_TICKETS_API=https://staging.tickets.larkspurline.org.uk/api, and wrap the banner call: if (import.meta.env.MODE === 'staging') showStagingBanner(document.querySelector('#banner')!)."
+            "Create .env.staging with VITE_TICKETS_API=https://staging.tickets.northern-heights.example/api, and wrap the banner call: if (import.meta.env.MODE === 'staging') showStagingBanner(document.querySelector('#banner')!)."
           ]
         },
         {
@@ -377,13 +377,13 @@
         },
         {
           "id": "6.2",
-          "title": "Fernhaven screens",
-          "dir": "exercises/ch06/e02-fernhaven-screens",
+          "title": "Highgate screens",
+          "dir": "exercises/ch06/e02-highgate-screens",
           "edit": [
             "vite.config.ts",
             "src/board.ts"
           ],
-          "check": "checks/ch06/e02-fernhaven-screens.test.ts",
+          "check": "checks/ch06/e02-highgate-screens.test.ts",
           "hints": [
             "build.target says which browsers the bundle must run in. The default is browsers from the start of 2026: Chrome 111 and later.",
             "With target: 'chrome87', Vite rewrites syntax Chrome 87 cannot parse. It does not add methods that Chrome 87 lacks, and arrays had no .at() until Chrome 92.",
@@ -558,9 +558,9 @@
           ],
           "check": "checks/ch09/e02-github-pages.test.ts",
           "hints": [
-            "The site is published under /larkspur-line/, not at the root of the domain. Chapter 3 covered which option that needs.",
+            "The site is published under /northern-heights/, not at the root of the domain. Chapter 3 covered which option that needs.",
             "GitHub Pages has no setting for app routes, but it serves 404.html for any path it has no file for. The upload step needs to know which folder to publish.",
-            "base: '/larkspur-line/' in the config; in the workflow, a step `- run: cp dist/index.html dist/404.html` after the build, and `path: dist` for upload-pages-artifact."
+            "base: '/northern-heights/' in the config; in the workflow, a step `- run: cp dist/index.html dist/404.html` after the build, and `path: dist` for upload-pages-artifact."
           ]
         },
         {
@@ -718,7 +718,7 @@
           "hints": [
             "Turn each test.todo into a test. Read the comment above singleFare: each bullet point is a rule, and each rule needs a test that would fail if the rule were broken.",
             "Pick inputs where breaking the rule would change the answer. A child fare that is already a multiple of 10p after halving cannot show that rounding is missing; a short child journey is the only way to reach the £1.50 minimum.",
-            "For example: singleFare('BBJ', 'LKQ') is 444; singleFare('LKQ', 'BBJ', { child: true }) is 220; singleFare('LKQ', 'SMH', { child: true }) is 150; and expect(() => singleFare('LKQ', 'XYZ')).toThrow(RangeError)."
+            "For example: singleFare('APL', 'FPK') is 444; singleFare('FPK', 'APL', { child: true }) is 220; singleFare('FPK', 'SGR', { child: true }) is 150; and expect(() => singleFare('FPK', 'XYZ')).toThrow(RangeError)."
           ]
         },
         {
@@ -787,7 +787,7 @@
           "hints": [
             "minutesLate returns a promise. Make each test async, and await what you are checking.",
             "For the rejections, the check breaks live.ts so that an unknown service resolves to 0. A test with try/catch, and the expect inside the catch, still passes then. Use .rejects instead.",
-            "await expect(minutesLate('09:99 XYZ')).rejects.toThrow(RangeError) and await expect(minutesLate('11:45 LKQ')).rejects.toThrow(CancelledError). The 08:45 is expected at 08:43, so it is 0 minutes late."
+            "await expect(minutesLate('09:99 XYZ')).rejects.toThrow(RangeError) and await expect(minutesLate('11:45 FPK')).rejects.toThrow(CancelledError). The 08:45 is expected at 08:43, so it is 0 minutes late."
           ]
         },
         {
@@ -842,7 +842,7 @@
           "hints": [
             "Give announce a vi.fn() as its say function, then ask the stand-in what happened to it.",
             "expect(say).not.toHaveBeenCalled() for a train on time; toHaveBeenCalledWith(text) for the exact words; toHaveBeenCalledTimes(1) for \"once\".",
-            "Use a '1 min late' row for the singular, and a 'Cancelled' row checked with both toHaveBeenCalledTimes(1) and toHaveBeenCalledWith('We are sorry to announce that the 11:45 to Brackenbridge Junction has been cancelled.')."
+            "Use a '1 min late' row for the singular, and a 'Cancelled' row checked with both toHaveBeenCalledTimes(1) and toHaveBeenCalledWith('We are sorry to announce that the 11:45 to Alexandra Palace has been cancelled.')."
           ]
         },
         {
@@ -900,7 +900,7 @@
           ],
           "hints": [
             "The first run fails with \"document is not defined\": Node has no DOM. Create vite.config.ts with test: { environment: 'jsdom' }.",
-            "Draw the board into document.body, then find things the way a reader would: screen.getByRole('table', { name: 'Departures from Fernhaven' }), screen.getAllByRole('columnheader'), screen.getByText('No more departures today').",
+            "Draw the board into document.body, then find things the way a reader would: screen.getByRole('table', { name: 'Departures from Highgate' }), screen.getAllByRole('columnheader'), screen.getByText('No more departures today').",
             "For the destination test, draw a departure whose status contains HTML, such as '<b>Delayed</b>', and check that screen.getByText('<b>Delayed</b>') finds it as text."
           ]
         },
@@ -917,8 +917,8 @@
           ],
           "hints": [
             "Copy the first test's steps into a helper, findFare(from, to, child), that returns screen.getByRole('status').textContent.",
-            "Tick the box with await user.click(screen.getByLabelText('Child ticket')). Larkspur Quay to Brackenbridge Junction is £2.20 for a child.",
-            "For 'replaces the last answer', search twice in one test and check the status shows only the second fare: Larkspur Quay to Saltmarsh Halt is £1.92."
+            "Tick the box with await user.click(screen.getByLabelText('Child ticket')). Finsbury Park to Alexandra Palace is £2.20 for a child.",
+            "For 'replaces the last answer', search twice in one test and check the status shows only the second fare: Finsbury Park to Stroud Green is £1.92."
           ]
         },
         {
@@ -954,7 +954,7 @@
             "src/__snapshots__/poster.test.ts.snap"
           ],
           "hints": [
-            "Read the .snap file as a passenger would. When does the first train leave Fernhaven?",
+            "Read the .snap file as a passenger would. When does the first train leave Highgate?",
             "byTime compares the times as text, so '10:15' comes before '7:15'. Compare minutes after midnight instead: hours * 60 + minutes.",
             "After the fix, the snapshot test fails, as it should: run npx vitest run -u, read the new .snap file, and add a test that checks the order by itself."
           ]
@@ -1151,7 +1151,7 @@
             "plugins/station-names.ts"
           ],
           "hints": [
-            "Build the site and search dist/ for 'Larkspur Quay'. Which of the places it appears should still say LKQ?",
+            "Build the site and search dist/ for 'Finsbury Park'. Which of the places it appears should still say FPK?",
             "The transform has no filter and no check of the id, so it rewrites every module: feed.ts too.",
             "Use the object form with filter: { id: /\\.csv$/ }, and move the loop into handler(code)."
           ]
@@ -1179,7 +1179,7 @@
           ],
           "hints": [
             "configureServer(server) receives the dev server. server.middlewares.use('/api/departures', fn) runs fn for URLs under that path, with the path taken off req.url.",
-            "req.url is '/LKQ'. Check that it looks like a station code (/^\\/[A-Z]{3}$/); if not, call next(). Read fixtures/departures/LKQ.json if it exists and answer with res.end, Content-Type application/json.",
+            "req.url is '/FPK'. Check that it looks like a station code (/^\\/[A-Z]{3}$/); if not, call next(). Read fixtures/departures/FPK.json if it exists and answer with res.end, Content-Type application/json.",
             "For a code with no fixture, set res.statusCode = 404 and end with JSON { error: 'No such station: XYZ' }. Add apply: 'serve' so the build leaves the plugin out."
           ]
         },
@@ -1197,7 +1197,7 @@
           "hints": [
             "transformIndexHtml runs on each page, in the dev server and the build.",
             "Return an array of tag descriptors rather than a changed string: { tag, attrs, injectTo }.",
-            "One meta tag, attrs { name: 'larkspur:edition', content: edition }, and one link, attrs { rel: 'preconnect', href: 'https://feed.larkspur.example' }, both with injectTo: 'head'."
+            "One meta tag, attrs { name: 'northern-heights:edition', content: edition }, and one link, attrs { rel: 'preconnect', href: 'https://feed.northern-heights.example' }, both with injectTo: 'head'."
           ]
         },
         {
@@ -1304,7 +1304,7 @@
           "hints": [
             "Build the site and search dist/ for fd_live_. Then for your user name.",
             "loadEnv's third argument is the prefix a variable must start with. Every name starts with ''.",
-            "Read with the prefix 'LARKSPUR_', then keep only LARKSPUR_EDITION and LARKSPUR_HELPLINE by name: the feed token starts with LARKSPUR_ too."
+            "Read with the prefix 'NORTHERN_HEIGHTS_', then keep only NORTHERN_HEIGHTS_EDITION and NORTHERN_HEIGHTS_HELPLINE by name: the feed token starts with NORTHERN_HEIGHTS_ too."
           ]
         },
         {
@@ -1358,7 +1358,7 @@
           ],
           "hints": [
             "Build the site and find what main.ts's spreadsheet variable became.",
-            "The id of the ?url import is src/timetables/LKQ.csv?url. Does /\\.csv/ match it?",
+            "The id of the ?url import is src/timetables/FPK.csv?url. Does /\\.csv/ match it?",
             "End the pattern with $: filter: { id: /\\.csv$/ }."
           ]
         },
@@ -1374,7 +1374,7 @@
             "plugins/feed-stub.ts"
           ],
           "hints": [
-            "Start the dev server and request /api/departures/SMH. What status and type come back?",
+            "Start the dev server and request /api/departures/SGR. What status and type come back?",
             "next() passes the request on to Vite, which answers unknown paths with index.html. The comment promises a 404.",
             "Answer it: res.statusCode = 404 and res.end(JSON.stringify({ error: `No such station: ${code}` })). Check the code is three capital letters first, and call next() if it is not."
           ]
@@ -1560,9 +1560,9 @@
             "vite.config.ts"
           ],
           "hints": [
-            "Run LARKSPUR_EDITION=winter npx vp run site, and look for the edition in dist/assets. Then run npx vp build with the same variable.",
-            "A cached task runs with only the environment variables it declares. The rest are removed, so vite.config.ts never sees LARKSPUR_EDITION, and the cache never knows it changed.",
-            "Make site an object: { command: 'vp build', cache: { env: ['LARKSPUR_EDITION'] } }."
+            "Run NORTHERN_HEIGHTS_EDITION=winter npx vp run site, and look for the edition in dist/assets. Then run npx vp build with the same variable.",
+            "A cached task runs with only the environment variables it declares. The rest are removed, so vite.config.ts never sees NORTHERN_HEIGHTS_EDITION, and the cache never knows it changed.",
+            "Make site an object: { command: 'vp build', cache: { env: ['NORTHERN_HEIGHTS_EDITION'] } }."
           ]
         }
       ]
@@ -1591,7 +1591,7 @@
           "hints": [
             "A workspace is declared at its root. Vite+'s monorepo template uses pnpm, whose file is pnpm-workspace.yaml.",
             "pnpm-workspace.yaml has a packages: list of folders: '- apps/*' and '- packages/*'.",
-            "The site's package.json needs \"dependencies\": { \"@larkspur/fares\": \"workspace:*\" }. Then npx vp install, and npx vp run -r build."
+            "The site's package.json needs \"dependencies\": { \"@northern-heights/fares\": \"workspace:*\" }. Then npx vp install, and npx vp run -r build."
           ]
         },
         {
@@ -1627,7 +1627,7 @@
             "packages/fares/src/index.ts"
           ],
           "hints": [
-            "Change the site's import to '@larkspur/fares' and run npx vp run ready. What is missing?",
+            "Change the site's import to '@northern-heights/fares' and run npx vp run ready. What is missing?",
             "The site needs to depend on the library (workspace:*), and the library's index.ts has to export what the site uses.",
             "Add export { priceFor } from './price' to packages/fares/src/index.ts."
           ]
@@ -2092,7 +2092,7 @@
         {
           "id": "32.1",
           "title": "The poster",
-          "dir": "exercises/ch32/larkspur-line",
+          "dir": "exercises/ch32/northern-heights",
           "edit": [
             "apps/site/src/poster.ts"
           ],
@@ -2109,7 +2109,7 @@
         {
           "id": "32.2",
           "title": "The countdown",
-          "dir": "exercises/ch32/larkspur-line",
+          "dir": "exercises/ch32/northern-heights",
           "edit": [
             "apps/site/vite.config.ts"
           ],
@@ -2126,7 +2126,7 @@
         {
           "id": "32.3",
           "title": "The planner",
-          "dir": "exercises/ch32/larkspur-line",
+          "dir": "exercises/ch32/northern-heights",
           "edit": [
             "apps/site/src/header.ts",
             "apps/site/src/planner.ts"
@@ -2146,7 +2146,7 @@
         {
           "id": "32.4",
           "title": "Fares",
-          "dir": "exercises/ch32/larkspur-line",
+          "dir": "exercises/ch32/northern-heights",
           "edit": [
             "packages/fares/src/price.ts",
             "packages/fares/src/price.test.ts"
@@ -2165,7 +2165,7 @@
         {
           "id": "32.5",
           "title": "The preview banner",
-          "dir": "exercises/ch32/larkspur-line",
+          "dir": "exercises/ch32/northern-heights",
           "edit": [
             "apps/site/plugins/preview-banner.ts"
           ],
@@ -2182,7 +2182,7 @@
         {
           "id": "32.6",
           "title": "The senior fare",
-          "dir": "exercises/ch32/larkspur-line",
+          "dir": "exercises/ch32/northern-heights",
           "edit": [
             "apps/site/src/fare-panel.ts"
           ],
@@ -2209,7 +2209,7 @@
         {
           "id": "33.1",
           "title": "Ready on a fresh clone",
-          "dir": "exercises/ch33/fernhaven-board",
+          "dir": "exercises/ch33/edgware-board",
           "edit": [
             "vite.config.ts",
             "src/render.test.ts"
@@ -2228,7 +2228,7 @@
         {
           "id": "33.2",
           "title": "The reported bug",
-          "dir": "exercises/ch33/fernhaven-board",
+          "dir": "exercises/ch33/edgware-board",
           "edit": [
             "src/board.ts",
             "src/board.test.ts"
@@ -2239,7 +2239,7 @@
             "src/board.test.ts"
           ],
           "hints": [
-            "Fernhaven's report: at nine in the morning, the 10:15 was shown above the 9:05. Write a test with those times first, and watch it fail.",
+            "Edgware's report: at nine in the morning, the 10:15 was shown above the 9:05. Write a test with those times first, and watch it fail.",
             "The feed sends \"9:05\", not \"09:05\", and sortDepartures compares the times as text, character by character.",
             "Turn each time into minutes after midnight and compare those numbers, or use localeCompare with { numeric: true }."
           ]
@@ -2247,7 +2247,7 @@
         {
           "id": "33.3",
           "title": "The verdict",
-          "dir": "exercises/ch33/fernhaven-board",
+          "dir": "exercises/ch33/edgware-board",
           "edit": [
             "VERDICT.md"
           ],

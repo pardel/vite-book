@@ -5,7 +5,7 @@ import { describe, test } from 'vitest'
 import { buildSite, lineCopy } from '../support/line'
 import { clean, exercise, signal } from '../support/rail'
 
-const dir = exercise('ch32/larkspur-line')
+const dir = exercise('ch32/northern-heights')
 
 describe('32.5 The preview banner', () => {
   test('the public site has no preview banner', () => {

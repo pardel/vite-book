@@ -29,7 +29,7 @@ describe('24.2 Ready on a fresh clone', () => {
     put(
       c,
       'packages/fares/src/broken.spec.ts',
-      "import { expect, test } from 'vite-plus/test'\nimport { priceFor } from './price'\n\ntest('a deliberately wrong price', () => {\n  expect(priceFor('LKQ', 'BBJ')).toBe(1)\n})\n",
+      "import { expect, test } from 'vite-plus/test'\nimport { priceFor } from './price'\n\ntest('a deliberately wrong price', () => {\n  expect(priceFor('FPK', 'APL')).toBe(1)\n})\n",
     )
     const run = vp(c, ['run', 'ready'])
     signal(run.code !== 0, `ready passes with a failing test in the fares library: it should still run the tests:\n${tail(run)}`)

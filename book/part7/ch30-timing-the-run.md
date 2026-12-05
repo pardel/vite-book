@@ -5,7 +5,7 @@ chapter: 30
 # Timing the run
 
 ::: mission
-Opening day is in a month. The railway's inspector will ride the line with a stopwatch, and so will the passengers: a page that takes four seconds on a phone at Gullwing Cove is a train that leaves late. Edie wants everything faster. Wilf wants to know what "faster" means, and how anybody will know.
+Opening day is in a month. The railway's inspector will ride the line with a stopwatch, and so will the passengers: a page that takes four seconds on a phone at Crouch End is a train that leaves late. Edie wants everything faster. Wilf wants to know what "faster" means, and how anybody will know.
 
 **You will learn:** how to see where time goes in the dev server and in a build, Vite's debug logs, CPU profiles, warming up the dev server, analysing what is in a bundle, and which numbers are worth chasing.
 
@@ -176,7 +176,7 @@ export default defineConfig({
 | Vite's own timing (`built in`) | 128 to 217 ms | 128 to 232 ms |
 | Script | **643 kB** (122 kB gzipped) | **239 kB** (73 kB gzipped) |
 
-The difference in build time is smaller than the difference between two runs of the same build. Oxc's minifier is fast: the "most expensive thing a bundler does" was true of minifiers ten years ago, and is folklore now. The difference in the script is not folklore. Every station screen downloads 400 kB more JavaScript every time it starts, and parses all of it, on hardware chosen because it was cheap. "The railway's own network" is the one at Gullwing Cove, with one bar.
+The difference in build time is smaller than the difference between two runs of the same build. Oxc's minifier is fast: the "most expensive thing a bundler does" was true of minifiers ten years ago, and is folklore now. The difference in the script is not folklore. Every station screen downloads 400 kB more JavaScript every time it starts, and parses all of it, on hardware chosen because it was cheap. "The railway's own network" is the one at Crouch End, with one bar.
 
 Line 10 is fine. Computing gzip sizes for the build's report is real work on a large site, CI never reads the numbers, and turning it off changes nothing that is shipped. It was not slow here either, but it costs the passengers nothing. That is the test for a build speed-up: what does it change in `dist/`?
 

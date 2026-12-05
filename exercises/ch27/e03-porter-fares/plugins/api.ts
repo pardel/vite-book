@@ -7,7 +7,7 @@ import type { Plugin } from 'vite'
  */
 export function faresApi(): Plugin {
   return {
-    name: 'larkspur:fares-api',
+    name: 'northern-heights:fares-api',
     apply: 'serve',
     configureServer(server) {
       server.middlewares.use('/api/fares', async (_req, res) => {

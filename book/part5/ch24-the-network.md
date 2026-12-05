@@ -17,16 +17,16 @@ The railway has a website, a handbook, a fares library that two neighbouring rai
 A **monorepo** is one repository with several projects in it. Each project is a **package**, with its own `package.json`, and the repository's root says where they are. That root and its packages are a **workspace**:
 
 ```text
-larkspur-network/
+northern-heights-network/
 ├── package.json            the root: scripts for the whole network
 ├── pnpm-workspace.yaml     where the packages are
 ├── vite.config.ts          settings every package shares
 ├── apps/
-│   └── site/               @larkspur/site: the website
+│   └── site/               @northern-heights/site: the website
 │       ├── package.json
 │       └── src/main.ts
 └── packages/
-    └── fares/              @larkspur/fares: the fares library
+    └── fares/              @northern-heights/fares: the fares library
         ├── package.json
         └── src/index.ts
 ```
@@ -45,14 +45,14 @@ A package uses another by depending on it, with the **`workspace:`** protocol:
 
 ```json
 {
-  "name": "@larkspur/site",
+  "name": "@northern-heights/site",
   "dependencies": {
-    "@larkspur/fares": "workspace:*"
+    "@northern-heights/fares": "workspace:*"
   }
 }
 ```
 
-`workspace:*` means "the copy in this repository, whatever its version". `vp install` (or `pnpm install`) links it into the site's `node_modules`, so `import { priceFor } from '@larkspur/fares'` finds the folder next door. When the library is published to npm, pnpm replaces `workspace:*` with its real version number.
+`workspace:*` means "the copy in this repository, whatever its version". `vp install` (or `pnpm install`) links it into the site's `node_modules`, so `import { priceFor } from '@northern-heights/fares'` finds the folder next door. When the library is published to npm, pnpm replaces `workspace:*` with its real version number.
 
 The dependency also tells `vp run` the order to build things in. Without it, nothing knows the site needs the library.
 
@@ -67,10 +67,10 @@ The root `vite.config.ts` holds what every package shares: formatting, lint rule
 | Command | Runs |
 |---|---|
 | `vp run -r build` | `build` in every package that has one |
-| `vp run --filter @larkspur/site build` | in one package, by name (or `./apps/site`, by folder) |
-| `vp run --filter '@larkspur/site...' build` | in the site, and everything it depends on |
-| `vp run -t @larkspur/site#build` | the same: the site's build and its dependencies' |
-| `vp run @larkspur/fares#test` | one package's task, from anywhere |
+| `vp run --filter @northern-heights/site build` | in one package, by name (or `./apps/site`, by folder) |
+| `vp run --filter '@northern-heights/site...' build` | in the site, and everything it depends on |
+| `vp run -t @northern-heights/site#build` | the same: the site's build and its dependencies' |
+| `vp run @northern-heights/fares#test` | one package's task, from anywhere |
 
 `-r` runs packages in **dependency order**: the library before the site, because the site depends on it. Packages that do not depend on each other run at the same time, four at a time unless `--concurrency-limit` says otherwise. `--log labeled` puts each line's package in front of it.
 
@@ -88,7 +88,7 @@ $ npx vp run -r build
 vp run: 2/2 successful.
 ```
 
-A task can depend on another package's task: `dependsOn: ['@larkspur/fares#build']`.
+A task can depend on another package's task: `dependsOn: ['@northern-heights/fares#build']`.
 
 With caching on (`run: { cache: true }` in the root config, as the monorepo template has), a change to the library's source rebuilds the library, and then the site, because the site's build read the library's `dist/`, and it changed:
 
@@ -100,7 +100,7 @@ With caching on (`run: { cache: true }` in the root config, as the monorepo temp
 A change to the site alone replays the library from the cache. That is the four-repositories problem, solved: one change, one command, and only the work the change needs.
 
 ::: warning A filter that matches nothing
-`vp run --filter @larkspur/sight build` prints `No packages matched the filter` and **exits 0**. In CI, a typo in a filter is a green build that built nothing. Add `--fail-if-no-match`.
+`vp run --filter @northern-heights/sight build` prints `No packages matched the filter` and **exits 0**. In CI, a typo in a filter is a green build that built nothing. Add `--fail-if-no-match`.
 :::
 
 ## Exercise: The network
@@ -122,14 +122,14 @@ npx vp run -r build
 
 ## A fresh clone
 
-The library is published as built code: its `package.json` says that `@larkspur/fares` is `./dist/index.mjs`, with types in `./dist/index.d.mts`. The site imports it by name, so the site's build, and its type check, read the library's `dist/`.
+The library is published as built code: its `package.json` says that `@northern-heights/fares` is `./dist/index.mjs`, with types in `./dist/index.d.mts`. The site imports it by name, so the site's build, and its type check, read the library's `dist/`.
 
 On a fresh clone there is no `dist/`. Until the library is built, the site cannot be built or type-checked:
 
 ```text
-x typescript(TS2307): Cannot find module '@larkspur/fares' or its corresponding type declarations.
+x typescript(TS2307): Cannot find module '@northern-heights/fares' or its corresponding type declarations.
    ,-[apps/site/src/main.ts:1:26]
- 1 | import { priceFor } from '@larkspur/fares'
+ 1 | import { priceFor } from '@northern-heights/fares'
 ```
 
 On a developer's machine, `dist/` is usually there from last time, so this is a problem that only CI, and new colleagues, ever see. The order of a monorepo's scripts has to work from nothing.
@@ -150,11 +150,11 @@ The root's `ready` script is what CI runs, and what anyone should run before pus
 
 <Quiz id="q-24-1">
 
-CI runs `vp run --filter @larkspur/site build`. The fares library has changed, and the site's build uses its old version. Why?
+CI runs `vp run --filter @northern-heights/site build`. The fares library has changed, and the site's build uses its old version. Why?
 
 - [ ] `--filter` never builds dependencies
   - It builds what it selects. The question is what it selected.
-- [x] The filter selected only the site. `'@larkspur/site...'`, or `-t @larkspur/site#build`, selects the site and what it depends on
+- [x] The filter selected only the site. `'@northern-heights/site...'`, or `-t @northern-heights/site#build`, selects the site and what it depends on
   - Without the `...`, the library is not built, and the site's build reads whatever `dist/` is already there, from the cache or from a previous step.
 - [ ] The site's `package.json` should name a version, not `workspace:*`
   - `workspace:*` always means the copy in the repository. The problem is that nobody built it.
@@ -167,13 +167,13 @@ CI runs `vp run --filter @larkspur/site build`. The fares library has changed, a
 The site's fares page was failing on fresh clones, because the fares library has to be built before the site can import it. I have changed the import to use the library's source directly, so the site no longer depends on a build step. It builds, type-checks and passes `vp check` from a fresh clone, with no `dist/` at all.
 :::
 
-PORTER's change shipped on a Tuesday. On Thursday, Fernhaven Railway upgraded to `@larkspur/fares` 1.4.0 from npm, and their ticket machines stopped selling tickets:
+PORTER's change shipped on a Tuesday. On Thursday, the Edgware Railway upgraded to `@northern-heights/fares` 1.4.0 from npm, and their ticket machines stopped selling tickets:
 
 ```text
-SyntaxError: The requested module '@larkspur/fares' does not provide an export named 'priceFor'
+SyntaxError: The requested module '@northern-heights/fares' does not provide an export named 'priceFor'
 ```
 
-Nothing in the Larkspur repository had failed.
+Nothing in the Northern Heights repository had failed.
 
 Here is the site's `src/main.ts`. One line is the shortcut.
 
@@ -183,17 +183,17 @@ Here is the site's `src/main.ts`. One line is the shortcut.
 import { priceFor } from '../../../packages/fares/src/price'
 
 const app = document.querySelector('#app')!
-app.textContent = `Larkspur Quay to Gullwing Cove: £${(priceFor('LKQ', 'GWC') / 100).toFixed(2)}`
+app.textContent = `Finsbury Park to Crouch End: £${(priceFor('FPK', 'CRE') / 100).toFixed(2)}`
 ```
 
 <div class="verdict">
 
-**Line 1 reaches into another package's folder.** It imports a source file from `packages/fares/src`, by its path on disk, so the site no longer uses the library at all: it uses one of the library's files. PORTER also removed the site's dependency on `@larkspur/fares`, which it no longer needed.
+**Line 1 reaches into another package's folder.** It imports a source file from `packages/fares/src`, by its path on disk, so the site no longer uses the library at all: it uses one of the library's files. PORTER also removed the site's dependency on `@northern-heights/fares`, which it no longer needed.
 
 That is why everything passed:
 
 - **The build and the type check** read `price.ts` directly. No `dist/`, no `exports` map, no build order.
-- **`vp check`** has no rule against it. An import through the package's name would have been stopped (`'./src/price.ts' is not exported … from package @larkspur/fares`), because the `exports` map only allows what the library chooses to publish. A relative path goes around the map. Oxlint has `import/no-relative-parent-imports` (off by default), which bans every `../`, and is usually more than a project wants.
+- **`vp check`** has no rule against it. An import through the package's name would have been stopped (`'./src/price.ts' is not exported … from package @northern-heights/fares`), because the `exports` map only allows what the library chooses to publish. A relative path goes around the map. Oxlint has `import/no-relative-parent-imports` (off by default), which bans every `../`, and is usually more than a project wants.
 
 And that is why nothing noticed the real bug. The library's `src/index.ts`, its public entry point, said:
 
@@ -207,12 +207,12 @@ A package in a monorepo should be used the way its users will use it: by name, t
 
 ```json
 "dependencies": {
-  "@larkspur/fares": "workspace:*"
+  "@northern-heights/fares": "workspace:*"
 }
 ```
 
 ```ts
-import { priceFor } from '@larkspur/fares'
+import { priceFor } from '@northern-heights/fares'
 ```
 
 ```ts
@@ -234,7 +234,7 @@ npm run check 24.3
 
 <Track ex="24.3" />
 
-The check reads the site's imports, runs `ready` on a fresh copy, and imports the library from its built `dist/`, as Fernhaven's ticket machines did.
+The check reads the site's imports, runs `ready` on a fresh copy, and imports the library from its built `dist/`, as Edgware's ticket machines did.
 
 ::: details Reference solution (try first)
 <<< @/../solutions/ch24/e03-porter-shortcut/apps/site/src/main.ts

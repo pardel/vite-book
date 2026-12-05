@@ -81,7 +81,7 @@ function board() {
   const results = runQuietly([])
   process.stdout.write('\r' + ' '.repeat(30) + '\r')
 
-  console.log(bold('\n  LARKSPUR LINE · SIGNAL BOX\n'))
+  console.log(bold('\n  NORTHERN HEIGHTS · SIGNAL BOX\n'))
   let lastPart = 0
   for (const chapter of chapters) {
     if (chapter.part !== lastPart) {

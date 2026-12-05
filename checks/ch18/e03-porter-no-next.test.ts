@@ -24,9 +24,9 @@ describe("18.3 PORTER's patch: the yard that stopped answering", () => {
   test('the feed stand-in still answers', async () => {
     await withDevServer(dir, (server) =>
       onPort(server, async (get) => {
-        const lkq = await get('/api/departures/LKQ')
-        expect(lkq.status, 'GET /api/departures/LKQ').toBe(200)
-        expect(JSON.parse(lkq.body)[0].destination).toBe('Brackenbridge Junction')
+        const lkq = await get('/api/departures/FPK')
+        expect(lkq.status, 'GET /api/departures/FPK').toBe(200)
+        expect(JSON.parse(lkq.body)[0].destination).toBe('Alexandra Palace')
         expect((await get('/api/departures/XYZ')).status, 'GET /api/departures/XYZ').toBe(404)
       }),
     )

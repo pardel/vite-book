@@ -1,6 +1,6 @@
 import { type Fare, PRINTED_FARES } from './printed-fares'
 
-const API = 'https://tickets.larkspurline.org.uk/api'
+const API = 'https://tickets.northern-heights.example/api'
 
 /**
  * Today's fares from a station: from the ticketing site, or the printed

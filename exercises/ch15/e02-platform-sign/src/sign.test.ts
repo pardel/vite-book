@@ -7,7 +7,7 @@ beforeEach(async () => {
 })
 
 test('the sign for the next train', async () => {
-  drawSign(document.body, { platform: 2, time: '07:15', destination: 'Brackenbridge Junction' })
+  drawSign(document.body, { platform: 2, time: '07:15', destination: 'Alexandra Palace' })
   // Wait for the sign's font, or the photograph may be taken before it arrives.
   await document.fonts.ready
   const sign = page.getByRole('region', { name: 'Platform 2' })

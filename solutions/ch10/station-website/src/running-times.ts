@@ -1,16 +1,16 @@
 // Running times along the line. Small, and needed by the front page as
 // well as the planner, so it lives in a module of its own.
 
-/** Minutes from Larkspur Quay to each station. */
+/** Minutes from Finsbury Park to each station. */
 export const runningTimes: Record<string, number> = {
-  'Saltmarsh Halt': 16,
-  'Gullwing Cove': 31,
-  Fernhaven: 47,
-  'Upper Larkspur': 62,
-  'Brackenbridge Junction': 75,
+  'Stroud Green': 16,
+  'Crouch End': 31,
+  Highgate: 47,
+  'Muswell Hill': 62,
+  'Alexandra Palace': 75,
 }
 
-/** Minutes from Larkspur Quay to `station`. */
+/** Minutes from Finsbury Park to `station`. */
 export function journeyTime(station: string): number {
   return runningTimes[station] ?? 0
 }

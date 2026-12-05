@@ -23,7 +23,7 @@ The passes are the ones from Audits 1 and 2, with one more at the start. A proje
 **Pass 0. Run the tools.** In the exercise folder:
 
 ```bash
-cd exercises/ch32/larkspur-line
+cd exercises/ch32/northern-heights
 ```
 
 ```bash
@@ -37,7 +37,7 @@ npx vp run ready
 Read all of it, not only the last line. Then start the site, open it, and press every button:
 
 ```bash
-npx vp run @larkspur/site#dev
+npx vp run @northern-heights/site#dev
 ```
 
 **Pass 1. What is it for?** Read the comments, and PORTER's note, and collect the promises: "only in the dev server", "loaded when it is asked for", "children under 16".
@@ -60,35 +60,35 @@ Do your review before running any checks. For each finding, write down the file 
 
 ::: code-group
 
-<<< @/../exercises/ch32/larkspur-line/package.json{json:line-numbers} [package.json]
+<<< @/../exercises/ch32/northern-heights/package.json{json:line-numbers} [package.json]
 
-<<< @/../exercises/ch32/larkspur-line/vite.config.ts{ts:line-numbers} [vite.config.ts]
+<<< @/../exercises/ch32/northern-heights/vite.config.ts{ts:line-numbers} [vite.config.ts]
 
-<<< @/../exercises/ch32/larkspur-line/apps/site/vite.config.ts{ts:line-numbers} [site/vite.config.ts]
+<<< @/../exercises/ch32/northern-heights/apps/site/vite.config.ts{ts:line-numbers} [site/vite.config.ts]
 
-<<< @/../exercises/ch32/larkspur-line/apps/site/plugins/preview-banner.ts{ts:line-numbers} [site/plugins/preview-banner.ts]
+<<< @/../exercises/ch32/northern-heights/apps/site/plugins/preview-banner.ts{ts:line-numbers} [site/plugins/preview-banner.ts]
 
-<<< @/../exercises/ch32/larkspur-line/apps/site/src/main.ts{ts:line-numbers} [site/src/main.ts]
+<<< @/../exercises/ch32/northern-heights/apps/site/src/main.ts{ts:line-numbers} [site/src/main.ts]
 
-<<< @/../exercises/ch32/larkspur-line/apps/site/src/header.ts{ts:line-numbers} [site/src/header.ts]
+<<< @/../exercises/ch32/northern-heights/apps/site/src/header.ts{ts:line-numbers} [site/src/header.ts]
 
-<<< @/../exercises/ch32/larkspur-line/apps/site/src/planner.ts{ts:line-numbers} [site/src/planner.ts]
+<<< @/../exercises/ch32/northern-heights/apps/site/src/planner.ts{ts:line-numbers} [site/src/planner.ts]
 
-<<< @/../exercises/ch32/larkspur-line/apps/site/src/countdown.ts{ts:line-numbers} [site/src/countdown.ts]
+<<< @/../exercises/ch32/northern-heights/apps/site/src/countdown.ts{ts:line-numbers} [site/src/countdown.ts]
 
-<<< @/../exercises/ch32/larkspur-line/apps/site/src/poster.ts{ts:line-numbers} [site/src/poster.ts]
+<<< @/../exercises/ch32/northern-heights/apps/site/src/poster.ts{ts:line-numbers} [site/src/poster.ts]
 
-<<< @/../exercises/ch32/larkspur-line/apps/site/src/fare-panel.ts{ts:line-numbers} [site/src/fare-panel.ts]
+<<< @/../exercises/ch32/northern-heights/apps/site/src/fare-panel.ts{ts:line-numbers} [site/src/fare-panel.ts]
 
-<<< @/../exercises/ch32/larkspur-line/packages/fares/package.json{json:line-numbers} [fares/package.json]
+<<< @/../exercises/ch32/northern-heights/packages/fares/package.json{json:line-numbers} [fares/package.json]
 
-<<< @/../exercises/ch32/larkspur-line/packages/fares/src/price.ts{ts:line-numbers} [fares/src/price.ts]
+<<< @/../exercises/ch32/northern-heights/packages/fares/src/price.ts{ts:line-numbers} [fares/src/price.ts]
 
-<<< @/../exercises/ch32/larkspur-line/packages/fares/src/price.test.ts{ts:line-numbers} [fares/src/price.test.ts]
+<<< @/../exercises/ch32/northern-heights/packages/fares/src/price.test.ts{ts:line-numbers} [fares/src/price.test.ts]
 
 :::
 
-The site's `src/opening-week.json` is every train in the opening week, about 28 kB. `src/assets/opening-day.svg` is the poster. The fares library's `zones.ts` puts Larkspur Quay in zone 1 and Gullwing Cove in zone 3.
+The site's `src/opening-week.json` is every train in the opening week, about 28 kB. `src/assets/opening-day.svg` is the poster. The fares library's `zones.ts` puts Finsbury Park in zone 1 and Crouch End in zone 3.
 
 ## The findings
 
@@ -162,11 +162,11 @@ And test the rule at both ends, as Chapter 16 did with the fare bands, with expe
 
 ```ts
 test('a 15-year-old is still a child', () => {
-  expect(priceFor('LKQ', 'GWC', { age: 15 })).toBe(180)
+  expect(priceFor('FPK', 'CRE', { age: 15 })).toBe(180)
 })
 
 test('a 16-year-old pays the adult fare', () => {
-  expect(priceFor('LKQ', 'GWC', { age: 16 })).toBe(360)
+  expect(priceFor('FPK', 'CRE', { age: 16 })).toBe(360)
 })
 ```
 
@@ -179,7 +179,7 @@ This library is published. The ticket machines and both neighbouring railways wo
 PORTER's note says "the preview banner is only for us", which is what the comment says, and what nobody checked. Pass 2 finds it: it is in `dist/index.html`, in plain text.
 
 ```ts
-name: 'larkspur:preview-banner',
+name: 'northern-heights:preview-banner',
 apply: 'serve',
 ```
 
@@ -200,12 +200,12 @@ Senior railcard £NaN
 ```text
   x typescript(TS2322): Type '"senior-railcard"' is not assignable to type 'Railcard | undefined'.
     ,-[apps/site/src/fare-panel.ts:9:52]
-  9 |   const senior = priceFor('LKQ', 'GWC', { age: 67, railcard: 'senior-railcard' })
+  9 |   const senior = priceFor('FPK', 'CRE', { age: 67, railcard: 'senior-railcard' })
     :                                                    ^^^^^^^^
 ```
 
 ```ts
-const senior = priceFor('LKQ', 'GWC', { age: 67, railcard: 'senior' })
+const senior = priceFor('FPK', 'CRE', { age: 67, railcard: 'senior' })
 ```
 
 This is Chapter 22's lesson: search a change for `@ts-` and `disable`. And the root config can make the search unnecessary: `typescript/ban-ts-comment` in its `rules` makes `@ts-expect-error` without a description, and `@ts-ignore` always, an error. This one has a description, so it takes the rule's stricter setting to stop it:
@@ -248,23 +248,23 @@ When all six are green, run `npx vp run ready` again, then build and preview the
 :::: details The repaired files (try first)
 ::: code-group
 
-<<< @/../solutions/ch32/larkspur-line/apps/site/src/poster.ts{ts} [poster.ts]
+<<< @/../solutions/ch32/northern-heights/apps/site/src/poster.ts{ts} [poster.ts]
 
-<<< @/../solutions/ch32/larkspur-line/apps/site/vite.config.ts{ts} [site/vite.config.ts]
+<<< @/../solutions/ch32/northern-heights/apps/site/vite.config.ts{ts} [site/vite.config.ts]
 
-<<< @/../solutions/ch32/larkspur-line/apps/site/src/labels.ts{ts} [labels.ts]
+<<< @/../solutions/ch32/northern-heights/apps/site/src/labels.ts{ts} [labels.ts]
 
-<<< @/../solutions/ch32/larkspur-line/apps/site/src/header.ts{ts} [header.ts]
+<<< @/../solutions/ch32/northern-heights/apps/site/src/header.ts{ts} [header.ts]
 
-<<< @/../solutions/ch32/larkspur-line/apps/site/src/planner.ts{ts} [planner.ts]
+<<< @/../solutions/ch32/northern-heights/apps/site/src/planner.ts{ts} [planner.ts]
 
-<<< @/../solutions/ch32/larkspur-line/packages/fares/src/price.ts{ts} [price.ts]
+<<< @/../solutions/ch32/northern-heights/packages/fares/src/price.ts{ts} [price.ts]
 
-<<< @/../solutions/ch32/larkspur-line/packages/fares/src/price.test.ts{ts} [price.test.ts]
+<<< @/../solutions/ch32/northern-heights/packages/fares/src/price.test.ts{ts} [price.test.ts]
 
-<<< @/../solutions/ch32/larkspur-line/apps/site/plugins/preview-banner.ts{ts} [preview-banner.ts]
+<<< @/../solutions/ch32/northern-heights/apps/site/plugins/preview-banner.ts{ts} [preview-banner.ts]
 
-<<< @/../solutions/ch32/larkspur-line/apps/site/src/fare-panel.ts{ts} [fare-panel.ts]
+<<< @/../solutions/ch32/northern-heights/apps/site/src/fare-panel.ts{ts} [fare-panel.ts]
 
 :::
 ::::

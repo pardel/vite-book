@@ -3,7 +3,7 @@ import { stations } from './stations'
 
 // The route map is referenced by absolute path so that it resolves
 // correctly from every page on the site, however deeply nested.
-const map = `<img class="map" src="/src/assets/route-map.svg" alt="Route map of the Larkspur Line">`
+const map = `<img class="map" src="/src/assets/route-map.svg" alt="Route map of the Northern Heights Line">`
 
 const options = stations.map((s) => `<option value="${s.code}">${s.name}</option>`).join('')
 

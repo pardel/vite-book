@@ -1,9 +1,9 @@
 import { describe, test } from 'vitest'
 import { exercise, runTests, signal } from '../support/rail'
 
-const dir = exercise('ch33/fernhaven-board')
+const dir = exercise('ch33/edgware-board')
 
-/** The board's logic as Fernhaven sent it, with the bug they reported. */
+/** The board's logic as Edgware sent it, with the bug they reported. */
 const AS_SENT = `export interface Departure {
   time: string
   to: string
@@ -31,7 +31,7 @@ export function nextDepartures(departures: Departure[], count = 8): Departure[] 
 const CHECK = `import { expect, test } from 'vitest'
 import { nextDepartures, sortDepartures } from './board'
 
-const t = (time: string) => ({ time, to: 'Larkspur Quay', platform: 1 })
+const t = (time: string) => ({ time, to: 'Finsbury Park', platform: 1 })
 
 test('check: the morning is in order', () => {
   const times = ['10:15', '9:05', '12:00', '9:40', '8:55', '23:10', '11:30']
@@ -60,8 +60,8 @@ describe('33.2 The reported bug', () => {
     signal(run.ok, `these tests fail:\n${run.failed.map((t) => `  × ${t.name}`).join('\n')}`)
   })
 
-  test('one of your tests fails on the board as Fernhaven sent it', async () => {
+  test('one of your tests fails on the board as Edgware sent it', async () => {
     const run = await runTests(dir, { args, change: { 'src/board.ts': AS_SENT } })
-    signal(!run.ok, 'with the original sortDepartures put back, every test still passes: write the test that shows the bug Fernhaven reported')
+    signal(!run.ok, 'with the original sortDepartures put back, every test still passes: write the test that shows the bug Edgware reported')
   })
 })

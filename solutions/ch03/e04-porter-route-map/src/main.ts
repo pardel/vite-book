@@ -2,7 +2,7 @@ import './journey.css'
 import routeMap from './assets/route-map.svg'
 import { stations } from './stations'
 
-const map = `<img class="map" src="${routeMap}" alt="Route map of the Larkspur Line">`
+const map = `<img class="map" src="${routeMap}" alt="Route map of the Northern Heights Line">`
 
 const options = stations.map((s) => `<option value="${s.code}">${s.name}</option>`).join('')
 

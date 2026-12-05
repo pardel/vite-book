@@ -8,7 +8,7 @@ import type { Plugin } from 'vite'
  */
 export function serverOnly(): Plugin {
   return {
-    name: 'larkspur:server-only',
+    name: 'northern-heights:server-only',
     // Only in environments whose code runs in a browser.
     applyToEnvironment: (environment) => environment.config.consumer === 'client',
     // Before Vite's own resolver, which would otherwise answer

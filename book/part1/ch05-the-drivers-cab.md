@@ -45,12 +45,12 @@ This is the most important rule in the chapter. A `.env` file can hold anything,
 
 ```bash
 # .env
-VITE_TICKETS_API=https://tickets.larkspurline.org.uk/api   # in import.meta.env
+VITE_TICKETS_API=https://tickets.northern-heights.example/api   # in import.meta.env
 TICKETS_SECRET_KEY=lk_live_…                               # not in import.meta.env
 ```
 
 ```ts
-import.meta.env.VITE_TICKETS_API    // 'https://tickets.larkspurline.org.uk/api'
+import.meta.env.VITE_TICKETS_API    // 'https://tickets.northern-heights.example/api'
 import.meta.env.TICKETS_SECRET_KEY  // undefined
 ```
 
@@ -100,7 +100,7 @@ npm run next
 
 <Track ex="5.1" />
 
-Make `vite build --mode staging` talk to `https://staging.tickets.larkspurline.org.uk/api` and show the staging banner. The production build must not contain the staging address, or the banner.
+Make `vite build --mode staging` talk to `https://staging.tickets.northern-heights.example/api` and show the staging banner. The production build must not contain the staging address, or the banner.
 
 ## `define`: constants pasted into the code
 
@@ -207,7 +207,7 @@ The fix is to let Vite do what it already does. Remove the `define`, rename the 
 
 ```bash
 # .env
-VITE_TICKETS_API_URL=https://tickets.larkspurline.org.uk/api
+VITE_TICKETS_API_URL=https://tickets.northern-heights.example/api
 TICKETS_SECRET_KEY=lk_live_…
 ```
 

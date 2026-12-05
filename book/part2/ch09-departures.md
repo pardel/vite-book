@@ -149,7 +149,7 @@ followed by a job that runs `actions/deploy-pages`. In the repository's settings
 
 <Track ex="9.2" />
 
-The trust's repository is `larkspur-trust/larkspur-line`. Set the base, and finish the workflow in the exercise's `.github/workflows/pages.yml`. (GitHub only runs workflows from a repository's top-level `.github` folder, so this one is safe to edit.)
+The trust's repository is `northern-heights-trust/northern-heights`. Set the base, and finish the workflow in the exercise's `.github/workflows/pages.yml`. (GitHub only runs workflows from a repository's top-level `.github` folder, so this one is safe to edit.)
 
 ::: details Reference solutions (try first)
 <<< @/../solutions/ch09/e01-deep-links/server.mjs{js}

@@ -51,7 +51,7 @@ npx vite
 ```
 
 ```bash
-curl -si http://localhost:5173/api/departures/SMH | head -5
+curl -si http://localhost:5173/api/departures/SGR | head -5
 ```
 
 The search matches fourteen lines. Most are correct.
@@ -88,27 +88,27 @@ Do your review before running any checks. For each finding, write down the file 
 
 :::
 
-The timetables are `src/timetables/LKQ.csv`, `BBJ.csv` and `SMH.csv`, as the office's spreadsheet exports them. Here is the first:
+The timetables are `src/timetables/FPK.csv`, `APL.csv` and `SGR.csv`, as the office's spreadsheet exports them. Here is the first:
 
-<<< @/../exercises/ch20/timetable-site/src/timetables/LKQ.csv{text:line-numbers}
+<<< @/../exercises/ch20/timetable-site/src/timetables/FPK.csv{text:line-numbers}
 
-The stand-in feed has fixtures for LKQ and BBJ. Saltmarsh Halt is a request stop, and the real feed has nothing for it.
+The stand-in feed has fixtures for FPK and APL. Stroud Green is a request stop, and the real feed has nothing for it.
 
 ## The findings
 
 Open these once you have your own list. They are in the order of the parts of the course they come from.
 
 ::: details Finding 1
-**`plugins/settings.ts`, line 19: `loadEnv` with the prefix `''` reads every variable there is, and line 27 publishes them all.** The third argument of `loadEnv` is the prefix a variable must start with to be returned. `''` is a prefix every name starts with. So `env` holds every variable in `.env`, including `LARKSPUR_FEED_TOKEN`, which the comment on lines 10 and 11 of `.env` says is never for the pages. It also holds every variable in the build machine's environment: `PATH`, `HOME`, the user name, and on a CI runner, whatever deploy keys and tokens the pipeline has been given.
+**`plugins/settings.ts`, line 19: `loadEnv` with the prefix `''` reads every variable there is, and line 27 publishes them all.** The third argument of `loadEnv` is the prefix a variable must start with to be returned. `''` is a prefix every name starts with. So `env` holds every variable in `.env`, including `NORTHERN_HEIGHTS_FEED_TOKEN`, which the comment on lines 10 and 11 of `.env` says is never for the pages. It also holds every variable in the build machine's environment: `PATH`, `HOME`, the user name, and on a CI runner, whatever deploy keys and tokens the pipeline has been given.
 
 Line 27 writes the whole object into a module that the page imports. The build said so, for anyone who wondered why a page with one table needs that much script. On the machine this book was checked on, the page's script was 13.9 kB, and 11 kB of it was environment. After the fix, it was 2.4 kB.
 
-Changing the prefix to `'LARKSPUR_'` is not enough: the feed token starts with `LARKSPUR_` too. A prefix says which variables to read. It says nothing about which are safe to publish. Name the ones the pages need:
+Changing the prefix to `'NORTHERN_HEIGHTS_'` is not enough: the feed token starts with `NORTHERN_HEIGHTS_` too. A prefix says which variables to read. It says nothing about which are safe to publish. Name the ones the pages need:
 
 ```ts
-const PUBLIC = ['LARKSPUR_EDITION', 'LARKSPUR_HELPLINE']
+const PUBLIC = ['NORTHERN_HEIGHTS_EDITION', 'NORTHERN_HEIGHTS_HELPLINE']
 // …
-const all = loadEnv(config.mode, config.root, 'LARKSPUR_')
+const all = loadEnv(config.mode, config.root, 'NORTHERN_HEIGHTS_')
 env = Object.fromEntries(PUBLIC.map((name) => [name, all[name] ?? '']))
 ```
 
@@ -118,9 +118,9 @@ This is Chapter 5's patch, in a plugin. `define: { 'process.env': process.env }`
 :::
 
 ::: details Finding 2
-**`plugins/full-timetable.ts`, line 26: a file with a fixed name, written into `assets/`.** The comment on lines 7 to 9 promises that the file keeps its name between editions, which is right: the station screens and the ferry company fetch it by name. But `public/_headers` lines 3 to 6 cache everything in `assets/` for a year, as immutable, because Vite puts a hash in every name there. This file has no hash.
+**`plugins/full-timetable.ts`, line 26: a file with a fixed name, written into `assets/`.** The comment on lines 7 to 9 promises that the file keeps its name between editions, which is right: the station screens and the events office at Alexandra Palace fetch it by name. But `public/_headers` lines 3 to 6 cache everything in `assets/` for a year, as immutable, because Vite puts a hash in every name there. This file has no hash.
 
-So when the summer edition is published, every station screen and the ferry company's system already holds `/assets/timetable.json` from the spring, with permission to keep it until next year, and no reason to ask again. The new timetable reaches nobody who fetched the old one.
+So when the summer edition is published, every station screen and the events office's system already holds `/assets/timetable.json` from the spring, with permission to keep it until next year, and no reason to ask again. The new timetable reaches nobody who fetched the old one.
 
 The build output showed it, on the line between the page and the script: `dist/assets/timetable.json`, the only name in `assets/` with no hash.
 
@@ -130,23 +130,23 @@ The fix is to write it outside `assets/`, where `_headers` says "ask every time"
 this.emitFile({ type: 'asset', fileName: 'timetable.json', source: … })
 ```
 
-and to move the link in `src/main.ts`, line 22. The address changes once, so tell the ferry company. Had the file not needed a fixed name, `name: 'timetable.json'` instead of `fileName` would have let Vite add a hash.
+and to move the link in `src/main.ts`, line 22. The address changes once, so tell the events office at Alexandra Palace. Had the file not needed a fixed name, `name: 'timetable.json'` instead of `fileName` would have let Vite add a hash.
 
 This is Chapter 9's patch, the other way round: there, a page with a fixed name was cached for a year by a rule that was too wide. Here the rule is right, and the file is in the wrong place.
 :::
 
 ::: details Finding 3
-**`plugins/parse-csv.ts`, line 13: the parser splits on every comma, and `parse-csv.test.ts` lines 14 to 19 and 26 to 31 record the result.** The comment on lines 6 and 7 promises that a value in double quotes keeps its commas. Line 13 splits on every comma, so the 08:45 to "Saltmarsh Halt, for the ferry" becomes:
+**`plugins/parse-csv.ts`, line 13: the parser splits on every comma, and `parse-csv.test.ts` lines 14 to 19 and 26 to 31 record the result.** The comment on lines 6 and 7 promises that a value in double quotes keeps its commas. Line 13 splits on every comma, so the 08:45 to "Alexandra Palace, for the exhibition" becomes:
 
 ```text
-to:       "Saltmarsh Halt          (with the quote mark)
-platform: for the ferry"
+to:       "Alexandra Palace      (with the quote mark)
+platform: for the exhibition"
 note:     1
 ```
 
-The timetable page says the ferry train leaves from platform `for the ferry"`. The 11:45's note, "Saturdays only, from April", loses its second half, and with it the only word that says when the train starts running.
+The timetable page says the exhibition train leaves from platform `for the exhibition"`. The 11:45's note, "Saturdays only, from April", loses its second half, and with it the only word that says when the train starts running.
 
-The snapshot test passes, because the snapshot was written from this output. It is all there in the test file, in the `"platform": "for the ferry""` on line 16. A snapshot is only a test if someone has read it, and checked it against what the code should do. Nobody had.
+The snapshot test passes, because the snapshot was written from this output. It is all there in the test file, in the `"platform": "for the exhibition""` on line 16. A snapshot is only a test if someone has read it, and checked it against what the code should do. Nobody had.
 
 Fix the parser so that it reads quoted values, and `""` inside them as one quote mark. Then the snapshot test fails, which is right. Read the new output, and when it says what the timetable says, update it with `npx vitest run -u`. Add a test that says in words what a quoted value reads as, so that the next person to update the snapshot has something to check it against.
 
@@ -154,7 +154,7 @@ This is Chapter 14's patch: a snapshot updated to match the bug. The repaired `p
 :::
 
 ::: details Finding 4
-**`plugins/csv.ts`, line 15: the filter `/\.csv/` has no `$`.** It matches any id with `.csv` in it, including `src/timetables/LKQ.csv?url`, the import on line 4 of `main.ts`. For that import, Vite's asset plugin has already done its job: the code is `export default "data:text/csv;base64,…"`, a URL. The CSV plugin runs after it (it has no `enforce`), receives that line of JavaScript, and parses it as a spreadsheet. A header and no rows: `export default []`.
+**`plugins/csv.ts`, line 15: the filter `/\.csv/` has no `$`.** It matches any id with `.csv` in it, including `src/timetables/FPK.csv?url`, the import on line 4 of `main.ts`. For that import, Vite's asset plugin has already done its job: the code is `export default "data:text/csv;base64,…"`, a URL. The CSV plugin runs after it (it has no `enforce`), receives that line of JavaScript, and parses it as a spreadsheet. A header and no rows: `export default []`.
 
 So `spreadsheet` is an empty array, `href="${spreadsheet}"` is `href=""`, and "Download this timetable as a spreadsheet" downloads the page it is on. Any `?raw` import of a CSV file would break the same way.
 
@@ -177,7 +177,7 @@ HTTP/1.1 200 OK
 Content-Type: text/html
 ```
 
-On the page, `response.ok` is true, `response.json()` fails on `<!doctype html>`, and Saltmarsh Halt's line says `SyntaxError: Unexpected token '<'…`. In production, the real feed answers 404, and the page says "no live information". So the dev server shows a bug that production does not have, and hides the 404 path that production uses. Nobody developing the page has ever seen that path run.
+On the page, `response.ok` is true, `response.json()` fails on `<!doctype html>`, and Stroud Green's line says `SyntaxError: Unexpected token '<'…`. In production, the real feed answers 404, and the page says "no live information". So the dev server shows a bug that production does not have, and hides the 404 path that production uses. Nobody developing the page has ever seen that path run.
 
 Answer the request instead:
 
@@ -201,7 +201,7 @@ The search matches fourteen lines. Five belong to the findings. Two more are lin
 
 - **`main.ts` line 4** imports the spreadsheet with `?url` (Chapter 3). That is the right way to get a URL for a file. Finding 4 is the CSV plugin's fault, not this line's.
 - **`main.ts` line 22** builds the link from `import.meta.env.BASE_URL` (Chapter 3). Finding 2 changes the path after it, not this.
-- **`settings.ts` line 11** is a comment, and correct: `LARKSPUR_` variables are not in `import.meta.env`.
+- **`settings.ts` line 11** is a comment, and correct: `NORTHERN_HEIGHTS_` variables are not in `import.meta.env`.
 - **`settings.ts` lines 22 and 26, and `stations.ts` lines 19 and 23** are the virtual modules' filters. Both resolve to an id starting with `\0` (Chapter 17), and both `load` filters match that id exactly, with `^` and `$` (Chapter 19).
 - **`feed-stub.ts` line 17**, `apply: 'serve'` (Chapter 18). The stand-in has no business in the build.
 - **`full-timetable.ts` line 15**, `apply: 'build'`. `generateBundle` only runs in a build anyway, so this does not change what happens. It does tell the reader.
@@ -255,8 +255,8 @@ Before you open the one below, write yours, for Edie: can the timetable office u
 *Must fix before the next edition:*
 
 1. **The build publishes the build machine's environment, and the feed token** (`settings.ts` line 19). On the railway's CI, that includes the deploy keys. Fix it, and replace the feed token and any key the CI runner holds.
-2. **A new edition would not reach the station screens or the ferry company** (`full-timetable.ts` line 26). They would keep the old timetable for a year. This has to be fixed before the file is first published, because it cannot be called back afterwards.
-3. **Timetables with quoted values are read wrongly** (`parse-csv.ts` line 13). The ferry train shows a platform called "for the ferry". The test that should have caught it recorded it instead.
+2. **A new edition would not reach the station screens or the events office at Alexandra Palace** (`full-timetable.ts` line 26). They would keep the old timetable for a year. This has to be fixed before the file is first published, because it cannot be called back afterwards.
+3. **Timetables with quoted values are read wrongly** (`parse-csv.ts` line 13). The exhibition train shows a platform called "for the exhibition". The test that should have caught it recorded it instead.
 4. **The spreadsheet download link downloads the page** (`csv.ts` line 15).
 5. **The dev server's stand-in feed answers 200 with a page** where the real feed answers 404 (`feed-stub.ts` line 22), so the page's 404 handling has never been run by anyone.
 

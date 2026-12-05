@@ -15,8 +15,8 @@ export const FEED_DELAY_MS = 300
 export async function fetchDepartures(): Promise<Departure[]> {
   await new Promise((resolve) => setTimeout(resolve, FEED_DELAY_MS))
   return [
-    { time: '07:15', destination: 'Brackenbridge Junction', status: 'On time' },
-    { time: '07:46', destination: 'Larkspur Quay', status: '3 min late' },
-    { time: '08:45', destination: 'Brackenbridge Junction', status: 'On time' },
+    { time: '07:15', destination: 'Alexandra Palace', status: 'On time' },
+    { time: '07:46', destination: 'Finsbury Park', status: '3 min late' },
+    { time: '08:45', destination: 'Alexandra Palace', status: 'On time' },
   ]
 }

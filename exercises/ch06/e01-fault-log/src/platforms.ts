@@ -1,6 +1,6 @@
 const platforms: Record<string, number> = {
-  'Brackenbridge Junction': 1,
-  'Saltmarsh Halt': 2,
+  'Alexandra Palace': 1,
+  'Stroud Green': 2,
 }
 
 export function platformFor(destination: string): number {

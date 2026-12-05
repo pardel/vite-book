@@ -1,5 +1,5 @@
 {
-  "name": "@larkspur/site",
+  "name": "@northern-heights/site",
   "private": true,
   "type": "module",
   "scripts": {
@@ -7,6 +7,6 @@
     "build": "vp build"
   },
   "dependencies": {
-    "@larkspur/fares": "workspace:*"
+    "@northern-heights/fares": "workspace:*"
   }
 }

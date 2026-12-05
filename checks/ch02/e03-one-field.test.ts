@@ -7,13 +7,13 @@ describe('2.3 One field', () => {
   test('the page still shows the name and the reopening date', async () => {
     const out = await buildExercise(dir)
     expect(out.error).toBeUndefined()
-    signal(out.js().includes('The Larkspur Line'), 'the name should be in the bundle')
+    signal(out.js().includes('The Northern Heights Line'), 'the name should be in the bundle')
     signal(out.js().includes('Saturday 3 April 2027'), 'the reopening date should be in the bundle')
   })
 
   test('nothing else from line.json is published', async () => {
     const js = (await buildExercise(dir)).js()
-    const leaked = ['07700 900461', '07700 900178', 'Anwen Price', 'LKR-2026-PL-004417'].filter((text) => js.includes(text))
+    const leaked = ['07700 900461', '07700 900178', 'Anwen Price', 'NHR-2026-PL-004417'].filter((text) => js.includes(text))
     expect(leaked, 'these private values are in the JavaScript every visitor downloads').toEqual([])
   })
 

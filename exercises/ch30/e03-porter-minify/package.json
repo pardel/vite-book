@@ -1,1 +1,1 @@
-{ "name": "larkspur-station-screen", "private": true, "type": "module", "scripts": { "dev": "vite", "build": "vite build" } }
+{ "name": "northern-heights-station-screen", "private": true, "type": "module", "scripts": { "dev": "vite", "build": "vite build" } }

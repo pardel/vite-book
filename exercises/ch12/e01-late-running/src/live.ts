@@ -7,10 +7,10 @@ export class CancelledError extends Error {
 }
 
 const FEED: Record<string, { due: string; expected: string | null }> = {
-  '07:15 LKQ': { due: '07:15', expected: '07:22' },
-  '08:45 LKQ': { due: '08:45', expected: '08:43' },
-  '10:15 LKQ': { due: '10:15', expected: '10:15' },
-  '11:45 LKQ': { due: '11:45', expected: null },
+  '07:15 FPK': { due: '07:15', expected: '07:22' },
+  '08:45 FPK': { due: '08:45', expected: '08:43' },
+  '10:15 FPK': { due: '10:15', expected: '10:15' },
+  '11:45 FPK': { due: '11:45', expected: null },
 }
 
 /**

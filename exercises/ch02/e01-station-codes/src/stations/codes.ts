@@ -1,11 +1,11 @@
 // The railway's three-letter station codes.
 export const stations = {
-  LKQ: 'Larkspur Quay',
-  SMH: 'Saltmarsh Halt',
-  GWC: 'Gullwing Cove',
-  FHV: 'Fernhaven',
-  ULK: 'Upper Larkspur',
-  BBJ: 'Brackenbridge Junction',
+  FPK: 'Finsbury Park',
+  SGR: 'Stroud Green',
+  CRE: 'Crouch End',
+  HGT: 'Highgate',
+  MSH: 'Muswell Hill',
+  APL: 'Alexandra Palace',
 } as const
 
 export type StationCode = keyof typeof stations

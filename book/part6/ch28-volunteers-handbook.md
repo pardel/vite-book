@@ -5,7 +5,7 @@ chapter: 28
 # The volunteers' handbook
 
 ::: mission
-The railway has ninety volunteers, and everything they need to know is in a ring binder in the booking office at Larkspur Quay. Nobody at Fernhaven has seen it since 2019. Edie wants it on the web: the signals, the safety rules, and the weekend rota, kept up to date by the people who already keep the binder up to date, none of whom write JavaScript.
+The railway has ninety volunteers, and everything they need to know is in a ring binder in the booking office at Finsbury Park. Nobody at Highgate has seen it since 2019. Edie wants it on the web: the signals, the safety rules, and the weekend rota, kept up to date by the people who already keep the binder up to date, none of whom write JavaScript.
 
 **You will learn:** what VitePress is and how it uses Vite, how a site is configured, how Markdown pages use Vue components, how data loaders bring files into pages at build time, and how all of that is built: rendered on the server, once, for every page.
 

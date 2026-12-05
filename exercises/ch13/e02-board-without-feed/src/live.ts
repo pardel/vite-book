@@ -5,7 +5,7 @@ export class CancelledError extends Error {
   override name = 'CancelledError'
 }
 
-const FEED = 'https://signals.larkspurline.org.uk/api/lateness'
+const FEED = 'https://signals.northern-heights.example/api/lateness'
 
 /**
  * How late a service is running, in whole minutes. Rejects with a

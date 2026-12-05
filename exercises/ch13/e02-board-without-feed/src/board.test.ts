@@ -13,7 +13,7 @@ vi.mock('./live', async (importOriginal) => ({
 describe('boardRows', () => {
   test('shows a train that is running late', async () => {
     vi.mocked(minutesLate).mockResolvedValueOnce(7)
-    expect(await boardRows(['07:15 LKQ'])).toEqual([{ service: '07:15 LKQ', status: '7 min late' }])
+    expect(await boardRows(['07:15 FPK'])).toEqual([{ service: '07:15 FPK', status: '7 min late' }])
   })
 
   test.todo('shows a train 0 minutes late as on time')

@@ -6,7 +6,7 @@ import { put, tail, vp } from '../support/control'
 import { lineCopy } from '../support/line'
 import { clean, exercise, signal } from '../support/rail'
 
-const dir = exercise('ch32/larkspur-line')
+const dir = exercise('ch32/northern-heights')
 
 /** The fares library with a given rule for children, to try your tests against. */
 const fares = (child: string) => `import { zoneOf } from './zones'
@@ -31,7 +31,7 @@ export function priceFor(from: string, to: string, passenger: Passenger = { age:
 /** Call the built library's priceFor, as another package would. */
 function price(copy: string, passenger: object): number {
   const url = pathToFileURL(join(copy, 'packages', 'fares', 'dist', 'index.mjs')).href
-  const code = `const { priceFor } = await import(${JSON.stringify(url)}); console.log(priceFor('LKQ', 'GWC', ${JSON.stringify(passenger)}))`
+  const code = `const { priceFor } = await import(${JSON.stringify(url)}); console.log(priceFor('FPK', 'CRE', ${JSON.stringify(passenger)}))`
   const run = spawnSync(process.execPath, ['--input-type=module', '-e', code], { encoding: 'utf8' })
   return Number(run.stdout.trim())
 }
@@ -40,8 +40,8 @@ describe('32.4 Fares', () => {
   test('children under 16 pay half, and 16-year-olds the adult fare', () => {
     const copy = lineCopy(dir, 'fares')
     try {
-      signal(price(copy, { age: 15 }) === 180, `a 15-year-old pays ${price(copy, { age: 15 })}p from LKQ to GWC, not the child fare of 180p`)
-      signal(price(copy, { age: 16 }) === 360, `a 16-year-old pays ${price(copy, { age: 16 })}p from LKQ to GWC: the comment says under 16, so it is the adult fare, 360p`)
+      signal(price(copy, { age: 15 }) === 180, `a 15-year-old pays ${price(copy, { age: 15 })}p from FPK to CRE, not the child fare of 180p`)
+      signal(price(copy, { age: 16 }) === 360, `a 16-year-old pays ${price(copy, { age: 16 })}p from FPK to CRE: the comment says under 16, so it is the adult fare, 360p`)
       signal(price(copy, { age: 67, railcard: 'senior' }) === 240, 'a senior railcard no longer takes a third off')
     } finally {
       clean(copy)

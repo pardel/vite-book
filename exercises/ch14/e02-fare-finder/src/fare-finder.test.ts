@@ -11,8 +11,8 @@ describe('the fare finder', () => {
 
   test('shows the fare between two stations', async () => {
     const user = userEvent.setup()
-    await user.selectOptions(screen.getByLabelText('From'), 'Larkspur Quay')
-    await user.selectOptions(screen.getByLabelText('To'), 'Brackenbridge Junction')
+    await user.selectOptions(screen.getByLabelText('From'), 'Finsbury Park')
+    await user.selectOptions(screen.getByLabelText('To'), 'Alexandra Palace')
     await user.click(screen.getByRole('button', { name: 'Find fare' }))
     expect(screen.getByRole('status').textContent).toBe('£4.44')
   })

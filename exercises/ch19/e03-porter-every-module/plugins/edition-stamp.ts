@@ -27,7 +27,7 @@ function editionIdentifiers(node: unknown, found: Node[] = []): Node[] {
  */
 export function editionStamp(edition: string): Plugin {
   return {
-    name: 'larkspur:edition-stamp',
+    name: 'northern-heights:edition-stamp',
     transform(code, id) {
       if (!/\.[cm]?[jt]sx?$/.test(id)) return
       const found = editionIdentifiers(this.parse(code))

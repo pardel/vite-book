@@ -17,6 +17,6 @@ describe('10.3 Tickets', () => {
 
   test('the tickets page still knows where the fares are', async () => {
     const js = (await buildExercise(dir)).js()
-    signal(js.includes('https://tickets.larkspurline.org.uk/api'), 'the bundle should still contain the public ticketing address')
+    signal(js.includes('https://tickets.northern-heights.example/api'), 'the bundle should still contain the public ticketing address')
   })
 })

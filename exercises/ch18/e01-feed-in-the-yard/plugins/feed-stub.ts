@@ -11,6 +11,6 @@ import type { Plugin } from 'vite'
  */
 export function feedStub(fixtures: string): Plugin {
   return {
-    name: 'larkspur:feed-stub',
+    name: 'northern-heights:feed-stub',
   }
 }

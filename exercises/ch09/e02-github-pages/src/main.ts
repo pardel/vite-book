@@ -3,7 +3,7 @@
 const base = import.meta.env.BASE_URL
 
 const pages: Record<string, string> = {
-  '/': '<h1>The Larkspur Line</h1><p>Reopening Saturday 3 April 2027.</p>',
+  '/': '<h1>The Northern Heights Line</h1><p>Reopening Saturday 3 April 2027.</p>',
   '/planner': '<h1>Journey planner</h1><p>Choose your stations.</p>',
   '/fares': '<h1>Fares</h1><p>Adult single from £3.20.</p>',
 }

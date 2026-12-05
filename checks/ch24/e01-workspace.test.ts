@@ -19,10 +19,10 @@ describe('24.1 The network', () => {
 
   test('the site depends on the fares library, from the workspace', () => {
     const deps = json(dir, 'apps/site/package.json').dependencies ?? {}
-    signal('@larkspur/fares' in deps, "apps/site/package.json does not list @larkspur/fares in dependencies, so nothing knows the site needs it")
+    signal('@northern-heights/fares' in deps, "apps/site/package.json does not list @northern-heights/fares in dependencies, so nothing knows the site needs it")
     signal(
-      String(deps['@larkspur/fares']).startsWith('workspace:'),
-      `the site asks for @larkspur/fares ${deps['@larkspur/fares']}, which a package manager would look for on npm: "workspace:*" means the copy in this repository`,
+      String(deps['@northern-heights/fares']).startsWith('workspace:'),
+      `the site asks for @northern-heights/fares ${deps['@northern-heights/fares']}, which a package manager would look for on npm: "workspace:*" means the copy in this repository`,
     )
   })
 
@@ -34,6 +34,6 @@ describe('24.1 The network', () => {
       ran.indexOf('packages/fares') !== -1 && ran.indexOf('packages/fares') < ran.indexOf('apps/site'),
       `vp run -r build ran ${ran.join(', then ')}: the library must be built before the site that uses it`,
     )
-    signal(bundle(join(c, 'apps/site/dist')).includes('Gullwing Cove'), "the site's bundle does not have the fares page in it")
+    signal(bundle(join(c, 'apps/site/dist')).includes('Crouch End'), "the site's bundle does not have the fares page in it")
   })
 })

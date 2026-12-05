@@ -24,6 +24,6 @@ describe('10.4 Front page', () => {
   test('the front page still shows the journey time', async () => {
     const out = await buildExercise(dir)
     const entry = out.file(entryOf(out.file('index.html')))
-    signal(entry.includes('Upper Larkspur'), 'the running times should be in the entry script, for the front page')
+    signal(entry.includes('Muswell Hill'), 'the running times should be in the entry script, for the front page')
   })
 })

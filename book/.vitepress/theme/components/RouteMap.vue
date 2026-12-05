@@ -43,28 +43,28 @@ function state(c: { written: boolean; total: number; done: number }) {
 </script>
 
 <template>
-  <div class="lk-route" :class="{ 'is-compact': compact }">
-    <p class="lk-route-total">
+  <div class="nh-route" :class="{ 'is-compact': compact }">
+    <p class="nh-route-total">
       <strong>{{ overall.done }}</strong> of {{ overall.total }} checkpoints, reviews and exercises done
-      <span class="lk-route-bar" aria-hidden="true"><span :style="{ width: overall.percent + '%' }" /></span>
+      <span class="nh-route-bar" aria-hidden="true"><span :style="{ width: overall.percent + '%' }" /></span>
     </p>
-    <section v-for="part in parts" :key="part.n" class="lk-route-part" :data-part="part.n">
-      <header class="lk-route-head">
-        <span class="lk-route-badge">Part {{ part.n }}</span>
+    <section v-for="part in parts" :key="part.n" class="nh-route-part" :data-part="part.n">
+      <header class="nh-route-head">
+        <span class="nh-route-badge">Part {{ part.n }}</span>
         <h3>{{ part.title }} <small>{{ part.subtitle }}</small></h3>
       </header>
-      <p v-if="!compact" class="lk-route-summary">{{ part.summary }}</p>
-      <ol class="lk-route-stops">
-        <li v-for="c in part.chapters" :key="c.n" class="lk-route-stop" :class="[state(c), { 'is-audit': c.audit }]">
-          <span class="lk-route-dot" aria-hidden="true" />
-          <div class="lk-route-text">
-            <a v-if="c.written" :href="withBase('/' + c.page)" class="lk-route-name">{{ c.n }}. {{ c.title }}</a>
-            <span v-else class="lk-route-name">{{ c.n }}. {{ c.title }}</span>
-            <span v-if="c.written && c.total" class="lk-route-count">{{ c.done }}/{{ c.total }}</span>
-            <span v-if="!c.written" class="lk-route-soon">in the works</span>
+      <p v-if="!compact" class="nh-route-summary">{{ part.summary }}</p>
+      <ol class="nh-route-stops">
+        <li v-for="c in part.chapters" :key="c.n" class="nh-route-stop" :class="[state(c), { 'is-audit': c.audit }]">
+          <span class="nh-route-dot" aria-hidden="true" />
+          <div class="nh-route-text">
+            <a v-if="c.written" :href="withBase('/' + c.page)" class="nh-route-name">{{ c.n }}. {{ c.title }}</a>
+            <span v-else class="nh-route-name">{{ c.n }}. {{ c.title }}</span>
+            <span v-if="c.written && c.total" class="nh-route-count">{{ c.done }}/{{ c.total }}</span>
+            <span v-if="!c.written" class="nh-route-soon">in the works</span>
             <template v-if="!compact">
-              <span class="lk-route-learn">{{ c.learn }}</span>
-              <span v-if="c.porter" class="lk-route-porter"><b>PORTER:</b> {{ c.porter }}</span>
+              <span class="nh-route-learn">{{ c.learn }}</span>
+              <span v-if="c.porter" class="nh-route-porter"><b>PORTER:</b> {{ c.porter }}</span>
             </template>
           </div>
         </li>

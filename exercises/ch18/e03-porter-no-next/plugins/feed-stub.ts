@@ -5,7 +5,7 @@ import type { Plugin } from 'vite'
 /** A stand-in for the station server's feed, in the dev server only. */
 export function feedStub(fixtures: string): Plugin {
   return {
-    name: 'larkspur:feed-stub',
+    name: 'northern-heights:feed-stub',
     apply: 'serve',
     configureServer(server) {
       server.middlewares.use((req, res, next) => {

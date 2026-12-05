@@ -10,6 +10,6 @@ import type { Plugin } from 'vite'
  */
 export function serverOnly(): Plugin {
   return {
-    name: 'larkspur:server-only',
+    name: 'northern-heights:server-only',
   }
 }

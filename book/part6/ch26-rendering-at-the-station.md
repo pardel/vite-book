@@ -5,7 +5,7 @@ chapter: 26
 # Rendering at the station
 
 ::: mission
-At Gullwing Cove the mobile signal is one bar on a good day. Passengers there open the departure board and look at a blank page for eight seconds while the script arrives, and then the board appears all at once, usually as the train pulls in. The board's HTML is a few hundred bytes. If the server sent it, the board would be on screen before the script had started to download.
+At Crouch End the mobile signal is one bar on a good day. Passengers there open the departure board and look at a blank page for eight seconds while the script arrives, and then the board appears all at once, usually as the train pulls in. The board's HTML is a few hundred bytes. If the server sent it, the board would be on screen before the script had started to download.
 
 **You will learn:** what server-side rendering is and what it costs, how a server renders pages through Vite in the dev server, how one `vite build` writes both the browser's code and the server's, what hydration is, and which dependencies the server build leaves out.
 
@@ -74,7 +74,7 @@ npm run next
 
 Write `render()` in `src/entry-server.ts`, and `renderPage()` in `server/page.js`. `server/dev.js` is done: `npm run dev` in the exercise folder starts it, and **View Source** in the browser shows the board inside `<main>`, which a client-rendered page never has.
 
-The check loads your server entry through a dev server, and renders `/`, `/BBJ` and `/XYZ` with your `renderPage`.
+The check loads your server entry through a dev server, and renders `/`, `/APL` and `/XYZ` with your `renderPage`.
 
 ## Two builds
 
@@ -192,9 +192,9 @@ import { DEPARTURES, NAMES } from './departures'
 // Phones are too narrow for four columns: leave out the platform there.
 const narrow = window.matchMedia('(max-width: 600px)').matches
 
-/** The station a page is for: / is Larkspur Quay, /BBJ is Brackenbridge Junction. */
+/** The station a page is for: / is Finsbury Park, /APL is Alexandra Palace. */
 export function stationFor(path: string): string {
-  return path.replace(/^\//, '').split(/[/?#]/)[0].toUpperCase() || 'LKQ'
+  return path.replace(/^\//, '').split(/[/?#]/)[0].toUpperCase() || 'FPK'
 }
 
 /** The departure board for a station, as HTML, or null if there is no such station. */

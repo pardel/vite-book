@@ -53,9 +53,9 @@ describe('22.1 Warnings are not enough', () => {
     expect(delayText(4)).toBe('4 min late')
     const { fromPlatform } = await import(pathToFileURL(join(dir, 'src/platforms.ts')).href)
     const departures = [
-      { time: '09:12', to: 'Bramble Junction', platform: '1' },
-      { time: '09:20', to: 'Saltmarsh Halt', platform: '2' },
+      { time: '09:12', to: 'Cranley Gardens', platform: '1' },
+      { time: '09:20', to: 'Stroud Green', platform: '2' },
     ]
-    expect(fromPlatform(departures, '1').map((d: { to: string }) => d.to), 'the departures from platform 1').toEqual(['Bramble Junction'])
+    expect(fromPlatform(departures, '1').map((d: { to: string }) => d.to), 'the departures from platform 1').toEqual(['Cranley Gardens'])
   })
 })

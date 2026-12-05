@@ -20,10 +20,10 @@ describe('25.3 Fares 2.1.0', () => {
     signal(missing.length === 0, `package.json points at files the build never writes: ${missing.join(', ')}`)
   })
 
-  test('Fernhaven can import it and require() it', () => {
-    const imported = useLibrary(c, "import { priceFor } from '@larkspur/fares'\nconsole.log(priceFor('LKQ', 'GWC'))\n", 'import')
-    signal(imported.code === 0 && imported.output === '360', `import { priceFor } from '@larkspur/fares' failed:\n${imported.output}`)
-    const required = useLibrary(c, "const { priceFor } = require('@larkspur/fares')\nconsole.log(priceFor('LKQ', 'GWC'))\n", 'require')
-    signal(required.code === 0 && required.output === '360', `require('@larkspur/fares') failed:\n${required.output}`)
+  test('Edgware can import it and require() it', () => {
+    const imported = useLibrary(c, "import { priceFor } from '@northern-heights/fares'\nconsole.log(priceFor('FPK', 'CRE'))\n", 'import')
+    signal(imported.code === 0 && imported.output === '360', `import { priceFor } from '@northern-heights/fares' failed:\n${imported.output}`)
+    const required = useLibrary(c, "const { priceFor } = require('@northern-heights/fares')\nconsole.log(priceFor('FPK', 'CRE'))\n", 'require')
+    signal(required.code === 0 && required.output === '360', `require('@northern-heights/fares') failed:\n${required.output}`)
   })
 })

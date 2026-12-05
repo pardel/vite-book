@@ -5,7 +5,7 @@ chapter: 3
 # Luggage
 
 ::: mission
-The website needs to look like the Larkspur Line: the amber departure board, the trust's crest, the route map. The printers also need a link to the timetable PDF that will never change, because it is going on two thousand posters.
+The website needs to look like the Northern Heights Line: the amber departure board, the trust's crest, the route map. The printers also need a link to the timetable PDF that will never change, because it is going on two thousand posters.
 
 **You will learn:** how Vite handles CSS, what CSS modules are for, what happens when you import an image, when a file belongs in `public/` instead, and how to build a site that does not live at the root of its domain.
 
@@ -102,7 +102,7 @@ The masthead needs the trust's crest. In Vite, an image used by your code is **i
 ```ts
 import crest from './assets/crest.svg'
 
-masthead.innerHTML = `<img src="${crest}" alt="The crest of the Larkspur Line Trust">`
+masthead.innerHTML = `<img src="${crest}" alt="The crest of the Northern Heights Line Trust">`
 ```
 
 `crest` is a string: the URL the image will have. What that URL is depends on the pipeline.
@@ -170,21 +170,21 @@ Files in a folder called `public/`, next to `index.html`, are treated differentl
 
 ## Living under a path
 
-The trust already has a website, and the line's pages will live under `https://www.larkspurline.org.uk/larkspur/`. A plain build writes every URL from the root, `/assets/index-C5rpYApR.js`, which on that server is somebody else's file.
+The trust already has a website, and the line's pages will live under `https://www.northern-heights.example/northern-heights/`. A plain build writes every URL from the root, `/assets/index-C5rpYApR.js`, which on that server is somebody else's file.
 
 The **base** option tells Vite where the site will be served:
 
 ```ts
 export default defineConfig({
-  base: '/larkspur/',
+  base: '/northern-heights/',
 })
 ```
 
-Vite then writes the base into every URL it knows about. It knows about more than you might expect, but not everything. This is the same build with `base: '/larkspur/'`:
+Vite then writes the base into every URL it knows about. It knows about more than you might expect, but not everything. This is the same build with `base: '/northern-heights/'`:
 
 ```html
-<script type="module" crossorigin src="/larkspur/assets/index-DllVo8Hv.js"></script>
-<a href="/timetable.pdf">pdf</a><img src="/larkspur/lamp.svg">
+<script type="module" crossorigin src="/northern-heights/assets/index-DllVo8Hv.js"></script>
+<a href="/timetable.pdf">pdf</a><img src="/northern-heights/lamp.svg">
 ```
 
 | URL | Rewritten? |
@@ -199,19 +199,19 @@ For anything in the last two rows, take the base from Vite. `import.meta.env.BAS
 
 ```ts
 link.href = `${import.meta.env.BASE_URL}timetable.pdf`
-// in the build: link.href = `/larkspur/timetable.pdf`
+// in the build: link.href = `/northern-heights/timetable.pdf`
 ```
 
-The dev server uses the base too: with `base: '/larkspur/'`, the site is at `http://localhost:5173/larkspur/`.
+The dev server uses the base too: with `base: '/northern-heights/'`, the site is at `http://localhost:5173/northern-heights/`.
 
 <Quiz id="q-3-3">
 
-Why use `import.meta.env.BASE_URL` instead of writing `'/larkspur/timetable.pdf'` in the code? They give the same URL.
+Why use `import.meta.env.BASE_URL` instead of writing `'/northern-heights/timetable.pdf'` in the code? They give the same URL.
 
 - [ ] `BASE_URL` is checked at build time, so a typo is an error
   - It is replaced with a string, and nothing checks the rest of the path.
 - [x] The base is set in one place, and every URL follows it if it changes
-  - If the trust moves the pages to their own domain, the config changes from `'/larkspur/'` to `'/'`, and every URL built from `BASE_URL` follows. A hard-coded path stays where it was, and nothing warns you.
+  - If the trust moves the pages to their own domain, the config changes from `'/northern-heights/'` to `'/'`, and every URL built from `BASE_URL` follows. A hard-coded path stays where it was, and nothing warns you.
 - [ ] Hard-coded paths are not allowed in a Vite project
   - They are allowed. They are just not updated for you.
 
@@ -221,7 +221,7 @@ Why use `import.meta.env.BASE_URL` instead of writing `'/larkspur/timetable.pdf'
 
 <Track ex="3.3" />
 
-Two problems: the site must live under `/larkspur/`, and the PDF must be at `/larkspur/timetable.pdf` for good. Build it before you start, and look at what is in `dist/`.
+Two problems: the site must live under `/northern-heights/`, and the PDF must be at `/northern-heights/timetable.pdf` for good. Build it before you start, and look at what is in `dist/`.
 
 ::: details Reference solutions (try first)
 <<< @/../solutions/ch03/e01-platform-colours/src/board.ts
@@ -239,7 +239,7 @@ Two problems: the site must live under `/larkspur/`, and the PDF must be at `/la
 I have added a journey planner with the route map at the top. I referenced the map by its absolute path, so that it resolves correctly however deeply a page is nested. The map displays perfectly in the dev server, and the production build completes with no warnings.
 :::
 
-Anwen opened the live site on her phone at Saltmarsh Halt. The page had the station lists, and a small broken-image icon where the map should be.
+Anwen opened the live site on her phone at Stroud Green. The page had the station lists, and a small broken-image icon where the map should be.
 
 Here is PORTER's `src/main.ts`. One line is wrong.
 
@@ -251,7 +251,7 @@ import { stations } from './stations'
 
 // The route map is referenced by absolute path so that it resolves
 // correctly from every page on the site, however deeply nested.
-const map = `<img class="map" src="/src/assets/route-map.svg" alt="Route map of the Larkspur Line">`
+const map = `<img class="map" src="/src/assets/route-map.svg" alt="Route map of the Northern Heights Line">`
 
 const options = stations.map((s) => `<option value="${s.code}">${s.name}</option>`).join('')
 
@@ -274,7 +274,7 @@ The reason in the comment is half right. An absolute path does resolve the same 
 ```ts
 import routeMap from './assets/route-map.svg'
 
-const map = `<img class="map" src="${routeMap}" alt="Route map of the Larkspur Line">`
+const map = `<img class="map" src="${routeMap}" alt="Route map of the Northern Heights Line">`
 ```
 
 The import also takes care of the base path, and if the file is ever moved or renamed, the build fails with an error instead of shipping a broken image.

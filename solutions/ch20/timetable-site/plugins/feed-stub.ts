@@ -7,13 +7,13 @@ import type { Plugin } from 'vite'
  * nobody tests against the live railway. In production, the station
  * server answers /api.
  *
- *   GET /api/departures/LKQ  →  fixtures/departures/LKQ.json
- *   GET /api/departures/SMH  →  404, as the real feed answers for a
+ *   GET /api/departures/FPK  →  fixtures/departures/FPK.json
+ *   GET /api/departures/SGR  →  404, as the real feed answers for a
  *                               station it has nothing for
  */
 export function feedStub(fixtures: string): Plugin {
   return {
-    name: 'larkspur:feed-stub',
+    name: 'northern-heights:feed-stub',
     apply: 'serve',
     configureServer(server) {
       server.middlewares.use('/api/departures', (req, res, next) => {

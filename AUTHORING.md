@@ -1,4 +1,4 @@
-# Authoring the Larkspur Line
+# Authoring the Northern Heights Line
 
 How the course fits together, and how to add to it without breaking it.
 

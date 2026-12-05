@@ -2,9 +2,9 @@ import { addMinutes, format } from 'date-fns'
 import { useEffect, useState } from 'react'
 
 const SERVICES = [
-  { in: 4, to: 'Bramble Junction', platform: 1 },
-  { in: 19, to: 'Saltmarsh Halt', platform: 2 },
-  { in: 33, to: 'Gullwing Cove', platform: 1 },
+  { in: 4, to: 'Cranley Gardens', platform: 1 },
+  { in: 19, to: 'Stroud Green', platform: 2 },
+  { in: 33, to: 'Crouch End', platform: 1 },
 ]
 
 export function Board() {

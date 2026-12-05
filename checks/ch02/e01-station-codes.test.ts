@@ -17,7 +17,7 @@ describe('2.1 Station codes', () => {
   test('the build resolves the alias too', async () => {
     const out = await buildExercise(dir)
     expect(out.error?.split('\n').slice(0, 4).join('\n'), 'the build should succeed').toBeUndefined()
-    signal(out.js().includes('Brackenbridge Junction'), 'the station codes should be in the bundle')
+    signal(out.js().includes('Alexandra Palace'), 'the station codes should be in the bundle')
   })
 
   test('main.ts still uses the alias', () => {

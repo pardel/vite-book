@@ -1,8 +1,8 @@
 const trains = [
-  ['07:15', 'Larkspur Quay', 'Brackenbridge Junction'],
-  ['08:40', 'Brackenbridge Junction', 'Larkspur Quay'],
-  ['12:05', 'Larkspur Quay', 'Gullwing Cove'],
-  ['17:30', 'Gullwing Cove', 'Larkspur Quay'],
+  ['07:15', 'Finsbury Park', 'Alexandra Palace'],
+  ['08:40', 'Alexandra Palace', 'Finsbury Park'],
+  ['12:05', 'Finsbury Park', 'Crouch End'],
+  ['17:30', 'Crouch End', 'Finsbury Park'],
 ]
 
 document.querySelector('#timetable')!.innerHTML =

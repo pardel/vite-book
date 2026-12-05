@@ -24,7 +24,7 @@ A test of it is an `async` function that awaits the answer:
 
 ```ts
 test('the 07:15 is seven minutes late', async () => {
-  expect(await minutesLate('07:15 LKQ')).toBe(7)
+  expect(await minutesLate('07:15 FPK')).toBe(7)
 })
 ```
 
@@ -41,7 +41,7 @@ A test that needs longer can say so with a third argument, `test(name, fn, 10_00
 `expect` can unwrap a promise for you:
 
 ```ts
-await expect(minutesLate('07:15 LKQ')).resolves.toBe(7)
+await expect(minutesLate('07:15 FPK')).resolves.toBe(7)
 await expect(minutesLate('09:99 XYZ')).rejects.toThrow(RangeError)
 ```
 
@@ -72,7 +72,7 @@ If `minutesLate` stops rejecting, nothing is caught, the `expect` never runs, an
 
 <Quiz id="q-12-1">
 
-`minutesLate('11:45 LKQ')` should reject with a `CancelledError`. A test says `await expect(minutesLate('11:45 LKQ')).rejects.toThrow()`, with nothing in the brackets. Someone changes the code so that it rejects with a `RangeError` instead. Does the test fail?
+`minutesLate('11:45 FPK')` should reject with a `CancelledError`. A test says `await expect(minutesLate('11:45 FPK')).rejects.toThrow()`, with nothing in the brackets. Someone changes the code so that it rejects with a `RangeError` instead. Does the test fail?
 
 - [ ] Yes: the error is different
   - `toThrow()` with nothing in it only asks whether there was an error. There was.
@@ -156,14 +156,14 @@ Fake timers stop `setTimeout` from firing by itself, and code that awaits someth
 
 ```ts
 vi.useFakeTimers()
-expect(await minutesLate('07:15 LKQ')).toBe(7)   // Test timed out in 5000ms.
+expect(await minutesLate('07:15 FPK')).toBe(7)   // Test timed out in 5000ms.
 ```
 
 Start the work, move the clock with the async version of the method, then await:
 
 ```ts
 vi.useFakeTimers()
-const late = minutesLate('07:15 LKQ')
+const late = minutesLate('07:15 FPK')
 await vi.advanceTimersByTimeAsync(10)
 expect(await late).toBe(7)
 ```
@@ -201,7 +201,7 @@ Write the four tests. The check breaks `countdown.ts` four ways, and also times 
 I have added tests for the departure board. They cover the delay display and cancelled trains, they pass, and the whole file runs in under 200 milliseconds. I used `.then()` for the cancellation test, which keeps the test synchronous and avoids the overhead of `async`.
 :::
 
-On Saturday morning the 11:45 from Larkspur Quay was cancelled. The departure board at Larkspur Quay showed it as **On time** until 11:46. Twenty people waited on the platform for it.
+On Saturday morning the 11:45 from Finsbury Park was cancelled. The departure board at Finsbury Park showed it as **On time** until 11:46. Twenty people waited on the platform for it.
 
 Here is PORTER's `board.test.ts`. One line is wrong.
 
@@ -212,12 +212,12 @@ import { expect, test } from 'vitest'
 import { boardRows } from './board'
 
 test('shows how late each train is', async () => {
-  const rows = await boardRows(['07:15 LKQ', '10:15 LKQ'])
+  const rows = await boardRows(['07:15 FPK', '10:15 FPK'])
   expect(rows.map((row) => row.status)).toEqual(['7 min late', 'On time'])
 })
 
 test('shows a cancelled train as cancelled', () => {
-  boardRows(['11:45 LKQ']).then((rows) => {
+  boardRows(['11:45 FPK']).then((rows) => {
     expect(rows[0].status).toBe('Cancelled')
   })
 })
@@ -240,7 +240,7 @@ Await it:
 
 ```ts
 test('shows a cancelled train as cancelled', async () => {
-  const rows = await boardRows(['11:45 LKQ'])
+  const rows = await boardRows(['11:45 FPK'])
   expect(rows[0].status).toBe('Cancelled')
 })
 ```

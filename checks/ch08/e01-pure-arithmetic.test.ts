@@ -9,7 +9,7 @@ describe('8.1 Pure arithmetic', () => {
     expect(out.error).toBeUndefined()
     const js = out.js()
     signal(!js.includes('Senior Railcard'), 'the fare table, and everything that builds it, is still in the bundle')
-    signal(!js.includes('Gullwing Cove'), 'the station list used only by the fare table is still in the bundle')
+    signal(!js.includes('Crouch End'), 'the station list used only by the fare table is still in the bundle')
   })
 
   test('the page still formats a fare', async () => {

@@ -8,7 +8,7 @@ const CSS = 'src/sign.css'
 const args = ['--testTimeout=8000']
 
 const mutants = [
-  { rule: 'the sign is Larkspur green', change: mutate('background: #1d3b2a;', 'background: #2f6fb0;') },
+  { rule: 'the sign is Northern Heights green', change: mutate('background: #1d3b2a;', 'background: #2f6fb0;') },
   { rule: 'a cancelled train turns the sign red', change: mutate('.sign.cancelled { background: #8f2020; }', '') },
   { rule: 'the platform number is bold', change: mutate('font-weight: 800;', 'font-weight: 400;') },
   { rule: 'the parts of the sign are spaced out', change: mutate('gap: 16px;', 'gap: 2px;') },

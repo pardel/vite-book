@@ -34,7 +34,7 @@ describe('20.1 Settings', () => {
 
   test('the pages still get the edition and the helpline', async () => {
     const js = (await buildWithPlant()).js()
-    signal(js.includes('2027.1'), 'the timetable edition (LARKSPUR_EDITION) is no longer in the bundle')
-    signal(js.includes('01632 960 123'), 'the helpline number (LARKSPUR_HELPLINE) is no longer in the bundle')
+    signal(js.includes('2027.1'), 'the timetable edition (NORTHERN_HEIGHTS_EDITION) is no longer in the bundle')
+    signal(js.includes('01632 960 123'), 'the helpline number (NORTHERN_HEIGHTS_HELPLINE) is no longer in the bundle')
   })
 })

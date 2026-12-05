@@ -9,7 +9,7 @@ const RESOLVED = '\0' + ID
 export function stationList(root: string): Plugin {
   const folder = join(root, 'src/timetables')
   return {
-    name: 'larkspur:station-list',
+    name: 'northern-heights:station-list',
     resolveId(source) {
       if (source !== ID) return
       return RESOLVED

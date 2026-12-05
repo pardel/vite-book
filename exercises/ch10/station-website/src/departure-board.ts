@@ -2,9 +2,9 @@
 // Importing this module defines the element; the browser then upgrades
 // every <departure-board> in the page.
 const departures = [
-  { time: '11:17', to: 'Brackenbridge Junction' },
-  { time: '12:47', to: 'Brackenbridge Junction' },
-  { time: '14:17', to: 'Brackenbridge Junction' },
+  { time: '11:17', to: 'Alexandra Palace' },
+  { time: '12:47', to: 'Alexandra Palace' },
+  { time: '14:17', to: 'Alexandra Palace' },
 ]
 
 class DepartureBoard extends HTMLElement {

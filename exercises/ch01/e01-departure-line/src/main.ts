@@ -11,11 +11,11 @@ function clock(minutesFromNow = 0): string {
 
 // Today's trains, timed around whenever you open the page.
 const departures: Departure[] = [
-  { time: clock(-3), destination: 'Fernhaven', platform: 1 },
-  { time: clock(1), destination: 'Saltmarsh Halt', platform: 2 },
-  { time: clock(7), destination: 'Gullwing Cove', platform: 1 },
-  { time: clock(16), destination: 'Upper Larkspur', platform: 3 },
-  { time: clock(31), destination: 'Brackenbridge Junction', platform: 2 },
+  { time: clock(-3), destination: 'Highgate', platform: 1 },
+  { time: clock(1), destination: 'Stroud Green', platform: 2 },
+  { time: clock(7), destination: 'Crouch End', platform: 1 },
+  { time: clock(16), destination: 'Muswell Hill', platform: 3 },
+  { time: clock(31), destination: 'Alexandra Palace', platform: 2 },
 ]
 
 const board = document.querySelector('#departures')!

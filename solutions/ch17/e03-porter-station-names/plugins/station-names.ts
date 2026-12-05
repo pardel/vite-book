@@ -1,18 +1,18 @@
 import type { Plugin } from 'vite'
 
 const NAMES: Record<string, string> = {
-  LKQ: 'Larkspur Quay',
-  SMH: 'Saltmarsh Halt',
-  GWC: 'Gullwing Cove',
-  FHV: 'Fernhaven',
-  ULK: 'Upper Larkspur',
-  BBJ: 'Brackenbridge Junction',
+  FPK: 'Finsbury Park',
+  SGR: 'Stroud Green',
+  CRE: 'Crouch End',
+  HGT: 'Highgate',
+  MSH: 'Muswell Hill',
+  APL: 'Alexandra Palace',
 }
 
 /** Timetables are written with station codes. Passengers read names. */
 export function stationNames(): Plugin {
   return {
-    name: 'larkspur:station-names',
+    name: 'northern-heights:station-names',
     // Only the timetables are written in codes. Everything else keeps them.
     transform: {
       filter: { id: /\.csv$/ },

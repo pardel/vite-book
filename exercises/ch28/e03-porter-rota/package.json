@@ -1,1 +1,1 @@
-{ "name": "larkspur-volunteers-handbook", "private": true, "type": "module", "scripts": { "dev": "vitepress dev", "build": "vitepress build", "preview": "vitepress preview" } }
+{ "name": "northern-heights-volunteers-handbook", "private": true, "type": "module", "scripts": { "dev": "vitepress dev", "build": "vitepress build", "preview": "vitepress preview" } }

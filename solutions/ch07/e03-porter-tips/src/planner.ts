@@ -6,11 +6,11 @@ import './planner.css'
 export { PLANNER_TIPS } from './tips'
 
 const runningTimes: Record<string, number> = {
-  'Saltmarsh Halt': 16,
-  'Gullwing Cove': 31,
-  Fernhaven: 47,
-  'Upper Larkspur': 62,
-  'Brackenbridge Junction': 75,
+  'Stroud Green': 16,
+  'Crouch End': 31,
+  Highgate: 47,
+  'Muswell Hill': 62,
+  'Alexandra Palace': 75,
 }
 
 export function openPlanner(el: Element): void {

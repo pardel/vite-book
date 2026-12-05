@@ -5,7 +5,7 @@ import { parseCsv } from './parse-csv.ts'
 
 /**
  * The whole line's timetable as one JSON file, for the station screens and
- * the ferry company. They fetch it from a fixed address, so it keeps its
+ * the events office at Alexandra Palace. They fetch it from a fixed address, so it keeps its
  * name from one edition to the next: /timetable.json.
  *
  * Not in assets/: the station server caches everything there for a year,
@@ -14,7 +14,7 @@ import { parseCsv } from './parse-csv.ts'
 export function fullTimetable(): Plugin {
   let folder = ''
   return {
-    name: 'larkspur:full-timetable',
+    name: 'northern-heights:full-timetable',
     apply: 'build',
     configResolved(config) {
       folder = join(config.root, 'src/timetables')

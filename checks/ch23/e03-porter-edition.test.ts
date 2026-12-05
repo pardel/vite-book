@@ -19,21 +19,21 @@ function builtEdition(): string {
 }
 
 function build(edition: string) {
-  const run = vp(c, ['run', 'site'], { LARKSPUR_EDITION: edition })
-  signal(run.code === 0, `LARKSPUR_EDITION=${edition} vp run site failed:\n${tail(run)}`)
+  const run = vp(c, ['run', 'site'], { NORTHERN_HEIGHTS_EDITION: edition })
+  signal(run.code === 0, `NORTHERN_HEIGHTS_EDITION=${edition} vp run site failed:\n${tail(run)}`)
   return run
 }
 
 describe('23.3 The winter timetable', () => {
   test('the build shows the edition CI asks for', () => {
     build('winter')
-    signal(builtEdition() === 'winter', `LARKSPUR_EDITION=winter vp run site built the ${builtEdition()} timetable. A cached task only sees the environment variables it declares`)
+    signal(builtEdition() === 'winter', `NORTHERN_HEIGHTS_EDITION=winter vp run site built the ${builtEdition()} timetable. A cached task only sees the environment variables it declares`)
   })
 
   test('a new edition is a new build', () => {
     const run = build('summer')
-    signal(builtEdition() === 'summer', `after the winter build, LARKSPUR_EDITION=summer vp run site still shows the ${builtEdition()} timetable:\n${tail(run, 6)}`)
-    signal(/cache miss: env 'LARKSPUR_EDITION' changed/.test(run.output), `the cache should miss because LARKSPUR_EDITION changed:\n${tail(run, 6)}`)
+    signal(builtEdition() === 'summer', `after the winter build, NORTHERN_HEIGHTS_EDITION=summer vp run site still shows the ${builtEdition()} timetable:\n${tail(run, 6)}`)
+    signal(/cache miss: env 'NORTHERN_HEIGHTS_EDITION' changed/.test(run.output), `the cache should miss because NORTHERN_HEIGHTS_EDITION changed:\n${tail(run, 6)}`)
   })
 
   test('the same edition again is still a cache hit', () => {

@@ -55,8 +55,8 @@ dist/assets/index-DJ_ZovKO.js   1.76 kB │ gzip: 0.78 kB
 })();
 // src/platforms.ts
 var platforms = {
-  "Brackenbridge Junction": 1,
-  "Saltmarsh Halt": 2
+  "Alexandra Palace": 1,
+  "Stroud Green": 2
 };
 function platformFor(destination) {
   const platform = platforms[destination];
@@ -155,11 +155,11 @@ The bundle for a Chrome 87 kiosk uses `structuredClone()`, which arrived in Chro
 
 </Quiz>
 
-## Exercise: Fernhaven screens
+## Exercise: Highgate screens
 
 <Track ex="6.2" />
 
-The departure screens at Fernhaven are kiosks running Chrome 87, and the supplier cannot update them until next year. Make the board work there. The check looks for syntax and for one method.
+The departure screens at Highgate are kiosks running Chrome 87, and the supplier cannot update them until next year. Make the board work there. The check looks for syntax and for one method.
 
 ## When Vite does not write the HTML
 
@@ -199,7 +199,7 @@ There is no `index.html` in this exercise, and the build currently fails because
 ::: details Reference solutions (try first)
 <<< @/../solutions/ch06/e01-fault-log/vite.config.ts
 
-<<< @/../solutions/ch06/e02-fernhaven-screens/vite.config.ts
+<<< @/../solutions/ch06/e02-highgate-screens/vite.config.ts
 
 <<< @/../solutions/ch06/e03-ticket-office/vite.config.ts
 :::

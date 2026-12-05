@@ -50,7 +50,7 @@ Once there is a page, the test has to find things on it. `document.querySelector
 ```ts
 import { screen, within } from '@testing-library/dom'
 
-screen.getByRole('table', { name: 'Departures from Fernhaven' })
+screen.getByRole('table', { name: 'Departures from Highgate' })
 screen.getAllByRole('columnheader')               // the th cells
 screen.getByRole('button', { name: 'Find fare' })
 screen.getByLabelText('Child ticket')             // the input that label belongs to
@@ -112,8 +112,8 @@ import userEvent from '@testing-library/user-event'
 
 test('shows the fare between two stations', async () => {
   const user = userEvent.setup()
-  await user.selectOptions(screen.getByLabelText('From'), 'Larkspur Quay')
-  await user.selectOptions(screen.getByLabelText('To'), 'Brackenbridge Junction')
+  await user.selectOptions(screen.getByLabelText('From'), 'Finsbury Park')
+  await user.selectOptions(screen.getByLabelText('To'), 'Alexandra Palace')
   await user.click(screen.getByRole('button', { name: 'Find fare' }))
   expect(screen.getByRole('status').textContent).toBe('£4.44')
 })
@@ -121,7 +121,7 @@ test('shows the fare between two stations', async () => {
 
 - Call `userEvent.setup()` once per test, before the page's events start.
 - Every action returns a promise. **Await each one**, for the same reasons as in Chapter 12.
-- `user.click`, `user.type(input, 'Fern')`, `user.selectOptions(select, 'Fernhaven')`, `user.keyboard('{Enter}')` and `user.tab()` cover most of what a passenger does.
+- `user.click`, `user.type(input, 'Fern')`, `user.selectOptions(select, 'Highgate')`, `user.keyboard('{Enter}')` and `user.tab()` cover most of what a passenger does.
 
 `user-event` also does only what a passenger could do. Clicking a disabled button does nothing, typing into a read-only input changes nothing, and clicking an element that CSS has made unclickable (`pointer-events: none`) throws an error. A test that sets `.value` directly would never find any of that out.
 
@@ -159,8 +159,8 @@ After a bridge is repaired, an inspector photographs it. At the next inspection,
 A **snapshot test** does the same with a value:
 
 ```ts
-test('prints the summer poster for Fernhaven', () => {
-  expect(printPoster('Fernhaven', SUMMER)).toMatchSnapshot()
+test('prints the summer poster for Highgate', () => {
+  expect(printPoster('Highgate', SUMMER)).toMatchSnapshot()
 })
 ```
 
@@ -169,27 +169,27 @@ The first time it runs, there is no photograph, so Vitest **writes** one, to `sr
 ```js
 // Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
 
-exports[`prints the summer poster for Fernhaven 1`] = `
-"Summer departures from Fernhaven
+exports[`prints the summer poster for Highgate 1`] = `
+"Summer departures from Highgate
 
- 7:15  Brackenbridge Junction
- 9:40  Brackenbridge Junction
-10:15  Larkspur Quay"
+ 7:15  Alexandra Palace
+ 9:40  Alexandra Palace
+10:15  Finsbury Park"
 `;
 ```
 
 On every later run, it compares, and shows the difference if there is one:
 
 ```text
-Error: Snapshot `prints the summer poster for Fernhaven 1` mismatched
+Error: Snapshot `prints the summer poster for Highgate 1` mismatched
 
 - Expected
 + Received
 
-  "Summer departures from Fernhaven
+  "Summer departures from Highgate
 
--  7:15  Brackenbridge Junction
-+  7:15  Brackenbridge Junction (Saturdays)
+-  7:15  Alexandra Palace
++  7:15  Alexandra Palace (Saturdays)
 ```
 
 The `.snap` file belongs in git, next to the test. It **is** the expected value. It is just one nobody typed.
@@ -199,9 +199,9 @@ The `.snap` file belongs in git, next to the test. It **is** the expected value.
 `toMatchInlineSnapshot()` keeps the photograph in the test file. Write it with empty brackets, run the tests, and Vitest writes the value into your source:
 
 ```ts
-expect(printTimetable('Fernhaven', [])).toMatchInlineSnapshot(`
-  "FERNHAVEN
-  =========
+expect(printTimetable('Highgate', [])).toMatchInlineSnapshot(`
+  "HIGHGATE
+  ========
   No departures
 
   Times are subject to change."
@@ -274,7 +274,7 @@ The check runs with `CI=true`, so it compares your snapshots and does not write 
 The summer timetable started on Monday, and the new feed sends times without the leading zero ("7:15", not "07:15"). The poster snapshot test started failing after the switch. I ran `vitest -u` to update the snapshot to the new format, and all tests pass again.
 :::
 
-The Fernhaven poster went up on the Saturday. By Monday afternoon the station had eleven complaints, from people who had read the top of the poster, decided that the first train was at 10:15, and taken the bus to work, while the 7:15 and the 9:40 ran almost empty.
+The Highgate poster went up on the Saturday. By Monday afternoon the station had eleven complaints, from people who had read the top of the poster, decided that the first train was at 10:15, and taken the bus to work, while the 7:15 and the 9:40 ran almost empty.
 
 Here is the snapshot file PORTER's patch committed. One line shows the problem.
 
@@ -283,14 +283,14 @@ Here is the snapshot file PORTER's patch committed. One line shows the problem.
 ```js:line-numbers
 // Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
 
-exports[`prints the summer poster for Fernhaven 1`] = `
-"Summer departures from Fernhaven
+exports[`prints the summer poster for Highgate 1`] = `
+"Summer departures from Highgate
 
-10:15  Larkspur Quay
-13:30  Larkspur Quay
-17:05  Brackenbridge Junction
- 7:15  Brackenbridge Junction
- 9:40  Brackenbridge Junction"
+10:15  Finsbury Park
+13:30  Finsbury Park
+17:05  Alexandra Palace
+ 7:15  Alexandra Palace
+ 9:40  Alexandra Palace"
 `;
 ```
 

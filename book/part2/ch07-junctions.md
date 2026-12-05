@@ -160,7 +160,7 @@ Put `date-fns` in a chunk called `vendor`, separate from the timetable. The thir
 Edie asked for a travel tip on the front page. The planner already has a list of tips, so rather than duplicate it, I export the list from `planner.ts` and import it into a small `tip.ts` module. No code is duplicated, the front page shows a different tip on each visit, and the build completes successfully.
 :::
 
-Wilf was checking the site on the station's old tablet, on the mobile signal at Gullwing Cove. He said the front page had become slow again. The planner chunk was gone from `dist/`.
+Wilf was checking the site on the station's old tablet, on the mobile signal at Crouch End. He said the front page had become slow again. The planner chunk was gone from `dist/`.
 
 Here is PORTER's `src/tip.ts`. One line is wrong.
 

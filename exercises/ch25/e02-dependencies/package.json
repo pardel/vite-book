@@ -1,7 +1,7 @@
 {
-  "name": "@larkspur/departures",
+  "name": "@northern-heights/departures",
   "version": "1.0.0",
-  "description": "How the Larkspur Line describes a departure.",
+  "description": "How the Northern Heights Line describes a departure.",
   "files": [
     "dist"
   ],

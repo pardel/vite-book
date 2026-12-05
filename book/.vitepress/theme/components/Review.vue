@@ -67,7 +67,7 @@ onMounted(() => {
   // Shiki leaves an empty last line after a trailing newline.
   if (lineNodes.length && lineNodes.at(-1)!.textContent === '') lineNodes.pop()
   lineNodes.forEach((node, i) => {
-    node.classList.add('lk-line')
+    node.classList.add('nh-line')
     node.setAttribute('role', 'button')
     node.setAttribute('aria-label', `Line ${i + 1}`)
     node.addEventListener('click', () => pick(i + 1, node))
@@ -93,15 +93,15 @@ watch(() => progress.done[props.id], paint)
 </script>
 
 <template>
-  <div ref="root" class="lk-review" :class="{ 'is-solved': solved }">
-    <p class="lk-review-label">
+  <div ref="root" class="nh-review" :class="{ 'is-solved': solved }">
+    <p class="nh-review-label">
       <span>Patch review</span>
-      <span class="lk-review-instruction">{{ solved ? 'Reviewed' : 'Click the line that is wrong' }}</span>
+      <span class="nh-review-instruction">{{ solved ? 'Reviewed' : 'Click the line that is wrong' }}</span>
     </p>
     <slot />
-    <div v-if="message && !solved" class="lk-feedback is-wrong" role="status">
+    <div v-if="message && !solved" class="nh-feedback is-wrong" role="status">
       {{ message }}
-      <button v-if="misses >= 3" type="button" class="lk-linkish" @click="setDone(id, true)">Show me the line</button>
+      <button v-if="misses >= 3" type="button" class="nh-linkish" @click="setDone(id, true)">Show me the line</button>
     </div>
   </div>
 </template>

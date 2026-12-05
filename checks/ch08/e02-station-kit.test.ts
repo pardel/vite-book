@@ -12,11 +12,11 @@ describe('8.2 The station kit', () => {
 
   test('the sign lettering is not in a page that shows no signs', async () => {
     const js = (await buildExercise(dir)).js()
-    signal(!js.includes('Larkspur Gill'), 'the sign styles are still in the bundle')
+    signal(!js.includes('Heights Gill'), 'the sign styles are still in the bundle')
   })
 
   test('the page still has its station names', async () => {
     const js = (await buildExercise(dir)).js()
-    signal(js.includes('Brackenbridge Junction'), 'the station names have gone from the bundle')
+    signal(js.includes('Alexandra Palace'), 'the station names have gone from the bundle')
   })
 })

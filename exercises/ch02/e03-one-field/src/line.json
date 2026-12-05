@@ -1,13 +1,13 @@
 {
-  "name": "The Larkspur Line",
+  "name": "The Northern Heights Line",
   "reopens": "Saturday 3 April 2027",
   "lengthMiles": 19,
-  "closed": 1983,
+  "closed": 1954,
   "staffContacts": {
     "Edie Marsh (general manager)": "07700 900461",
     "Wilf Hargreaves (signalling)": "07700 900178",
     "Anwen Price (volunteers)": "07700 900822",
     "Tomasz Nowak (permanent way)": "07700 900535"
   },
-  "insurancePolicy": "LKR-2026-PL-004417"
+  "insurancePolicy": "NHR-2026-PL-004417"
 }

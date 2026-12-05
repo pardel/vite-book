@@ -20,7 +20,7 @@ describe("5.3 PORTER's patch: process.env", () => {
 
   test('the page still gets the ticketing address', async () => {
     const js = (await buildExercise(dir)).js()
-    signal(js.includes('https://tickets.larkspurline.org.uk/api'), 'the bundle should contain the public ticketing address')
+    signal(js.includes('https://tickets.northern-heights.example/api'), 'the bundle should contain the public ticketing address')
   })
 
   test('browser code reads its settings from import.meta.env', () => {

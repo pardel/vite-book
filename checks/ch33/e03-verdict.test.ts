@@ -3,7 +3,7 @@ import { join } from 'node:path'
 import { describe, test } from 'vitest'
 import { exercise, signal } from '../support/rail'
 
-const dir = exercise('ch33/fernhaven-board')
+const dir = exercise('ch33/edgware-board')
 
 /** The bullets under a heading that starts with `title`. */
 function section(text: string, title: string): string[] {

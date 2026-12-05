@@ -16,10 +16,10 @@ The departure board fetches its data from the station server's `/api`, which doe
 
 Vite's dev server is a Node HTTP server, and each request passes down a stack of **middleware**: functions that each look at the request and either answer it or pass it on. Vite's own middleware serves your modules, transforms them, serves `public/`, and, for anything it does not recognise, answers with `index.html`, so that the app's own routes work.
 
-That last one is why the departure board fails quietly in the dev server. `/api/departures/LKQ` is not a module, so Vite answers with the page:
+That last one is why the departure board fails quietly in the dev server. `/api/departures/FPK` is not a module, so Vite answers with the page:
 
 ```text
-GET /api/departures/LKQ  →  200, text/html, <!doctype html>…
+GET /api/departures/FPK  →  200, text/html, <!doctype html>…
 ```
 
 and `await response.json()` throws, because a page is not JSON.
@@ -29,11 +29,11 @@ and `await response.json()` throws, because a page is not JSON.
 ```ts
 export function feedStub(fixtures: string): Plugin {
   return {
-    name: 'larkspur:feed-stub',
+    name: 'northern-heights:feed-stub',
     apply: 'serve',
     configureServer(server) {
       server.middlewares.use('/api/departures', (req, res, next) => {
-        const code = (req.url ?? '').slice(1)      // "/LKQ" → "LKQ"
+        const code = (req.url ?? '').slice(1)      // "/FPK" → "FPK"
         // … answer with res.end(…), or:
         next()
       })
@@ -66,8 +66,8 @@ Write the stand-in for the feed. The check starts the dev server on a real port 
 ```ts
 transformIndexHtml() {
   return [
-    { tag: 'meta', attrs: { name: 'larkspur:edition', content: '2027.1' }, injectTo: 'head' },
-    { tag: 'link', attrs: { rel: 'preconnect', href: 'https://feed.larkspur.example' }, injectTo: 'head' },
+    { tag: 'meta', attrs: { name: 'northern-heights:edition', content: '2027.1' }, injectTo: 'head' },
+    { tag: 'link', attrs: { rel: 'preconnect', href: 'https://feed.northern-heights.example' }, injectTo: 'head' },
   ]
 }
 ```
@@ -90,14 +90,14 @@ The check looks for both tags in the `<head>`, once each, in the page the dev se
 
 ## When a file is saved
 
-Chapter 4 showed what Vite does when you save a module: it finds the modules that import it, looks for one that accepts the update, and reloads the page if none does. Edit `LKQ.csv` in Chapter 17's project and the page reloads, because nothing on the timetable page accepts updates.
+Chapter 4 showed what Vite does when you save a module: it finds the modules that import it, looks for one that accepts the update, and reloads the page if none does. Edit `FPK.csv` in Chapter 17's project and the page reloads, because nothing on the timetable page accepts updates.
 
 A plugin can step in with **`hotUpdate`**. It is called with the file that changed, the type of change (`'update'`, `'create'` or `'delete'`), and the modules Vite thinks are affected. It is called once for each environment: the browser's (`client`) and the server's (`ssr`). It can return a different list of modules to update, or an empty list to say "nothing more to do":
 
 ```ts
 hotUpdate({ file, type }) {
   if (this.environment.name !== 'client' || !file.endsWith('.csv')) return
-  this.environment.hot.send({ type: 'custom', event: 'larkspur:timetable', data: { file } })
+  this.environment.hot.send({ type: 'custom', event: 'northern-heights:timetable', data: { file } })
   return []
 }
 ```
@@ -105,18 +105,18 @@ hotUpdate({ file, type }) {
 ```ts
 // in the page
 if (import.meta.hot) {
-  import.meta.hot.on('larkspur:timetable', ({ file }) => { /* fetch it again, redraw */ })
+  import.meta.hot.on('northern-heights:timetable', ({ file }) => { /* fetch it again, redraw */ })
 }
 ```
 
 With that, saving a timetable sends one custom message, and the page decides what to do. Without it, the dev server sent `full-reload`.
 
-Virtual modules need this most. Add `FHV.csv` to the timetables folder while the dev server is running, and `hotUpdate` is called with type `'create'` and **no modules**: nothing has imported the new file yet. Nothing else happens either. `virtual:stations` was generated when the page first asked for it, and it still lists three stations. A plugin that builds a module from a folder should watch that folder, and in `hotUpdate`, on `'create'` or `'delete'`, invalidate its virtual module and reload the page.
+Virtual modules need this most. Add `HGT.csv` to the timetables folder while the dev server is running, and `hotUpdate` is called with type `'create'` and **no modules**: nothing has imported the new file yet. Nothing else happens either. `virtual:stations` was generated when the page first asked for it, and it still lists three stations. A plugin that builds a module from a folder should watch that folder, and in `hotUpdate`, on `'create'` or `'delete'`, invalidate its virtual module and reload the page.
 
 ## Patch review: the yard that stopped answering
 
 ::: porter
-I have added a stand-in for the feed to the dev server, so that nobody needs to test against the live railway. It answers `/api/departures/LKQ` with the fixture, and a 404 for stations without one. I checked both with `curl`. Requests that are not for the feed are ignored with an early `return`, so the middleware costs nothing for the rest of the site.
+I have added a stand-in for the feed to the dev server, so that nobody needs to test against the live railway. It answers `/api/departures/FPK` with the fixture, and a 404 for stations without one. I checked both with `curl`. Requests that are not for the feed are ignored with an early `return`, so the middleware costs nothing for the rest of the site.
 :::
 
 On Monday morning, everyone who pulled PORTER's change ran `npm run dev`, opened the page, and saw a blank tab with a spinner that never stopped. Tomasz restarted his laptop twice before anyone looked at the network panel.
@@ -133,7 +133,7 @@ import type { Plugin } from 'vite'
 /** A stand-in for the station server's feed, in the dev server only. */
 export function feedStub(fixtures: string): Plugin {
   return {
-    name: 'larkspur:feed-stub',
+    name: 'northern-heights:feed-stub',
     apply: 'serve',
     configureServer(server) {
       server.middlewares.use((req, res, next) => {
@@ -160,7 +160,7 @@ export function feedStub(fixtures: string): Plugin {
 ```text
 GET /               → no answer
 GET /src/main.ts    → no answer
-GET /api/departures/LKQ → 200, application/json
+GET /api/departures/FPK → 200, application/json
 ```
 
 PORTER tested the two URLs the middleware handles, and both work. The bug is in the requests it does not handle, which is all the others. A middleware is not a function that returns a value. It is a link in a chain, and an early `return` breaks the chain.

@@ -7,7 +7,7 @@ import type { Plugin } from 'vite'
  */
 export function jsonComments(): Plugin {
   return {
-    name: 'larkspur:json-comments',
+    name: 'northern-heights:json-comments',
     // Before Vite's own JSON plugin, which cannot read comments.
     enforce: 'pre',
     transform: {

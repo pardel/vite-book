@@ -7,14 +7,14 @@ const short = (ids: string[]) => [...new Set(ids.map((id) => id.replace(/^.*\/sr
 
 describe('19.1 Filters', () => {
   test('the CSV transform is only called for .csv files', async () => {
-    const { calls, filtered, result } = await countHooks(dir, 'larkspur:csv-timetable')
+    const { calls, filtered, result } = await countHooks(dir, 'northern-heights:csv-timetable')
     signal(!result.error, `vite build failed: ${result.error}`)
     signal(filtered.transform === true, 'the transform hook has no filter: write it as { filter, handler }')
-    expect(short(calls.transform), 'the modules the CSV handler was called for').toEqual(['src/timetables/LKQ.csv'])
+    expect(short(calls.transform), 'the modules the CSV handler was called for').toEqual(['src/timetables/FPK.csv'])
   })
 
   test('the station list is only asked about virtual:stations', async () => {
-    const { calls, filtered, result } = await countHooks(dir, 'larkspur:station-list')
+    const { calls, filtered, result } = await countHooks(dir, 'northern-heights:station-list')
     signal(!result.error, `vite build failed: ${result.error}`)
     signal(filtered.resolveId === true, 'resolveId has no filter')
     signal(filtered.load === true, 'load has no filter')
@@ -23,8 +23,8 @@ describe('19.1 Filters', () => {
   })
 
   test('the page still has its timetable and its stations', async () => {
-    const { result } = await countHooks(dir, 'larkspur:csv-timetable')
-    signal(result.js().includes('Brackenbridge Junction'), 'the built page has no timetable')
-    signal(/BBJ.{1,4}LKQ.{1,4}SMH/.test(result.js()), 'the built page has no station list')
+    const { result } = await countHooks(dir, 'northern-heights:csv-timetable')
+    signal(result.js().includes('Alexandra Palace'), 'the built page has no timetable')
+    signal(/APL.{1,4}FPK.{1,4}SGR/.test(result.js()), 'the built page has no station list')
   })
 })

@@ -9,7 +9,7 @@ export interface Service {
 
 /**
  * The sign over each platform, showing the next train.
- * Larkspur green, with the platform number in a cream square.
+ * Northern Heights green, with the platform number in a cream square.
  * A cancelled train turns the sign red.
  */
 export function drawSign(container: HTMLElement, service: Service): HTMLElement {

@@ -27,7 +27,7 @@ describe('25.2 Dependencies', () => {
   test('it works for a project that has date-fns', () => {
     const used = useLibrary(
       c,
-      "import { departureText } from '@larkspur/departures'\nconsole.log(departureText(new Date(2026, 11, 4, 9, 12), 4))\n",
+      "import { departureText } from '@northern-heights/departures'\nconsole.log(departureText(new Date(2026, 11, 4, 9, 12), 4))\n",
       'import',
     )
     signal(used.code === 0 && used.output === '09:12, 4 min late: expected 09:16', `the library did not work:\n${used.output}`)
