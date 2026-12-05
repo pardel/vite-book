@@ -11,6 +11,6 @@ export interface NorthernHeightsOptions {
 }
 
 /** Everything the timetable site needs from Vite, in one call. */
-export function northern-heights(options: NorthernHeightsOptions): Plugin[] {
+export function northernHeights(options: NorthernHeightsOptions): Plugin[] {
   return [csvTimetables(), stationList(), settings(), fullTimetable(), feedStub(options.fixtures)]
 }

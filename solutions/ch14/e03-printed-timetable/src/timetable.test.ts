@@ -10,8 +10,8 @@ test('prints the timetable for Finsbury Park', () => {
   expect(printTimetable('Finsbury Park', departures)).toMatchInlineSnapshot(`
     "FINSBURY PARK
     =============
-    07:15  Alexandra Palace  Platform 1
-    08:40  Stroud Green          Platform 2
+    07:15  Alexandra Palace        Platform 1
+    08:40  Stroud Green            Platform 2
 
     Times are subject to change."
   `)
@@ -20,7 +20,7 @@ test('prints the timetable for Finsbury Park', () => {
 test('prints "No departures" when there are none', () => {
   expect(printTimetable('Highgate', [])).toMatchInlineSnapshot(`
     "HIGHGATE
-    =========
+    ========
     No departures
 
     Times are subject to change."

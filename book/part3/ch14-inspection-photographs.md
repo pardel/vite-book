@@ -201,7 +201,7 @@ The `.snap` file belongs in git, next to the test. It **is** the expected value.
 ```ts
 expect(printTimetable('Highgate', [])).toMatchInlineSnapshot(`
   "HIGHGATE
-  =========
+  ========
   No departures
 
   Times are subject to change."

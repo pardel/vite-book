@@ -2,7 +2,7 @@
 //
 // The board at Finsbury Park shows one line per train:
 //
-//   10:42  Stroud Green    P2  in 7 min
+//   10:42  Stroud Green      P2  in 7 min
 //
 // Write the two functions below, then run `npm run check 1.1`.
 // To see the board in your browser, run `npm run yard 1.1`.
@@ -36,7 +36,7 @@ export function minutesUntil(now: string, time: string): number {
  *      in 0 or 1 minutes, otherwise "in N min".
  *
  *   formatDeparture({ time: '10:42', destination: 'Stroud Green', platform: 2 }, '10:35')
- *     === '10:42  Stroud Green    P2  in 7 min'
+ *     === '10:42  Stroud Green      P2  in 7 min'
  */
 export function formatDeparture(departure: Departure, now: string): string {
   throw new Error('Not built yet: formatDeparture (exercise 1.1)')
