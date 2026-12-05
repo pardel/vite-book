@@ -9,7 +9,8 @@ import Quiz from './components/Quiz.vue'
 import Review from './components/Review.vue'
 import Track from './components/Track.vue'
 import RouteMap from './components/RouteMap.vue'
-import ResetProgress from './components/ResetProgress.vue'
+import MyProgress from './components/MyProgress.vue'
+import Settings from './components/Settings.vue'
 
 export default {
   extends: DefaultTheme,
@@ -19,6 +20,7 @@ export default {
     app.component('Review', Review)
     app.component('Track', Track)
     app.component('RouteMap', RouteMap)
-    app.component('ResetProgress', ResetProgress)
+    app.component('MyProgress', MyProgress)
+    app.component('Settings', Settings)
   },
 } satisfies Theme

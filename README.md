@@ -59,6 +59,13 @@ The checks do not read your code for the right words. They run real Vite builds 
 | `solutions/chNN/` | Reference solutions: only the files that change |
 | `signal/` | The signal box runner, and `manifest.json`, which lists every part, chapter, exercise and hint |
 | `scripts/verify.mjs` | Checks the course itself: every exercise fails unsolved and passes solved |
+| `sync/` | The optional Cloudflare Worker that syncs progress between devices, encrypted |
+
+### Progress and sync
+
+The book remembers which checkpoints you have answered, which patches you have reviewed and which exercises you have ticked, with the time of each, in your browser's `localStorage` (`book/.vitepress/theme/progress.ts`). **My progress** (`/progress`) shows it all: how far along the line you are, a calendar of your learning days, each part's progress and where to carry on.
+
+**Settings** (`/settings`) offers sync between devices, backup files and a reset. Sync is off until you turn it on. Then your browser encrypts your progress with a key made from a private sync code and keeps the encrypted copy with **Cloudflare**, in a small Cloudflare Worker that stores it in Workers KV (`book/.vitepress/theme/sync.ts`). Cloudflare can see the encrypted copy and, like any web service, your IP address, but not your progress. See [`sync/README.md`](sync/README.md) for how it works and how to deploy your own Worker.
 
 ## Status
 

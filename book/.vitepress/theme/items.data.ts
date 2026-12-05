@@ -4,9 +4,13 @@
 import { readFileSync } from 'node:fs'
 import { defineLoader } from 'vitepress'
 
+export type ItemKind = 'checkpoint' | 'review' | 'exercise'
+
 export interface PageItems {
   /** Ids of quizzes, reviews and exercise ticks on the page. */
   ids: string[]
+  /** What each id is. */
+  kinds: Record<string, ItemKind>
 }
 
 declare const data: Record<string, PageItems>
@@ -19,11 +23,10 @@ export default defineLoader({
     for (const file of files) {
       const text = readFileSync(file, 'utf8')
       const page = file.replace(/\\/g, '/').replace(/^.*\/book\//, '').replace(/\.md$/, '')
-      const ids = [
-        ...[...text.matchAll(/<(?:Quiz|Review)\s+id="([^"]+)"/g)].map((m) => m[1]),
-        ...[...text.matchAll(/<Track\s+ex="([^"]+)"/g)].map((m) => `ex-${m[1]}`),
-      ]
-      pages[page] = { ids }
+      const kinds: Record<string, ItemKind> = {}
+      for (const m of text.matchAll(/<(Quiz|Review)\s+id="([^"]+)"/g)) kinds[m[2]] = m[1] === 'Quiz' ? 'checkpoint' : 'review'
+      for (const m of text.matchAll(/<Track\s+ex="([^"]+)"/g)) kinds[`ex-${m[1]}`] = 'exercise'
+      pages[page] = { ids: Object.keys(kinds), kinds }
     }
     return pages
   },
