@@ -55,9 +55,9 @@ The exercises are checked by **Vitest**, the test runner you will learn in Part 
 
 <RouteMap compact />
 
-Checkpoints and reviews you complete are remembered by this browser only. Exercise progress lives in the repository: an exercise is done when `npm run check` says it is green. Tick it here too, and the map fills in.
+Checkpoints and reviews you complete are remembered by this browser. Exercise progress lives in the repository: an exercise is done when `npm run check` says it is green. Tick it here too, and the map fills in.
 
-<ResetProgress />
+[My progress](/progress) shows it all, with the days you have been learning and where to carry on. To take your progress to another computer, turn on sync or save a backup in [Settings](/settings).
 
 ## Where to start
 

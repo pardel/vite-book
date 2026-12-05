@@ -17,6 +17,8 @@ function sidebar(): DefaultTheme.SidebarItem[] {
         { text: 'Welcome to the line', link: '/' },
         { text: 'Setup', link: '/setup' },
         { text: 'The timetable', link: '/timetable' },
+        { text: 'My progress', link: '/progress' },
+        { text: 'Settings', link: '/settings' },
       ],
     },
   ]
@@ -80,6 +82,7 @@ export default defineConfig({
       { text: 'Timetable', link: '/timetable' },
       { text: 'Setup', link: '/setup' },
       { text: 'Logbook', link: '/appendix/logbook' },
+      { text: 'My progress', link: '/progress' },
       { text: 'pardel.dev', link: 'https://www.pardel.dev' },
     ],
     sidebar: sidebar(),

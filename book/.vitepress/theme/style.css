@@ -641,11 +641,6 @@ pre {
 .nh-route.is-compact .vp-doc .nh-route-stop,
 .nh-route.is-compact .nh-route-stop { padding: 0.15rem 0; }
 
-.nh-reset {
-  font-size: 0.9rem;
-  color: var(--vp-c-text-2);
-}
-
 /* ------------------------------------------------------------------ hero */
 .nh-hero {
   margin: 0 0 2rem;

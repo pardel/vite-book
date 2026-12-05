@@ -1,0 +1,10 @@
+# Northern Heights progress sync. Deploy with `npx wrangler deploy` from this folder
+# (see README.md). The KV namespace id comes from `npx wrangler kv namespace create PROGRESS`.
+name = "northern-heights-sync"
+main = "worker.js"
+compatibility_date = "2026-11-01"
+workers_dev = true
+
+[[kv_namespaces]]
+binding = "PROGRESS"
+id = "PUT-YOUR-KV-NAMESPACE-ID-HERE"
