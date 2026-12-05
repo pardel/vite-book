@@ -76,7 +76,6 @@ export default defineConfig({
   themeConfig: {
     siteTitle: 'Northern Heights',
     logo: { src: '/favicon.svg', alt: '' },
-    siteTitle: 'The Northern Heights Line',
     nav: [
       { text: 'Timetable', link: '/timetable' },
       { text: 'Setup', link: '/setup' },
